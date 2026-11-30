@@ -1,0 +1,72 @@
+{
+  "janela_dias": 3,
+  "max_itens_por_consulta": 8,
+  "max_noticias_curadas_por_execucao": 10,
+  "consultas": [
+    {
+      "grupo": "Marca e Grupo",
+      "query": "\"OnilX\" OR \"Onil X\"",
+      "ativa": true
+    },
+    {
+      "grupo": "Marca e Grupo",
+      "query": "\"Onil Group\" OR \"Onil Exchange\" OR \"Onil Business\"",
+      "ativa": true
+    },
+    {
+      "grupo": "Empresas Relacionadas",
+      "query": "\"Activosx\" OR \"Flexchange\" Onil",
+      "ativa": true
+    },
+    {
+      "grupo": "Pessoas Investigadas",
+      "query": "\"Fábio Lino\" Onil OR \"Fábio Lino de Almeida\"",
+      "ativa": true
+    },
+    {
+      "grupo": "Pessoas Investigadas",
+      "query": "\"Paulo Guedes\" OnilX OR \"Paulo Guedes\" \"Fábio Lino\"",
+      "ativa": true
+    },
+    {
+      "grupo": "Regulatório (CVM)",
+      "query": "CVM OnilX OR CVM \"Onil Exchange\" OR CVM \"Onil Business\"",
+      "ativa": true
+    },
+    {
+      "grupo": "Regulatório (CVM)",
+      "query": "\"24.680\" Onil OR \"25.300\" Onil OR \"19957.015252/2025-29\"",
+      "ativa": true
+    },
+    {
+      "grupo": "Criminal (PF e MPF)",
+      "query": "\"Polícia Federal\" OnilX OR \"9ª Vara Federal\" Curitiba Onil",
+      "ativa": true
+    },
+    {
+      "grupo": "Criminal (PF e MPF)",
+      "query": "\"Filipe Pace\" Onil OR MPF OnilX",
+      "ativa": true
+    },
+    {
+      "grupo": "Cível e Falência",
+      "query": "\"Rental Coins\" \"Onil Business\" OR \"0018642-29.2025.8.16.0194\"",
+      "ativa": true
+    },
+    {
+      "grupo": "Cível e Bloqueios",
+      "query": "SISBAJUD OnilX OR \"bloqueio judicial\" OnilX OR arresto OnilX",
+      "ativa": true
+    },
+    {
+      "grupo": "Estruturas EUA e Holdings",
+      "query": "\"Linoamerica Overseas\" OR \"LLFT Holdings\" OR \"Santolino\" \"Fábio Lino\"",
+      "ativa": true
+    },
+    {
+      "grupo": "Sociedades Citadas pela CVM",
+      "query": "\"DLL Capital\" Onil OR \"Aureum Investimentos\" Onil OR \"P7 Capital\" Onil",
+      "ativa": true
+    }
+  ]
+}

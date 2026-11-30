@@ -1,0 +1,369 @@
+{
+  "site": {
+    "titulo": "Dossiê Caso OnilX — Linha do Tempo Documentada",
+    "subtitulo": "Arquivo público, cronológico e verificado sobre atos da CVM, inquérito na Polícia Federal e ações cíveis envolvendo o Grupo Onil / OnilX.",
+    "url_base": "https://dossie-onilx.pages.dev",
+    "ultima_atualizacao": "2026-11-30",
+    "nota_editorial": "Este portal reúne exclusivamente documentos públicos, atos regulatórios, movimentações processuais e reportagens de veículos aferidos. Todos os citados gozam da presunção constitucional de inocência."
+  },
+  "frentes": [
+    {
+      "id": "criminal",
+      "titulo": "Frente Criminal (PF e MPF)",
+      "status": "Em investigação sob sigilo",
+      "resumo": "Inquérito autuado em 10/02/2026 na 9ª Vara Federal de Curitiba apura suspeitas de crimes contra o Sistema Financeiro Nacional. Sem denúncia pública formalizada nem sentença penal.",
+      "ultima_atualizacao": "2026-11-02"
+    },
+    {
+      "id": "regulatorio",
+      "titulo": "Frente Regulatória (CVM)",
+      "status": "Vedação a rendimentos mantida",
+      "resumo": "Atos Declaratórios nº 24.680 e nº 25.300 seguem vigentes: compra e venda simples de cripto não é alcançada pela trava, mas contratos de investimento coletivo com promessa de rendimento seguem proibidos.",
+      "ultima_atualizacao": "2026-04-17"
+    },
+    {
+      "id": "civel",
+      "titulo": "Frente Cível (Tribunais Estaduais)",
+      "status": "Mais de 108 ações em curso",
+      "resumo": "Processos avançam com pedidos cautelares, bloqueios e rastreamento patrimonial após varreduras no SISBAJUD retornarem saldo zero em contas consultadas. Sem decisão definitiva transitada em julgado.",
+      "ultima_atualizacao": "2026-09-13"
+    }
+  ],
+  "dossie_fabio_lino": {
+    "nome": "Fábio Lino de Almeida",
+    "papel": "Figura central na estruturação do núcleo empresarial Onil / Activosx.",
+    "empresas_brasil": [
+      "Onil Group Ltda. / Flexchange Group Ltda. (CNPJ 44.609.176/0001-10)",
+      "Onil Business Ltda. / Flexchange Business Ltda. (CNPJ 36.704.702/0001-01)",
+      "Activosx Onil Exchange Internacional S/A (CNPJ 45.213.963/0001-01)",
+      "Activosx Onil OTC Ltda. (CNPJ 10.230.114/0001-81)",
+      "Activosx Markets Ltda. (CNPJ 53.024.687/0001-61)"
+    ],
+    "empresas_eua": [
+      "Linoamerica Overseas Investments LLC (Doc. M21000009354 — Florida Division of Corporations)",
+      "LLFT Holdings LLC (Doc. L21000385584 — Florida Division of Corporations; lista Fabio A. Lino de Almeida entre gestores)"
+    ],
+    "direito_defesa": "Não há denúncia pública formalizada nem condenação criminal ou cível definitiva até o momento. Em manifestações públicas, o grupo Onil/OnilX nega irregularidades, defende a legalidade de suas operações com ativos virtuais e afirma colaborar com as autoridades.",
+    "imagens": []
+  },
+  "fatos": [
+    {
+      "id": "marco-00-rental-coins",
+      "codigo": "MARCO 00",
+      "categoria": "civel",
+      "data_inicial": "2025-11-17",
+      "ultima_atualizacao": "2025-11-17",
+      "status_atual": "Em trâmite na 27ª Vara de Falências (TJPR)",
+      "titulo": "Massa Falida da Rental Coins cita Onil Business em ação judicial",
+      "resumo": "Nos autos do processo nº 0018642-29.2025.8.16.0194, a Massa Falida da Rental Coins questionou transferências que totalizam R$ 7.786.372,44 destinadas à Onil Business Ltda. entre 2020 e 2021, solicitando comprovação da contraprestação e rastreamento dos recursos.",
+      "fatos_verificados": [
+        "Processo nº 0018642-29.2025.8.16.0194 em trâmite na 27ª Vara de Falências e Recuperação Judicial de Curitiba (TJPR).",
+        "Valor questionado pela administração judicial da massa falida: R$ 7.786.372,44 destinados à Onil Business Ltda. (CNPJ 36.704.702/0001-01).",
+        "Período das transferências apontadas nos autos: anos de 2020 e 2021."
+      ],
+      "direito_defesa": "A citação em processo falimentar e o pedido de esclarecimentos não configuram condenação. A posição e a defesa das partes constam nos autos. O grupo Onil/OnilX nega irregularidades e afirma atuar dentro da legalidade.",
+      "fontes": [
+        {
+          "nome": "TJPR — Proc. nº 0018642-29.2025.8.16.0194",
+          "url": ""
+        }
+      ],
+      "historico_atualizacoes": [
+        {
+          "data": "2025-11-17",
+          "titulo_etapa": "Registro processual de destaque na falência da Rental Coins",
+          "descricao": "Administração judicial da Massa Falida da Rental Coins solicita comprovação de contraprestação e destino final de R$ 7.786.372,44 transferidos à Onil Business entre 2020 e 2021.",
+          "fonte": "TJPR — 27ª Vara de Falências de Curitiba",
+          "origem": "dossie_base"
+        }
+      ],
+      "imagens": []
+    },
+    {
+      "id": "dossie-01-produtos-captacao",
+      "codigo": "DOSSIÊ 01",
+      "categoria": "dossie",
+      "data_inicial": "2025-12-01",
+      "ultima_atualizacao": "2025-12-01",
+      "status_atual": "Oferta de rendimentos vedada pela CVM em 2026",
+      "titulo": "Como captavam: produtos OnilX Security e Expert com promessa de até 3,81% ao mês",
+      "resumo": "Apresentações comerciais do grupo divulgavam modalidades com regras rígidas de carência (60 a 360 dias) e histórico de retorno médio de 3,81% ao mês (mais de 55% ao ano capitalizados), estrutura distinta da compra e venda simples de criptoativos.",
+      "fatos_verificados": [
+        "OnilX Security: atrelado a alegadas operações OTC com carências de 60 a 360 dias e resgate previsto em D+5 dias úteis.",
+        "OnilX Expert: descrito como gestão conservadora com carências acima de 180/360 dias e resultado médio exibido de 3,81% ao mês em 2024.",
+        "Estrutura comercial dependente da atuação da empresa para pagamento de juros e devolução do principal."
+      ],
+      "direito_defesa": "A oferta de produtos com previsão de retorno e carência não constitui crime por si só. O grupo sustenta que operava com ativos virtuais dentro das regras vigentes e atribui atrasos posteriores a bloqueios judiciais.",
+      "fontes": [
+        {
+          "nome": "Apresentações comerciais OnilX Security e OnilX Expert",
+          "url": ""
+        }
+      ],
+      "historico_atualizacoes": [
+        {
+          "data": "2025-12-01",
+          "titulo_etapa": "Consolidação documental dos materiais comerciais (2024–2025)",
+          "descricao": "Mapeamento dos modelos OnilX Security e OnilX Expert, prazos de carência e rentabilidade média apresentada de 3,81% ao mês.",
+          "fonte": "Apresentações institucionais OnilX",
+          "origem": "dossie_base"
+        }
+      ],
+      "imagens": []
+    },
+    {
+      "id": "marco-01-cvm-stop-order",
+      "codigo": "MARCO 01",
+      "categoria": "regulatorio",
+      "data_inicial": "2026-01-12",
+      "ultima_atualizacao": "2026-04-17",
+      "status_atual": "Vedação a contratos de investimento coletivo mantida",
+      "titulo": "CVM proíbe ofertas irregulares da OnilX e julga recurso delimitando atuação",
+      "resumo": "Por meio do Ato Declaratório nº 24.680 (jan/2026), a CVM emitiu stop order contra o grupo e 13 sociedades sob multa diária de R$ 1.000. Em abril, via Ato Declaratório nº 25.300, esclareceu que negociação spot de cripto não é alcançada, mas manteve a proibição sobre contratos de investimento coletivo.",
+      "fatos_verificados": [
+        "Ato Declaratório CVM nº 24.680 (12/01/2026, DOU de 14/01/2026): ordem de parada com multa diária de R$ 1.000 citando 13 sociedades.",
+        "Processo Administrativo CVM nº 19957.015252/2025-29 julgado pelo Colegiado em 01/04/2026.",
+        "Ato Declaratório CVM nº 25.300 (17/04/2026): negociação simples de cripto não é vedada, mas promessa de rendimento e gestão coletiva sem registro seguem proibidas."
+      ],
+      "direito_defesa": "Os atos da CVM têm natureza preventiva e administrativa, sem caráter de condenação penal. Em nota oficial de 29/04/2026, a OnilX afirmou atuar apenas com ativos virtuais e negou oferta irregular de valores mobiliários.",
+      "fontes": [
+        {
+          "nome": "CVM — Atos Declaratórios nº 24.680 e nº 25.300 (DOU)",
+          "url": "https://www.gov.br/cvm"
+        },
+        {
+          "nome": "Livecoins / Maringá Post",
+          "url": ""
+        }
+      ],
+      "historico_atualizacoes": [
+        {
+          "data": "2026-01-14",
+          "titulo_etapa": "Publicação do Ato Declaratório nº 24.680 no DOU",
+          "descricao": "CVM aplica ordem de parada (stop order) com multa diária de R$ 1.000 e cita 13 sociedades ligadas ao grupo por indícios de oferta irregular de valores mobiliários.",
+          "fonte": "CVM / Diário Oficial da União",
+          "origem": "dossie_base"
+        },
+        {
+          "data": "2026-04-01",
+          "titulo_etapa": "Decisão do Colegiado da CVM sobre recurso da Onil Exchange",
+          "descricao": "Colegiado analisa o Proc. 19957.015252/2025-29 e delimita a fronteira entre compra e venda simples de cripto e captação coletiva.",
+          "fonte": "Gov.br / CVM",
+          "origem": "dossie_base"
+        },
+        {
+          "data": "2026-04-17",
+          "titulo_etapa": "Publicação do Ato Declaratório nº 25.300",
+          "descricao": "Autarquia formaliza que contratos de investimento coletivo e promessas de rendimento sem autorização seguem estritamente proibidos.",
+          "fonte": "Gov.br / CVM",
+          "origem": "dossie_base"
+        },
+        {
+          "data": "2026-04-29",
+          "titulo_etapa": "Nota oficial da OnilX em resposta ao ajuste da CVM",
+          "descricao": "Empresa publica nota em seu site afirmando atuar exclusivamente com ativos virtuais e negando irregularidades.",
+          "fonte": "Site oficial OnilX",
+          "origem": "dossie_base"
+        }
+      ],
+      "imagens": []
+    },
+    {
+      "id": "marco-02-pf-inquerito",
+      "codigo": "MARCO 02",
+      "categoria": "criminal",
+      "data_inicial": "2026-02-10",
+      "ultima_atualizacao": "2026-11-02",
+      "status_atual": "Inquérito sigiloso em andamento na 9ª Vara Federal de Curitiba",
+      "titulo": "Polícia Federal abre inquérito em Curitiba e apura atuação de Fábio Lino e Paulo Guedes",
+      "resumo": "Autuado em fevereiro de 2026 na 9ª Vara Federal de Curitiba com atuação do MPF, o inquérito sigiloso investiga suspeitas de crimes contra o Sistema Financeiro Nacional. Reportagens de out/nov de 2026 revelaram apuração envolvendo Fábio Lino de Almeida, o ex-ministro Paulo Guedes e repasse de R$ 563 mil.",
+      "fatos_verificados": [
+        "Inquérito autuado em 10/02/2026 na 9ª Vara Federal de Curitiba sob condução do delegado Filipe Pace (PF) com atuação do MPF.",
+        "Procedimento lista 12 pessoas físicas e 1 pessoa jurídica vinculadas à apuração inicial.",
+        "Matérias do Metrópoles (29/10 e 02/11/2026) revelaram que a PF examina a atuação de Fábio Lino de Almeida e de Paulo Guedes, incluindo repasse de R$ 563 mil por consultoria."
+      ],
+      "direito_defesa": "O inquérito tramita sob sigilo e possui caráter estritamente investigativo, sem denúncia formal do MPF ou condenação judicial. A OnilX nega irregularidades e afirma colaborar com as autoridades. Todos os citados gozam de presunção de inocência.",
+      "fontes": [
+        {
+          "nome": "Metrópoles (29/10/2026 e 02/11/2026)",
+          "url": ""
+        },
+        {
+          "nome": "Livecoins",
+          "url": ""
+        }
+      ],
+      "historico_atualizacoes": [
+        {
+          "data": "2026-02-10",
+          "titulo_etapa": "Autuação do inquérito policial sigiloso na 9ª Vara Federal de Curitiba",
+          "descricao": "Polícia Federal instaura investigação com acompanhamento do MPF para apurar suspeitas de crimes contra o Sistema Financeiro Nacional, relacionando 12 pessoas físicas e 1 jurídica.",
+          "fonte": "Metrópoles / Livecoins",
+          "origem": "dossie_base"
+        },
+        {
+          "data": "2026-10-29",
+          "titulo_etapa": "Revelação jornalística sobre alvos e consultoria no inquérito",
+          "descricao": "Reportagem do Metrópoles divulga que a investigação em Curitiba abrange a atuação de Fábio Lino de Almeida e do ex-ministro da Economia Paulo Guedes.",
+          "fonte": "Metrópoles",
+          "origem": "dossie_base"
+        },
+        {
+          "data": "2026-11-02",
+          "titulo_etapa": "Detalhamento de repasse de R$ 563 mil sob exame da PF",
+          "descricao": "Nova apuração do Metrópoles informa que os investigadores examinam um repasse de R$ 563 mil ligado a serviços de consultoria.",
+          "fonte": "Metrópoles",
+          "origem": "dossie_base"
+        }
+      ],
+      "imagens": []
+    },
+    {
+      "id": "marco-04-acoes-bloqueios-sisbajud",
+      "codigo": "MARCO 04–06",
+      "categoria": "civel",
+      "data_inicial": "2026-06-25",
+      "ultima_atualizacao": "2026-09-13",
+      "status_atual": "108+ ações em curso; busca por imóveis, holdings e corretoras",
+      "titulo": "Corrida judicial: 108 ações em 90 dias, SISBAJUD zerado e nota admitindo atrasos",
+      "resumo": "Entre junho e setembro de 2026, investidores protocolaram 108 ações judiciais. Após o primeiro arresto em Curitiba (junho) e bloqueio liminar de R$ 1,86 milhão que retornou saldo zero no SISBAJUD (agosto), a OnilX admitiu atrasos em nota no Instagram em 13 de setembro.",
+      "fatos_verificados": [
+        "25/06/2026: 2ª Vara Cível de Curitiba defere arresto cautelar de R$ 75.915,63.",
+        "19/08 e 24/08/2026: Liminar autoriza bloqueio de até R$ 1.869.715,82 para 9 investidores; varredura no SISBAJUD retorna R$ 0,00.",
+        "12/06 a 10/09/2026: Levantamento jornalístico contabiliza 108 processos protocolados em 90 dias.",
+        "13/09/2026: OnilX reconhece atraso no cronograma de pagamentos em nota no Instagram e cita previsão para 15/09, sem confirmação independente de normalização geral posterior."
+      ],
+      "direito_defesa": "Decisões liminares, resultados pontuais no SISBAJUD e reconhecimento de atraso operacional não configuram sentença definitiva nem prova de fraude. A OnilX nega irregularidades e atribui o travamento do cronograma aos próprios bloqueios judiciais.",
+      "fontes": [
+        {
+          "nome": "Livecoins / IPGE Brasil / Tribunais Estaduais",
+          "url": ""
+        },
+        {
+          "nome": "Comunicado oficial OnilX no Instagram (13/09/2026)",
+          "url": ""
+        }
+      ],
+      "historico_atualizacoes": [
+        {
+          "data": "2026-06-25",
+          "titulo_etapa": "1º bloqueio judicial deferido em Curitiba",
+          "descricao": "2ª Vara Cível de Curitiba concede arresto cautelar de R$ 75.915,63 em ação movida por investidores.",
+          "fonte": "Livecoins / IPGE Brasil",
+          "origem": "dossie_base"
+        },
+        {
+          "data": "2026-08-19",
+          "titulo_etapa": "Liminar autoriza bloqueio de até R$ 1,86 milhão",
+          "descricao": "Decisão cautelar determina bloqueio de até R$ 1.869.715,82 em processo movido por 9 investidores.",
+          "fonte": "Tribunais / Imprensa aferida",
+          "origem": "dossie_base"
+        },
+        {
+          "data": "2026-08-24",
+          "titulo_etapa": "Varredura via SISBAJUD retorna saldo zero",
+          "descricao": "Consulta eletrônica bancária retorna R$ 0,00 nas contas consultadas, redirecionando pedidos para imóveis, holdings e corretoras de criptoativos.",
+          "fonte": "Tribunais / Imprensa aferida",
+          "origem": "dossie_base"
+        },
+        {
+          "data": "2026-09-10",
+          "titulo_etapa": "Marca de 108 ações judiciais em 90 dias",
+          "descricao": "Levantamento jornalístico contabiliza 108 processos protocolados entre 12 de junho e 10 de setembro de 2026.",
+          "fonte": "Levantamento jornalístico / Tribunais",
+          "origem": "dossie_base"
+        },
+        {
+          "data": "2026-09-13",
+          "titulo_etapa": "OnilX admite atraso nos pagamentos em nota oficial",
+          "descricao": "Empresa reconhece travamento no Instagram, atribui o impasse a bloqueios judiciais e sinaliza 15/09 para retomada, sem confirmação independente de normalização geral.",
+          "fonte": "Instagram oficial OnilX",
+          "origem": "dossie_base"
+        }
+      ],
+      "imagens": []
+    },
+    {
+      "id": "dossie-02-reclame-aqui-ponzi",
+      "codigo": "DOSSIÊ 02",
+      "categoria": "dossie",
+      "data_inicial": "2026-08-05",
+      "ultima_atualizacao": "2026-08-07",
+      "status_atual": "Hipótese analítica dependente de perícia oficial",
+      "titulo": "Reclame Aqui expõe padrão nacional de atrasos e a hipótese investigativa sobre operações OTC",
+      "resumo": "Reclamações sem resposta de clientes em MS, PR, SP e MG descrevem o mesmo ciclo de reagendamentos após carência. Análises técnicas levantam a hipótese investigativa de possível esquema Ponzi, cuja confirmação ou descarte depende de perícia bancária, contábil e em blockchain.",
+      "fatos_verificados": [
+        "Relatos públicos de 05 e 06/08/2026 em Campo Grande/MS, Londrina/PR, Maringá/PR, Hortolândia/SP e Contagem/MG.",
+        "Ciclo recorrente relatado: aporte em reais, cumprimento de carência, promessa de saque em 7 dias úteis e atrasos acima de 14 a 30 dias.",
+        "Perícia oficial necessária para cruzar extratos bancários, contabilidade, ordens OTC com USDT/USDC, spreads e carteiras digitais."
+      ],
+      "direito_defesa": "A tese de esquema Ponzi é uma hipótese analítica e investigativa, não fato comprovado nem condenação judicial. O grupo Onil/OnilX nega irregularidades e atribui atrasos a bloqueios judiciais.",
+      "fontes": [
+        {
+          "nome": "Registros públicos do Reclame Aqui (agosto/2026)",
+          "url": ""
+        }
+      ],
+      "historico_atualizacoes": [
+        {
+          "data": "2026-08-06",
+          "titulo_etapa": "Padrão de reclamações sem resposta em 4 estados",
+          "descricao": "Cinco registros públicos entre 05 e 06 de agosto confirmam ciclo idêntico de atrasos e reagendamentos de saques após carência.",
+          "fonte": "Reclame Aqui",
+          "origem": "dossie_base"
+        }
+      ],
+      "imagens": []
+    },
+    {
+      "id": "dossie-03-rede-empresas-eua",
+      "codigo": "DOSSIÊ 03",
+      "categoria": "dossie",
+      "data_inicial": "2026-10-15",
+      "ultima_atualizacao": "2026-10-15",
+      "status_atual": "Sujeito a diligências societárias e regulatórias",
+      "titulo": "Rede de empresas em 8 estados, LLCs na Flórida e o risco de migração societária",
+      "resumo": "Levantamentos cadastrais mapeiam presença em 8 estados brasileiros (24 registros no PR) e duas LLCs registradas na Flórida (EUA). Análises técnicas alertam que eventual nova licença de exchange não regulariza automaticamente passivos ou contratos anteriores.",
+      "fatos_verificados": [
+        "Capilaridade mapeada em 8 estados: Paraná (24 registros), Santa Catarina (8), São Paulo (4) e registros pontuais em ES, DF, TO, RS e MS.",
+        "Registros públicos na Flórida (EUA): Linoamerica Overseas Investments LLC (M21000009354) e LLFT Holdings LLC (L21000385584).",
+        "Alerta técnico: eventual autorização futura exige segregação patrimonial rigorosa, separação de carteiras e auditoria para não misturar novos aportes a passivos antigos."
+      ],
+      "direito_defesa": "Manter múltiplas empresas, holdings ou sociedades no exterior é legal e não comprova fraude ou evasão de divisas. O grupo Onil/OnilX nega irregularidades e afirma operar dentro da lei.",
+      "fontes": [
+        {
+          "nome": "Florida Division of Corporations (EUA) / Registros Públicos / CVM",
+          "url": ""
+        }
+      ],
+      "historico_atualizacoes": [
+        {
+          "data": "2026-10-15",
+          "titulo_etapa": "Mapeamento de capilaridade nacional e registros na Flórida",
+          "descricao": "Consolidação de registros em 8 estados e identificação pública das duas LLCs americanas vinculadas ao ecossistema analisado.",
+          "fonte": "Registros Públicos / Sunbiz Flórida",
+          "origem": "dossie_base"
+        }
+      ],
+      "imagens": []
+    }
+  ],
+  "faq": [
+    {
+      "pergunta": "A OnilX está proibida de operar pela CVM?",
+      "resposta": "Pelo Ato Declaratório nº 24.680 (jan/2026) e pelo esclarecimento do Ato Declaratório nº 25.300 (abr/2026), a CVM proibiu o grupo de ofertar contratos de investimento coletivo ou promessas de rendimento sem autorização. A simples compra e venda direta de criptoativos não é alcançada pela trava."
+    },
+    {
+      "pergunta": "A Polícia Federal está investigando o Caso OnilX?",
+      "resposta": "Sim. Em 10 de fevereiro de 2026 foi autuado um inquérito sigiloso na 9ª Vara Federal de Curitiba conduzido pela Polícia Federal com atuação do MPF para apurar suspeitas de crimes contra o Sistema Financeiro Nacional."
+    },
+    {
+      "pergunta": "Existe condenação definitiva contra a OnilX ou Fábio Lino?",
+      "resposta": "Não. Até o momento, todas as frentes (criminal, regulatória e cível) seguem em fase de apuração ou tramitação processual, sem denúncia criminal pública formalizada nem sentença definitiva transitada em julgado."
+    },
+    {
+      "pergunta": "Qual é a posição oficial de defesa da OnilX?",
+      "resposta": "Em notas públicas, o grupo nega qualquer irregularidade, defende atuar legalmente no mercado de ativos virtuais, afirma colaborar com as autoridades e atribui os atrasos nos pagamentos aos bloqueios judiciais."
+    }
+  ]
+}

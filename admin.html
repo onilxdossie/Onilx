@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Editorial v2 — Dossiê Caso OnilX</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    :root {
+      --bg: #111315;
+      --surface: #181B1F;
+      --surface-2: #20242A;
+      --red: #B91C1C;
+      --text: #F4F4F0;
+      --muted: #94A3B8;
+      --border: #2C313A;
+      --ok: #15803D;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .topbar {
+      background: var(--red);
+      color: #fff;
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .topbar a { color: #fff; text-decoration: none; }
+    .container { max-width: 900px; margin: 0 auto; padding: 24px 16px 64px; }
+    h1 { margin: 6px 0 8px; text-transform: uppercase; font-size: 1.7rem; }
+    .subtitle { color: var(--muted); margin: 0 0 22px; font-size: 0.94rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-left: 3px solid var(--red);
+      padding-left: 10px;
+    }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-family: ui-monospace, monospace;
+      text-transform: uppercase;
+      color: #CBD5E1;
+      margin: 12px 0 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: #0D0F11;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 140px; resize: vertical; }
+    .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .btn {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-sm { padding: 6px 10px; font-size: 0.74rem; margin-top: 0; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .status-msg {
+      margin-top: 14px;
+      padding: 12px;
+      font-size: 0.88rem;
+      display: none;
+      border: 1px solid var(--border);
+      background: #12161A;
+    }
+    .status-msg.ok { display: block; border-color: var(--ok); color: #86EFAC; }
+    .status-msg.err { display: block; border-color: var(--red); color: #FCA5A5; }
+    .hint { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .preview-card {
+      background: #111315;
+      border: 1px solid var(--border);
+      padding: 8px;
+    }
+    .preview-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .preview-card input {
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      margin-top: 4px;
+    }
+    .kw-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .kw-row {
+      display: grid;
+      grid-template-columns: 150px 1fr auto;
+      gap: 8px;
+      align-items: center;
+      background: #121519;
+      border: 1px solid var(--border);
+      padding: 8px;
+    }
+    @media (max-width: 640px) {
+      .kw-row { grid-template-columns: 1fr; }
+    }
+    .rules-list { margin: 8px 0 0; padding-left: 18px; color: #CBD5E1; font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>PAINEL EDITORIAL PRIVADO v2 • DOSSIÊ CASO ONILX</span>
+    <a href="./index.html">← Voltar ao Portal Público</a>
+  </div>
+
+  <main class="container">
+    <h1>Central de Curadoria, Mídia &amp; Radar</h1>
+    <p class="subtitle">Encaminhe apurações próprias com capas/slides anexados, suba imagens em marcos já publicados e ajuste as palavras-chave monitoradas pelo Radar Diário.</p>
+
+    <!-- SEÇÃO 1: CONEXÃO -->
+    <section class="card">
+      <h2>1. Conexão Segura com seu Repositório GitHub</h2>
+      <div class="row-2">
+        <div>
+          <label for="ghOwner">Usuário GitHub</label>
+          <input id="ghOwner" placeholder="ex.: seu-usuario" />
+        </div>
+        <div>
+          <label for="ghRepo">Nome do Repositório</label>
+          <input id="ghRepo" placeholder="ex.: dossie-onilx" />
+        </div>
+      </div>
+      <label for="ghToken">Fine-Grained Token do GitHub (permissões: Actions Read/Write + Contents Read/Write)</label>
+      <input id="ghToken" type="password" placeholder="github_pat_..." />
+      <p class="hint">O token fica salvo somente neste navegador (localStorage). A permissão <strong>Contents: Read and write</strong> permite subir as capas/slides direto para a pasta <code>midia/</code> e salvar a lista de palavras-chave.</p>
+      <div class="actions-row">
+        <button class="btn btn-secondary" id="btnSalvarCfg" type="button">Salvar Conexão Localmente</button>
+        <button class="btn btn-secondary" id="btnRadarAgora" type="button">Executar Radar Diário Agora</button>
+      </div>
+      <div id="cfgMsg" class="status-msg"></div>
+    </section>
+
+    <!-- SEÇÃO 2: APURAÇÃO MANUAL + ANEXO DE IMAGENS -->
+    <section class="card">
+      <h2>2. Encaminhar Apuração Própria para Curadoria (com Imagens Opcionais)</h2>
+      <form id="formApuracao">
+        <div class="row-2">
+          <div>
+            <label for="modoAlvo">Destino na Linha do Tempo</label>
+            <select id="modoAlvo">
+              <option value="auto">Automático (IA decide: atualizar fato ou novo marco)</option>
+              <option value="atualizar_fato">Atualizar um fato já relatado</option>
+              <option value="criar_fato">Criar novo marco na linha do tempo</option>
+            </select>
+          </div>
+          <div id="wrapFatoId" style="display:none;">
+            <label for="fatoId">Selecionar Fato Existente</label>
+            <select id="fatoId"></select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="dataFato">Data do Fato</label>
+            <input id="dataFato" type="date" required />
+          </div>
+          <div>
+            <label for="fonteNome">Fonte Aferida</label>
+            <input id="fonteNome" placeholder="Ex.: TJPR, CVM, Metrópoles, DOU..." required />
+          </div>
+        </div>
+
+        <label for="fonteUrl">Link da Notícia ou Consulta Pública (opcional)</label>
+        <input id="fonteUrl" type="url" placeholder="https://..." />
+
+        <label for="textoApuracao">Texto da Notícia / Trecho do Despacho / Fatos Apurados</label>
+        <textarea id="textoApuracao" required placeholder="Cole aqui o resumo apurado, número do processo, data da decisão, valores ou trecho relevante. O motor editorial aplicará automaticamente presunção de inocência, direito de defesa e blindagem de terceiros."></textarea>
+
+        <label for="apuracaoFiles">Anexar Capa e/ou Slides deste Fato (opcional — JPG, PNG ou WebP)</label>
+        <input id="apuracaoFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+        <p class="hint">As imagens são otimizadas automaticamente (até 1400px em JPEG) para carregamento instantâneo e melhor nota de SEO/Google Imagens.</p>
+        <div id="apuracaoPreview" class="preview-grid"></div>
+
+        <label for="modoPublicacao">Fluxo de Publicação</label>
+        <select id="modoPublicacao">
+          <option value="pr">Fila de Revisão (abre Pull Request para você aprovar em 1 clique)</option>
+          <option value="direto">Publicação Direta no Site (commit automático na main)</option>
+        </select>
+
+        <button class="btn" id="btnEnviar" type="submit">Subir Imagens, Passar pela Curadoria e Publicar</button>
+        <div id="pubMsg" class="status-msg"></div>
+      </form>
+    </section>
+
+    <!-- SEÇÃO 3: ANEXAR CAPAS/SLIDES EM MARCOS JÁ PUBLICADOS -->
+    <section class="card">
+      <h2>3. Anexar Capas e Slides a um Marco Já Existente</h2>
+      <p class="hint" style="margin-top:0;">Use este bloco para subir as capas e slides que já criamos (Marco 00, Dossiê 01, Marco 01, Marco 02, Dossiê Fixo Fábio Lino, etc.) diretamente na linha do tempo pública.</p>
+      <form id="formMidia">
+        <div class="row-2">
+          <div>
+            <label for="midiaAlvo">Marco / Dossiê de Destino</label>
+            <select id="midiaAlvo"></select>
+          </div>
+          <div>
+            <label for="midiaModo">Modo de Gravação</label>
+            <select id="midiaModo">
+              <option value="adicionar">Adicionar às imagens existentes</option>
+              <option value="substituir">Substituir galeria deste marco</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="midiaFiles">Selecionar Capa e Slides (pode selecionar vários na ordem)</label>
+        <input id="midiaFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required />
+        <div id="midiaPreview" class="preview-grid"></div>
+
+        <button class="btn" id="btnEnviarMidia" type="submit">Enviar Capas/Slides e Atualizar Site</button>
+        <div id="midiaMsg" class="status-msg"></div>
+      </form>
+    </section>
+
+    <!-- SEÇÃO 4: EDITOR DE PALAVRAS-CHAVE DO RADAR DIÁRIO -->
+    <section class="card">
+      <h2>4. Palavras-Chave Monitoradas pelo Radar Diário</h2>
+      <p class="hint" style="margin-top:0;">Edite os termos consultados todos os dias às 08h (BRT) no Google News RSS. Use aspas para expressões exatas e <code>OR</code> para combinar variações.</p>
+      <div class="row-2">
+        <div>
+          <label for="kwJanela">Janela de Busca (dias)</label>
+          <input id="kwJanela" type="number" min="1" max="30" value="3" />
+        </div>
+        <div>
+          <label for="kwMaxCuradas">Máx. notícias curadas por dia</label>
+          <input id="kwMaxCuradas" type="number" min="1" max="25" value="10" />
+        </div>
+      </div>
+      <div id="kwList" class="kw-list"></div>
+      <div class="actions-row">
+        <button class="btn btn-secondary" id="btnAddKw" type="button">+ Adicionar Consulta</button>
+        <button class="btn" id="btnSalvarKw" type="button">Salvar Palavras-Chave no GitHub</button>
+      </div>
+      <div id="kwMsg" class="status-msg"></div>
+    </section>
+
+    <section class="card">
+      <h2>Blindagem Editorial e SEO/GEO Automáticos</h2>
+      <ul class="rules-list">
+        <li>Preserva todo o histórico anterior e empilha novas atualizações datadas na sub-linha do tempo de cada fato.</li>
+        <li>Aplica presunção constitucional de inocência, cláusula de <strong>Direito de Defesa</strong> e bloqueio de exposição de terceiros.</li>
+        <li>Regenera <code>index.html</code>, galeria com Lightbox, JSON-LD (<code>Report</code>, <code>FAQPage</code>, <code>ImageObject</code>), <code>llms.txt</code> e <code>sitemap.xml</code> com tags de imagem.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const ownerEl = document.getElementById('ghOwner');
+    const repoEl = document.getElementById('ghRepo');
+    const tokenEl = document.getElementById('ghToken');
+    const modoAlvoEl = document.getElementById('modoAlvo');
+    const wrapFatoId = document.getElementById('wrapFatoId');
+    const fatoIdEl = document.getElementById('fatoId');
+    const midiaAlvoEl = document.getElementById('midiaAlvo');
+    const dataFatoEl = document.getElementById('dataFato');
+    const cfgMsg = document.getElementById('cfgMsg');
+    const pubMsg = document.getElementById('pubMsg');
+    const midiaMsg = document.getElementById('midiaMsg');
+    const kwMsg = document.getElementById('kwMsg');
+
+    dataFatoEl.value = new Date().toISOString().slice(0, 10);
+    ownerEl.value = localStorage.getItem('onilx_gh_owner') || '';
+    repoEl.value = localStorage.getItem('onilx_gh_repo') || '';
+    tokenEl.value = localStorage.getItem('onilx_gh_token') || '';
+
+    modoAlvoEl.addEventListener('change', () => {
+      wrapFatoId.style.display = modoAlvoEl.value === 'atualizar_fato' ? 'block' : 'none';
+    });
+
+    function showMsg(el, ok, html) {
+      el.className = 'status-msg ' + (ok ? 'ok' : 'err');
+      el.innerHTML = html;
+    }
+
+    function getAuth() {
+      const owner = ownerEl.value.trim();
+      const repo = repoEl.value.trim();
+      const token = tokenEl.value.trim();
+      if (!owner || !repo || !token) {
+        throw new Error('Preencha Usuário GitHub, Nome do Repositório e Token na Seção 1.');
+      }
+      return { owner, repo, token };
+    }
+
+    function slugify(str) {
+      return (str || 'img')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'imagem';
+    }
+
+    // Otimiza imagem no navegador (máx 1400px, JPEG 86%) e retorna base64 puro
+    function otimizarImagemBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Erro ao ler imagem: ' + file.name));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Formato inválido: ' + file.name));
+          img.onload = () => {
+            const maxDim = 1400;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.round(w * ratio);
+              h = Math.round(h * ratio);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+            resolve({ base64: dataUrl.split(',')[1], ext: 'jpg', dataUrl });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function montarPreviews(inputEl, containerEl, defaultPrefix) {
+      containerEl.innerHTML = '';
+      const files = Array.from(inputEl.files || []);
+      files.forEach((file, idx) => {
+        const card = document.createElement('div');
+        card.className = 'preview-card';
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        const inpLegenda = document.createElement('input');
+        inpLegenda.type = 'text';
+        inpLegenda.className = 'img-legenda';
+        inpLegenda.placeholder = 'Legenda curta';
+        inpLegenda.value = idx === 0 ? 'Capa do marco' : `Slide ${String(idx + 1).padStart(2, '0')}`;
+        const inpAlt = document.createElement('input');
+        inpAlt.type = 'text';
+        inpAlt.className = 'img-alt';
+        inpAlt.placeholder = 'Texto ALT para SEO / Google Imagens';
+        inpAlt.value = `${defaultPrefix} — ${idx === 0 ? 'Capa' : 'Slide ' + (idx + 1)}`;
+        card.appendChild(img);
+        card.appendChild(inpLegenda);
+        card.appendChild(inpAlt);
+        containerEl.appendChild(card);
+      });
+    }
+
+    document.getElementById('apuracaoFiles').addEventListener('change', (e) => {
+      montarPreviews(e.target, document.getElementById('apuracaoPreview'), 'Dossiê Caso OnilX');
+    });
+    document.getElementById('midiaFiles').addEventListener('change', (e) => {
+      const label = midiaAlvoEl.options[midiaAlvoEl.selectedIndex]?.textContent || 'Dossiê Caso OnilX';
+      montarPreviews(e.target, document.getElementById('midiaPreview'), label);
+    });
+
+    async function uploadArquivoGitHub(repoPath, base64Content, commitMsg) {
+      const { owner, repo, token } = getAuth();
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${repoPath}`;
+      let sha;
+      const check = await fetch(apiUrl, {
+        headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}` }
+      });
+      if (check.ok) {
+        const existing = await check.json();
+        sha = existing.sha;
+      }
+      const payload = { message: commitMsg, content: base64Content, branch: 'main' };
+      if (sha) payload.sha = sha;
+
+      const resp = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+          'Accept': 'application/vnd.github+json',
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!resp.ok) {
+        const txt = await resp.text();
+        throw new Error(`Falha no upload de ${repoPath} (${resp.status}): ${txt}`);
+      }
+      return repoPath;
+    }
+
+    async function subirListaImagens(inputEl, previewEl, pastaSlug) {
+      const files = Array.from(inputEl.files || []);
+      if (files.length === 0) return [];
+      const cards = Array.from(previewEl.querySelectorAll('.preview-card'));
+      const ts = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+      const result = [];
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const { base64, ext } = await otimizarImagemBase64(file);
+        const nomeLimpo = slugify(file.name.replace(/\.[^.]+$/, ''));
+        const repoPath = `midia/${pastaSlug}/${ts}-${String(i + 1).padStart(2, '0')}-${nomeLimpo}.${ext}`;
+        const legenda = cards[i]?.querySelector('.img-legenda')?.value.trim() || (i === 0 ? 'Capa' : `Slide ${i + 1}`);
+        const alt = cards[i]?.querySelector('.img-alt')?.value.trim() || legenda;
+        await uploadArquivoGitHub(repoPath, base64, `midia: upload ${repoPath}`);
+        result.push({ arquivo: repoPath, alt, legenda });
+      }
+      return result;
+    }
+
+    async function dispararWorkflow(workflowFile, inputs, targetMsgEl) {
+      const { owner, repo, token } = getAuth();
+      const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/workflows/${workflowFile}/dispatches`;
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/vnd.github+json',
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ ref: 'main', inputs })
+      });
+      if (resp.status === 204) {
+        const actionsUrl = `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions`;
+        showMsg(targetMsgEl, true, `Solicitação enviada com sucesso! <a href="${actionsUrl}" target="_blank" style="color:#fff;text-decoration:underline;">Acompanhar execução no GitHub Actions →</a>`);
+      } else {
+        const txt = await resp.text();
+        showMsg(targetMsgEl, false, `Falha ao acionar workflow (${resp.status}): ${txt}`);
+      }
+    }
+
+    // Carregar fatos do timeline.json
+    fetch('./dados/timeline.json')
+      .then(r => r.json())
+      .then(d => {
+        (d.fatos || []).forEach(f => {
+          const opt1 = document.createElement('option');
+          opt1.value = f.id;
+          opt1.textContent = `${f.codigo} — ${f.titulo}`;
+          fatoIdEl.appendChild(opt1);
+
+          const opt2 = document.createElement('option');
+          opt2.value = f.id;
+          opt2.textContent = `${f.codigo} — ${f.titulo} (${(f.imagens || []).length} img)`;
+          midiaAlvoEl.appendChild(opt2);
+        });
+        const optFixo = document.createElement('option');
+        optFixo.value = 'dossie-fixo-fabio-lino';
+        optFixo.textContent = `DOSSIÊ FIXO — ${d.dossie_fabio_lino?.nome || 'Fábio Lino de Almeida'} (${(d.dossie_fabio_lino?.imagens || []).length} img)`;
+        midiaAlvoEl.appendChild(optFixo);
+      })
+      .catch(() => {});
+
+    // Carregar palavras-chave
+    const kwListEl = document.getElementById('kwList');
+    function addKwRow(grupo = 'Geral', query = '') {
+      const row = document.createElement('div');
+      row.className = 'kw-row';
+      row.innerHTML = `
+        <input type="text" class="kw-grupo" value="${grupo.replace(/"/g, '&quot;')}" placeholder="Grupo" />
+        <input type="text" class="kw-query" value="${query.replace(/"/g, '&quot;')}" placeholder='Ex.: "OnilX" OR "Onil Group"' />
+        <button type="button" class="btn btn-secondary btn-sm kw-del">Remover</button>
+      `;
+      row.querySelector('.kw-del').addEventListener('click', () => row.remove());
+      kwListEl.appendChild(row);
+    }
+
+    fetch('./dados/palavras_chave.json')
+      .then(r => r.json())
+      .then(cfg => {
+        document.getElementById('kwJanela').value = cfg.janela_dias || 3;
+        document.getElementById('kwMaxCuradas').value = cfg.max_noticias_curadas_por_execucao || 10;
+        (cfg.consultas || []).forEach(c => addKwRow(c.grupo, c.query));
+      })
+      .catch(() => addKwRow('Marca e Grupo', '"OnilX"'));
+
+    document.getElementById('btnAddKw').addEventListener('click', () => addKwRow('Novo Grupo', ''));
+
+    document.getElementById('btnSalvarKw').addEventListener('click', async () => {
+      try {
+        const rows = Array.from(kwListEl.querySelectorAll('.kw-row'));
+        const consultas = rows.map(r => ({
+          grupo: r.querySelector('.kw-grupo').value.trim() || 'Geral',
+          query: r.querySelector('.kw-query').value.trim(),
+          ativa: true
+        })).filter(c => c.query);
+
+        const cfg = {
+          janela_dias: Math.max(1, Number(document.getElementById('kwJanela').value || 3)),
+          max_itens_por_consulta: 8,
+          max_noticias_curadas_por_execucao: Math.max(1, Number(document.getElementById('kwMaxCuradas').value || 10)),
+          consultas
+        };
+        const jsonStr = JSON.stringify(cfg, null, 2);
+        const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+        showMsg(kwMsg, true, 'Salvando palavras-chave no GitHub...');
+        await uploadArquivoGitHub('dados/palavras_chave.json', b64, 'radar: atualizar palavras-chave monitoradas');
+        showMsg(kwMsg, true, `Lista atualizada com sucesso (${consultas.length} consultas ativas salvas em dados/palavras_chave.json).`);
+      } catch (err) {
+        showMsg(kwMsg, false, err.message);
+      }
+    });
+
+    document.getElementById('btnSalvarCfg').addEventListener('click', () => {
+      localStorage.setItem('onilx_gh_owner', ownerEl.value.trim());
+      localStorage.setItem('onilx_gh_repo', repoEl.value.trim());
+      localStorage.setItem('onilx_gh_token', tokenEl.value.trim());
+      showMsg(cfgMsg, true, 'Conexão salva localmente neste navegador.');
+    });
+
+    document.getElementById('btnRadarAgora').addEventListener('click', async () => {
+      try {
+        showMsg(cfgMsg, true, 'Acionando Radar Diário...');
+        await dispararWorkflow('radar-diario.yml', { modo_publicacao: 'pr' }, cfgMsg);
+      } catch (err) {
+        showMsg(cfgMsg, false, err.message);
+      }
+    });
+
+    document.getElementById('formApuracao').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnEnviar');
+      btn.disabled = true;
+      try {
+        const filesInput = document.getElementById('apuracaoFiles');
+        const pasta = modoAlvoEl.value === 'atualizar_fato' && fatoIdEl.value ? fatoIdEl.value : 'apuracoes';
+        let imagens = [];
+        if (filesInput.files.length > 0) {
+          showMsg(pubMsg, true, `Otimizando e enviando ${filesInput.files.length} imagem(ns) para midia/${pasta}/...`);
+          imagens = await subirListaImagens(filesInput, document.getElementById('apuracaoPreview'), pasta);
+        }
+        showMsg(pubMsg, true, 'Acionando motor de curadoria jurídica...');
+        await dispararWorkflow('curadoria-manual.yml', {
+          modo_alvo: modoAlvoEl.value,
+          fato_id: modoAlvoEl.value === 'atualizar_fato' ? fatoIdEl.value : '',
+          data_fato: dataFatoEl.value,
+          fonte_nome: document.getElementById('fonteNome').value.trim(),
+          fonte_url: document.getElementById('fonteUrl').value.trim(),
+          texto_apuracao: document.getElementById('textoApuracao').value.trim(),
+          imagens_json: JSON.stringify(imagens),
+          modo_publicacao: document.getElementById('modoPublicacao').value
+        }, pubMsg);
+      } catch (err) {
+        showMsg(pubMsg, false, err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('formMidia').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnEnviarMidia');
+      btn.disabled = true;
+      try {
+        const alvoId = midiaAlvoEl.value;
+        const filesInput = document.getElementById('midiaFiles');
+        if (!alvoId) throw new Error('Selecione um marco de destino.');
+        if (filesInput.files.length === 0) throw new Error('Selecione ao menos uma imagem.');
+
+        showMsg(midiaMsg, true, `Otimizando e enviando ${filesInput.files.length} imagem(ns) para midia/${alvoId}/...`);
+        const imagens = await subirListaImagens(filesInput, document.getElementById('midiaPreview'), alvoId);
+        showMsg(midiaMsg, true, 'Registrando galeria no timeline.json e reconstruindo site...');
+        await dispararWorkflow('atualizar-midia.yml', {
+          alvo_id: alvoId,
+          modo_midia: document.getElementById('midiaModo').value,
+          imagens_json: JSON.stringify(imagens)
+        }, midiaMsg);
+      } catch (err) {
+        showMsg(midiaMsg, false, err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
