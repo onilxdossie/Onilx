@@ -1,0 +1,100 @@
+name: Moderar Muro das Lamentações
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo_execucao:
+        description: 'submissao (novo relato) ou rebuild (reconstruir site)'
+        required: true
+        default: 'submissao'
+      assessor_escritorio:
+        description: 'Nome do assessor ou escritório declarado'
+        required: false
+        default: ''
+      cidade_uf:
+        description: 'Cidade/UF (opcional)'
+        required: false
+        default: ''
+      valor_perdido:
+        description: 'Valor aproximado perdido/travado'
+        required: false
+        default: '0'
+      mensagem_fabio_lino:
+        description: 'Mensagem anônima para Fábio Lino'
+        required: false
+        default: ''
+      origem:
+        description: 'muro_publico ou admin_manual'
+        required: false
+        default: 'muro_publico'
+      modo_publicacao:
+        description: 'pr (revisão obrigatória) ou direto (apenas via admin)'
+        required: false
+        default: 'pr'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  processar-muro:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Executar moderação do Muro e regenerar portal
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODO_EXECUCAO: ${{ inputs.modo_execucao }}
+          ASSESSOR_ESCRITORIO: ${{ inputs.assessor_escritorio }}
+          CIDADE_UF: ${{ inputs.cidade_uf }}
+          VALOR_PERDIDO: ${{ inputs.valor_perdido }}
+          MENSAGEM_FABIO_LINO: ${{ inputs.mensagem_fabio_lino }}
+          ORIGEM: ${{ inputs.origem }}
+        run: node scripts/moderar_muro.mjs
+
+      - name: Verificar alterações
+        id: git_check
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> $GITHUB_OUTPUT
+          else
+            echo "changed=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Carregar resumo do PR
+        if: steps.git_check.outputs.changed == 'true' && inputs.modo_publicacao != 'direto'
+        run: |
+          if [ -f /tmp/muro_pr_body.md ]; then
+            EOF=$(dd if=/dev/urandom bs=15 count=1 status=none | base64)
+            echo "PR_BODY<<$EOF" >> "$GITHUB_ENV"
+            cat /tmp/muro_pr_body.md >> "$GITHUB_ENV"
+            echo "" >> "$GITHUB_ENV"
+            echo "$EOF" >> "$GITHUB_ENV"
+          else
+            echo "PR_BODY=Novo relato recebido no Muro das Lamentações para revisão." >> "$GITHUB_ENV"
+          fi
+
+      - name: Publicar direto na main (somente rebuild ou envio manual direto)
+        if: steps.git_check.outputs.changed == 'true' && inputs.modo_publicacao == 'direto'
+        run: |
+          git config user.name "Dossie OnilX Editor"
+          git config user.email "editor@dossie-onilx.local"
+          git add dados/ index.html llms.txt sitemap.xml robots.txt
+          git commit -m "muro: atualização direta do Muro das Lamentações"
+          git push
+
+      - name: Abrir Pull Request individual para aprovação
+        if: steps.git_check.outputs.changed == 'true' && inputs.modo_publicacao != 'direto'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "muro: novo relato anônimo para moderação (#${{ github.run_number }})"
+          branch: "muro/relato-${{ github.run_number }}"
+          title: "[Muro das Lamentações] Novo relato anônimo para aprovação (#${{ github.run_number }})"
+          body: ${{ env.PR_BODY }}
