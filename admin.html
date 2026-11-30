@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painel Editorial v2 — Dossiê Caso OnilX</title>
+  <title>Painel Editorial v3 — Dossiê Caso OnilX</title>
   <meta name="robots" content="noindex, nofollow" />
   <style>
     :root {
@@ -145,7 +145,7 @@
 </head>
 <body>
   <div class="topbar">
-    <span>PAINEL EDITORIAL PRIVADO v2 • DOSSIÊ CASO ONILX</span>
+    <span>PAINEL EDITORIAL PRIVADO v3 • DOSSIÊ CASO ONILX</span>
     <a href="./index.html">← Voltar ao Portal Público</a>
   </div>
 
@@ -172,6 +172,7 @@
       <div class="actions-row">
         <button class="btn btn-secondary" id="btnSalvarCfg" type="button">Salvar Conexão Localmente</button>
         <button class="btn btn-secondary" id="btnRadarAgora" type="button">Executar Radar Diário Agora</button>
+        <button class="btn btn-secondary" id="btnRebuildAgora" type="button">Reconstruir Site Agora</button>
       </div>
       <div id="cfgMsg" class="status-msg"></div>
     </section>
@@ -276,6 +277,42 @@
         <button class="btn" id="btnSalvarKw" type="button">Salvar Palavras-Chave no GitHub</button>
       </div>
       <div id="kwMsg" class="status-msg"></div>
+    </section>
+
+
+    <!-- SEÇÃO 5: PUBLICAR RELATO NO MURO DAS LAMENTAÇÕES -->
+    <section class="card">
+      <h2>5. Publicar Relato no Muro das Lamentações (via DM / WhatsApp)</h2>
+      <p class="hint" style="margin-top:0;">Use este bloco quando receber um depoimento diretamente por DM ou WhatsApp e quiser incluí-lo no Muro das Lamentações com a mesma triagem de privacidade.</p>
+      <form id="formMuroAdmin">
+        <div class="row-2">
+          <div>
+            <label for="muroAdminAssessor">Assessor ou Escritório *</label>
+            <input id="muroAdminAssessor" required maxlength="120" placeholder="Ex.: Nome do escritório ou assessor" />
+          </div>
+          <div>
+            <label for="muroAdminValor">Valor aproximado perdido / travado (R$) *</label>
+            <input id="muroAdminValor" required placeholder="Ex.: 150.000,00" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label for="muroAdminCidade">Cidade / UF (opcional)</label>
+            <input id="muroAdminCidade" maxlength="60" placeholder="Ex.: Maringá / PR" />
+          </div>
+          <div>
+            <label for="muroAdminModo">Fluxo de Publicação</label>
+            <select id="muroAdminModo">
+              <option value="pr">Fila de Revisão (Pull Request)</option>
+              <option value="direto">Publicação Direta no Muro</option>
+            </select>
+          </div>
+        </div>
+        <label for="muroAdminMsg">Mensagem para o Fábio Lino *</label>
+        <textarea id="muroAdminMsg" required maxlength="1200" placeholder="Cole aqui a mensagem do investidor (CPFs, telefones e e-mails são mascarados automaticamente)."></textarea>
+        <button class="btn" id="btnEnviarMuroAdmin" type="submit">Enviar para o Muro das Lamentações</button>
+        <div id="muroAdminStatus" class="status-msg"></div>
+      </form>
     </section>
 
     <section class="card">
@@ -605,6 +642,47 @@
         }, midiaMsg);
       } catch (err) {
         showMsg(midiaMsg, false, err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btnRebuildAgora').addEventListener('click', async () => {
+      try {
+        showMsg(cfgMsg, true, 'Acionando reconstrução do portal com os dados atuais do GitHub...');
+        await dispararWorkflow('moderar-muro.yml', {
+          modo_execucao: 'rebuild',
+          assessor_escritorio: '',
+          cidade_uf: '',
+          valor_perdido: '0',
+          mensagem_fabio_lino: '',
+          origem: 'admin_manual',
+          modo_publicacao: 'direto'
+        }, cfgMsg);
+      } catch (err) {
+        showMsg(cfgMsg, false, err.message);
+      }
+    });
+
+    document.getElementById('formMuroAdmin').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnEnviarMuroAdmin');
+      const statusEl = document.getElementById('muroAdminStatus');
+      btn.disabled = true;
+      try {
+        showMsg(statusEl, true, 'Enviando relato para a triagem do Muro das Lamentações...');
+        await dispararWorkflow('moderar-muro.yml', {
+          modo_execucao: 'submissao',
+          assessor_escritorio: document.getElementById('muroAdminAssessor').value.trim(),
+          cidade_uf: document.getElementById('muroAdminCidade').value.trim(),
+          valor_perdido: document.getElementById('muroAdminValor').value.trim(),
+          mensagem_fabio_lino: document.getElementById('muroAdminMsg').value.trim(),
+          origem: 'admin_manual',
+          modo_publicacao: document.getElementById('muroAdminModo').value
+        }, statusEl);
+        document.getElementById('formMuroAdmin').reset();
+      } catch (err) {
+        showMsg(statusEl, false, err.message);
       } finally {
         btn.disabled = false;
       }

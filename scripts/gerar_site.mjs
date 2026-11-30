@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const TIMELINE_PATH = path.join(ROOT, 'dados', 'timeline.json');
+const MURO_PATH = path.join(ROOT, 'dados', 'muro.json');
 
 function esc(str = '') {
   return String(str)
@@ -18,6 +19,10 @@ function formatDateBR(iso = '') {
   const [y, m, d] = iso.split('-');
   const meses = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
   return `${d} ${meses[Number(m) - 1] || m} ${y}`;
+}
+
+function formatBRL(num = 0) {
+  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(num) || 0);
 }
 
 function catLabel(cat) {
@@ -53,13 +58,47 @@ function renderGallery(imagens = [], tituloContexto = '') {
   `;
 }
 
+function carregarMuro() {
+  if (!fs.existsSync(MURO_PATH)) {
+    return {
+      config: {
+        titulo: 'Muro das Lamentações',
+        subtitulo: 'Espaço anônimo para investidores registrarem quem era o assessor ou escritório responsável, o valor aproximado perdido/travado e deixarem uma mensagem para Fábio Lino.',
+        aviso_editorial: 'Os relatos publicados neste muro são declarações anônimas enviadas voluntariamente por terceiros, sem auditoria documental independente de extratos, contratos ou comprovantes pelo portal. Representam exclusivamente a percepção de quem os enviou e não constituem prova judicial ou condenação. O espaço permanece permanentemente aberto para esclarecimentos e direito de resposta.',
+        ultima_atualizacao: ''
+      },
+      relatos: []
+    };
+  }
+  return JSON.parse(fs.readFileSync(MURO_PATH, 'utf-8'));
+}
+
 export function gerarTudo() {
   const data = JSON.parse(fs.readFileSync(TIMELINE_PATH, 'utf-8'));
+  const muro = carregarMuro();
   const site = data.site;
-  const urlBase = (site.url_base || 'https://dossie-onilx.pages.dev').replace(/\/+$/, '');
+  const urlBase = (site.url_base || 'https://onilxdossie.pages.dev').replace(/\/+$/, '');
   const fatosOrdenados = [...data.fatos].sort((a, b) => (a.data_inicial || '').localeCompare(b.data_inicial || ''));
 
-  // Coletar todas as imagens para JSON-LD e sitemap de imagens (Google Imagens)
+  const relatos = [...(muro.relatos || [])].reverse(); // mais recentes primeiro
+  const totalRelatos = relatos.length;
+  const totalPerdido = relatos.reduce((acc, r) => acc + (Number(r.valor_numero) || 0), 0);
+
+  // Agrupamento por assessor/escritório
+  const mapaEscritorios = new Map();
+  for (const r of relatos) {
+    const label = (r.assessor_escritorio || 'Não informado').trim();
+    const key = label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const prev = mapaEscritorios.get(key) || { nome: label, qtd: 0, soma: 0 };
+    prev.qtd += 1;
+    prev.soma += Number(r.valor_numero) || 0;
+    mapaEscritorios.set(key, prev);
+  }
+  const rankingEscritorios = Array.from(mapaEscritorios.values())
+    .sort((a, b) => b.soma - a.soma || b.qtd - a.qtd)
+    .slice(0, 8);
+
+  // Coletar todas as imagens para JSON-LD e sitemap de imagens
   const todasImagens = [];
   for (const fato of fatosOrdenados) {
     for (const img of (fato.imagens || [])) {
@@ -197,6 +236,53 @@ export function gerarTudo() {
     `;
   }).join('\n');
 
+  const rankingHtml = rankingEscritorios.length > 0
+    ? `<div class="muro-ranking">
+        <div class="mono-muted" style="margin-bottom:8px;text-transform:uppercase;">Escritórios / Assessores mais citados nos relatos (soma declarada)</div>
+        <div class="ranking-chips">
+          ${rankingEscritorios.map(item => `
+            <div class="ranking-chip">
+              <strong>${esc(item.nome)}</strong>
+              <span>${item.qtd} ${item.qtd === 1 ? 'relato' : 'relatos'} • ${esc(formatBRL(item.soma))}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>`
+    : '';
+
+  const relatosHtml = relatos.length > 0
+    ? relatos.map(r => {
+        const blob = `${r.codigo} ${r.assessor_escritorio} ${r.cidade_uf || ''} ${r.mensagem_fabio_lino}`.toLowerCase();
+        return `
+        <article class="wall-card" data-wall-search="${esc(blob)}">
+          <div class="wall-card-top">
+            <div class="fact-badges">
+              <span class="code-badge">${esc(r.codigo)}</span>
+              <span class="cat-badge">ANÔNIMO</span>
+              ${r.cidade_uf ? `<span class="cat-badge">${esc(r.cidade_uf)}</span>` : ''}
+            </div>
+            <span class="mono-muted">${esc(formatDateBR(r.data))}</span>
+          </div>
+          <div class="wall-meta-grid">
+            <div>
+              <span class="wall-label">Assessor ou Escritório declarado</span>
+              <div class="wall-value">${esc(r.assessor_escritorio)}</div>
+            </div>
+            <div>
+              <span class="wall-label">Valor aproximado declarado</span>
+              <div class="wall-amount">${esc(formatBRL(r.valor_numero))}</div>
+            </div>
+          </div>
+          <div class="wall-msg-box">
+            <span class="wall-label">Mensagem para Fábio Lino</span>
+            <blockquote>“${esc(r.mensagem_fabio_lino)}”</blockquote>
+          </div>
+        </article>`;
+      }).join('\n')
+    : `<div class="wall-empty">
+        Nenhum relato publicado ainda. Use o formulário acima para registrar o primeiro depoimento de forma totalmente anônima — após moderação, ele aparecerá aqui no muro.
+      </div>`;
+
   const faqHtml = data.faq.map(q => `
     <details class="faq-item">
       <summary>${esc(q.pergunta)}</summary>
@@ -232,8 +318,10 @@ export function gerarTudo() {
       --text: #F4F4F0;
       --muted: #94A3B8;
       --border: #2C313A;
+      --ok: #15803D;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: var(--bg);
@@ -254,6 +342,20 @@ export function gerarTudo() {
       flex-wrap: wrap;
       gap: 8px;
     }
+    .quick-nav {
+      background: #15181C;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+    .quick-nav a { color: #CBD5E1; text-decoration: none; }
+    .quick-nav a:hover, .quick-nav a.nav-highlight { color: #FCA5A5; }
     .container { max-width: 1020px; margin: 0 auto; padding: 28px 18px 64px; }
     header.hero {
       border-bottom: 1px solid var(--border);
@@ -292,7 +394,7 @@ export function gerarTudo() {
       letter-spacing: 0.04em;
       border-left: 4px solid var(--red);
       padding-left: 12px;
-      margin: 36px 0 16px;
+      margin: 40px 0 16px;
     }
     .fronts-grid {
       display: grid;
@@ -354,7 +456,7 @@ export function gerarTudo() {
       padding: 8px 12px;
       min-width: 240px;
       flex: 1;
-      max-width: 340px;
+      max-width: 360px;
       font-size: 0.9rem;
     }
     .fact-card {
@@ -510,6 +612,163 @@ export function gerarTudo() {
       gap: 18px;
       margin: 14px 0;
     }
+    /* MURO DAS LAMENTAÇÕES */
+    .muro-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px;
+    }
+    .kpi-card.kpi-highlight { border-color: var(--red); background: #1A1517; }
+    .kpi-label {
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .kpi-value { font-size: 1.55rem; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+    .kpi-highlight .kpi-value { color: #FCA5A5; }
+    .muro-ranking {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .ranking-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ranking-chip {
+      background: #121518;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .ranking-chip span { font-family: ui-monospace, monospace; font-size: 0.74rem; color: #FCA5A5; }
+    .muro-form-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .muro-form-box h3 { margin: 0 0 6px; font-size: 1.12rem; text-transform: uppercase; }
+    .muro-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .muro-form-box label {
+      display: block;
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: #CBD5E1;
+      margin: 12px 0 5px;
+    }
+    .muro-form-box input[type="text"],
+    .muro-form-box textarea {
+      width: 100%;
+      background: #0D0F11;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+    .muro-form-box textarea { min-height: 110px; resize: vertical; }
+    .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: #CBD5E1;
+      cursor: pointer;
+      text-transform: none !important;
+      font-family: inherit !important;
+    }
+    .checkbox-row input { margin-top: 4px; width: auto; }
+    .muro-submit-btn {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 12px 18px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+    .muro-submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .muro-feedback {
+      margin-top: 12px;
+      padding: 12px;
+      font-size: 0.88rem;
+      display: none;
+      border: 1px solid var(--border);
+      background: #12161A;
+    }
+    .muro-feedback.ok { display: block; border-color: var(--ok); color: #86EFAC; }
+    .muro-feedback.err { display: block; border-color: var(--red); color: #FCA5A5; }
+    .wall-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .wall-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .wall-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      background: #131619;
+      border: 1px solid var(--border);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .wall-label {
+      display: block;
+      font-family: ui-monospace, monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .wall-value { font-weight: 700; color: #fff; font-size: 1rem; }
+    .wall-amount { font-weight: 800; color: #FCA5A5; font-size: 1.08rem; font-family: ui-monospace, monospace; }
+    .wall-msg-box blockquote {
+      margin: 4px 0 0;
+      padding: 10px 14px;
+      background: #121417;
+      border-left: 3px solid var(--red);
+      color: #E2E8F0;
+      font-size: 0.95rem;
+      white-space: pre-line;
+    }
+    .wall-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      padding: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
     .faq-item {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -576,6 +835,13 @@ export function gerarTudo() {
     <span>DOSSIÊ DOCUMENTAL • ARQUIVO ABERTO</span>
     <span>ÚLTIMA ATUALIZAÇÃO: ${esc(formatDateBR(site.ultima_atualizacao))}</span>
   </div>
+  <nav class="quick-nav" aria-label="Navegação rápida">
+    <a href="#frentes-heading">3 Frentes</a>
+    <a href="#timeline-heading">Linha do Tempo</a>
+    <a href="#perfil-heading">Dossiê Fábio Lino</a>
+    <a href="#muro-das-lamentacoes" class="nav-highlight">Muro das Lamentações (${totalRelatos})</a>
+    <a href="#faq-heading">FAQ</a>
+  </nav>
 
   <main class="container">
     <header class="hero">
@@ -626,6 +892,78 @@ export function gerarTudo() {
       </div>
     </section>
 
+    <section id="muro-das-lamentacoes" aria-labelledby="muro-heading">
+      <h2 id="muro-heading" class="section-title">${esc(muro.config?.titulo || 'Muro das Lamentações')}</h2>
+      <p class="subtitle" style="margin-bottom:14px;">${esc(muro.config?.subtitulo || '')}</p>
+
+      <div class="defense-box" style="margin-bottom:16px;">
+        <strong>AVISO EDITORIAL E DIREITO DE RESPOSTA:</strong> ${esc(muro.config?.aviso_editorial || '')}
+      </div>
+
+      <div class="muro-kpis">
+        <div class="kpi-card">
+          <span class="kpi-label">Relatos Anônimos Publicados</span>
+          <span class="kpi-value">${totalRelatos}</span>
+        </div>
+        <div class="kpi-card kpi-highlight">
+          <span class="kpi-label">Total Declarado pelos Relatos</span>
+          <span class="kpi-value">${esc(formatBRL(totalPerdido))}</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Assessores / Escritórios Citados</span>
+          <span class="kpi-value">${mapaEscritorios.size}</span>
+        </div>
+      </div>
+
+      ${rankingHtml}
+
+      <div class="muro-form-box">
+        <h3>Registrar Relato Anônimo</h3>
+        <p class="mono-muted" style="margin:0 0 8px;">Não coletamos seu nome, e-mail, CPF, telefone nem gravamos seu endereço IP. O envio passa por moderação prévia antes de ir ao ar.</p>
+        <form id="formMuro">
+          <div class="hp-field" aria-hidden="true">
+            <label for="websiteHp">Não preencher</label>
+            <input id="websiteHp" name="website_hp" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="muro-form-grid">
+            <div>
+              <label for="muroAssessor">Quem era seu Assessor ou Escritório? *</label>
+              <input id="muroAssessor" type="text" maxlength="120" required placeholder="Ex.: Nome do escritório ou assessor" />
+            </div>
+            <div>
+              <label for="muroValor">Valor aproximado perdido / travado (R$) *</label>
+              <input id="muroValor" type="text" inputmode="decimal" required placeholder="Ex.: 150.000,00" />
+            </div>
+            <div>
+              <label for="muroCidade">Cidade / UF (opcional)</label>
+              <input id="muroCidade" type="text" maxlength="60" placeholder="Ex.: Curitiba / PR" />
+            </div>
+          </div>
+
+          <label for="muroMensagem">Deixe aqui sua mensagem para o Fábio Lino *</label>
+          <textarea id="muroMensagem" maxlength="1200" required placeholder="Escreva aqui seu relato ou mensagem para Fábio Lino. Não informe seu CPF, telefone ou dados bancários para manter seu anonimato."></textarea>
+          <div class="mono-muted" style="text-align:right;margin-top:4px;"><span id="muroCharCount">0</span> / 1200 caracteres</div>
+
+          <label class="checkbox-row">
+            <input id="muroCiente" type="checkbox" required />
+            <span>Declaro que este relato é anônimo, não inclui dados pessoais sensíveis (CPF, telefone ou endereço residencial) e passará por moderação editorial antes da publicação.</span>
+          </label>
+
+          <button type="submit" id="btnEnviarMuro" class="muro-submit-btn">Enviar Declaração Anônima</button>
+          <div id="muroFeedback" class="muro-feedback" role="status"></div>
+        </form>
+      </div>
+
+      ${relatos.length > 0 ? `
+      <div class="controls">
+        <span class="mono-muted">MURAL PÚBLICO (${totalRelatos} ${totalRelatos === 1 ? 'RELATO' : 'RELATOS'})</span>
+        <input id="wallSearchBox" class="search-input" type="search" placeholder="Filtrar muro por assessor, escritório, cidade..." aria-label="Filtrar relatos do muro" />
+      </div>` : ''}
+
+      <div id="wallList">${relatosHtml}</div>
+    </section>
+
     <section aria-labelledby="faq-heading">
       <h2 id="faq-heading" class="section-title">Perguntas Frequentes (Fato vs. Status)</h2>
       ${faqHtml}
@@ -636,6 +974,7 @@ export function gerarTudo() {
       <div>
         <a href="./llms.txt">llms.txt (IAs)</a> •
         <a href="./dados/timeline.json">JSON Aberto</a> •
+        <a href="./dados/muro.json">JSON do Muro</a> •
         <a href="./admin.html" rel="nofollow">Painel Editorial</a>
       </div>
     </footer>
@@ -671,6 +1010,69 @@ export function gerarTudo() {
     }));
     searchBox.addEventListener('input', applyFilters);
 
+    // Filtro do Muro
+    const wallSearch = document.getElementById('wallSearchBox');
+    if (wallSearch) {
+      const wallCards = document.querySelectorAll('.wall-card');
+      wallSearch.addEventListener('input', () => {
+        const q = (wallSearch.value || '').trim().toLowerCase();
+        wallCards.forEach(c => {
+          c.style.display = (!q || (c.dataset.wallSearch || '').includes(q)) ? '' : 'none';
+        });
+      });
+    }
+
+    // Contador e envio do Muro das Lamentações
+    const muroMsgEl = document.getElementById('muroMensagem');
+    const muroCountEl = document.getElementById('muroCharCount');
+    if (muroMsgEl && muroCountEl) {
+      muroMsgEl.addEventListener('input', () => {
+        muroCountEl.textContent = String(muroMsgEl.value.length);
+      });
+    }
+
+    const formMuro = document.getElementById('formMuro');
+    const muroFeedback = document.getElementById('muroFeedback');
+    if (formMuro) {
+      formMuro.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btnEnviarMuro');
+        btn.disabled = true;
+        muroFeedback.className = 'muro-feedback ok';
+        muroFeedback.textContent = 'Enviando seu relato anônimo para a fila de moderação...';
+        try {
+          const resp = await fetch('/api/muro', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              assessor_escritorio: document.getElementById('muroAssessor').value.trim(),
+              valor_perdido: document.getElementById('muroValor').value.trim(),
+              cidade_uf: document.getElementById('muroCidade').value.trim(),
+              mensagem_fabio_lino: muroMsgEl.value.trim(),
+              website_hp: document.getElementById('websiteHp').value,
+              ciente: document.getElementById('muroCiente').checked
+            })
+          });
+          const data = await resp.json().catch(() => ({ ok: false, erro: 'Resposta inesperada do servidor.' }));
+          if (resp.ok && data.ok) {
+            muroFeedback.className = 'muro-feedback ok';
+            muroFeedback.textContent = data.mensagem || 'Relato enviado anonimamente para moderação!';
+            formMuro.reset();
+            if (muroCountEl) muroCountEl.textContent = '0';
+          } else {
+            muroFeedback.className = 'muro-feedback err';
+            muroFeedback.textContent = data.erro || 'Não foi possível enviar agora. Verifique os campos e tente novamente.';
+          }
+        } catch (err) {
+          muroFeedback.className = 'muro-feedback err';
+          muroFeedback.textContent = 'Falha de conexão ao enviar. Tente novamente em instantes.';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+
+    // Lightbox de imagens
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightboxImg');
     const lbCap = document.getElementById('lightboxCaption');
@@ -692,7 +1094,7 @@ export function gerarTudo() {
 
   fs.writeFileSync(path.join(ROOT, 'index.html'), html, 'utf-8');
 
-  // llms.txt para GEO
+  // llms.txt para GEO (inclui resumo agregado do Muro das Lamentações)
   const llmsLines = [
     `# ${site.titulo}`,
     `> ${site.subtitulo}`,
@@ -711,12 +1113,17 @@ export function gerarTudo() {
       `Direito de defesa: ${fato.direito_defesa}`,
       ''
     ]),
+    '## Muro das Lamentações (Relatos Anônimos Não Auditados)',
+    `Total de relatos publicados: ${totalRelatos} | Valor total declarado: ${formatBRL(totalPerdido)} | Assessores/escritórios citados: ${mapaEscritorios.size}`,
+    `Aviso: ${muro.config?.aviso_editorial || ''}`,
+    ...relatos.slice(0, 30).map(r => `- [${r.codigo} | ${r.data}] Assessor/Escritório: ${r.assessor_escritorio} | Valor declarado: ${formatBRL(r.valor_numero)} | Mensagem: "${r.mensagem_fabio_lino}"`),
+    '',
     '## Perguntas Frequentes',
     ...data.faq.map(q => `- P: ${q.pergunta}\n  R: ${q.resposta}`)
   ];
   fs.writeFileSync(path.join(ROOT, 'llms.txt'), llmsLines.join('\n'), 'utf-8');
 
-  // sitemap.xml com extensão de imagens para Google Imagens
+  // sitemap.xml
   const imgXml = todasImagens.map(im => `    <image:image>
       <image:loc>${esc(im.url)}</image:loc>
       <image:caption>${esc(im.alt)}</image:caption>
@@ -749,7 +1156,7 @@ Sitemap: ${urlBase}/sitemap.xml
 `;
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), robots, 'utf-8');
 
-  console.log('Site estático, galeria de mídia, llms.txt, sitemap.xml e robots.txt atualizados com sucesso.');
+  console.log('Site estático, Muro das Lamentações, galeria, llms.txt, sitemap.xml e robots.txt atualizados.');
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
