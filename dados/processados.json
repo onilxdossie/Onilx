@@ -1,6 +1,63 @@
 {
-  "ultima_execucao_radar": null,
-  "urls_processadas": [],
-  "titulos_processados": [],
-  "log_execucoes": []
+  "ultima_execucao_radar": "2026-12-05T11:44:55.757Z",
+  "urls_processadas": [
+    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOaktpX1N4QnBZczdDZUl6OHUwTWpVTnJsVzNhUWZJNkRWRHY2bXh6MWthNnpFT2tDa3hVNUdVamdaN2Q3MXJqWjlMRk1xS2M4SDAzdDRoYkRucU9sVDNHNnQ0TTVCT0tvMWdvenYyX09xT2ZOclo1WnVqSHRabDJZMFhBWnJVVFlzTU1YMjMyY05PeDk0ZUp1d1RFdlJNUEVOeHJ1ZEFpYVRzcEU4cmUycGF5eXIxamlNaEVj?oc=5",
+    "https://news.google.com/rss/articles/CBMigAJBVV95cUxOSnluMGhueXZnWTE3Y01kWmtpSTRESEkxdzBzeFJNOHFWaC1wcnZxSXBsR01kUVZtSk5PMGFSZTJZc0o0NFc3bXdWM0tsSEVza0x3dWdGMlR4S0lEbFQ4Smc2WkZQM3JsMEhlTGxJSV91bVRJLWZ2bkVpVG9PbXhLTmUtejNoam96VkFodmh4TEtHSVNSZ3RJM29jNzJvaXdJTDYxN0dRTjZCNzdEWWFobVNEOUx5d1pUaEtjRTVIMU5Ha3g1QWVCaV9mVG1XUmRsNVNIVVE4LTNOdmZOZDlZcFFhMDljRFZaaWJucS1tMkpudTRkbG8wWmxqR0JJRkNh0gGPAkFVX3lxTE9ZOGhhbXZEaDd2SENjRUVfZkJBaHVGd18tenA1NkJvR3BFeUdiOVoyS2hMTFBSMjZvRVNOYVF1dzdJQmhhaFZZZ01IN0lsNVlSeUZ1M2ptdGVaaDhqenJTcnR1RGk3QUlYbHlHN1d0cWc2SV9xZzZSVVUyQVNBTDNuTnVKZ0ZyNVQyU2JYQldPV1NMVk1iWXhvakdpQmVCMHp5WG5weENvN0ZheTVPeWNqMHpiZk45SXU4eGZablBCNkJsRzlORUp5clRuREE3c3puay1pNFdKcEVYQklFb2lYcWlsODlGUFlQaDd0VTYzd1VzcUJFa2UtYThDYmhnbkxERWNFMTA5VjA1NmphOTA?oc=5",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQUjJiWXNVVDRzZjlvWUlGZzROVVV6U0ZXMi1Qelo0UDdxdHNzaS0zNEsyRThlZHQ0d2RLb1dkbTdTVTRoUENFRUViTmR0b09ZOUdFMElRcy1Oa3pFeXhQeHBXeEhPUVFuOXM4dlIxeXVDZllaWU5YdGM3TFhGblNJa21GVXFKQ0RlUDlyWF9SUnk2eV90anBaQW5WZUQ1VkNyTmoyM0M1anpMQQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiywFBVV95cUxOSS1yNUhXTURicURZUW9MWmxfbGRoSURwOGx6bU5xZkFCcmRSTEQ5ZUYtX29mcE5aaFVmeGtOVEtvOXpvZnR3aWdWZV9EYUoyYi1ZVy1UZWlzUFRDQ2RodUNDU3l2T1YyM0tJa0ZOa2RlMDJvZ0VTZ0dBMGNjaEQ0RFVpZjJFQU5jXzZnX2ZRQ2ZsNUsxTmdHcWc4RG5kSjFWcW9WbXBHUFJXVVFwdFI4blhSREVEMThrc2FHMm00NzJoY05XRUlHdWJBQdIB0AFBVV95cUxNQ3IzeHk4QURWd1IydkhRTzM5MUZJRW9LOWpXMHdOQkdWemJBcXJYX0Q4WjZXWUoxZEpIdmgzamg5M1A1UTdSNkNwN3VKMkFhcDNBUkdEdWtlNWExOGprRUMxTkFHVW1BZzNRRDUxMWw4Vy1BcUMzdXNFSXlyTWN0SWdvY1c5Ymg2bW9SRjZoTVZTMndKbFZHaktkOE52aUtLU1pyc0syTjFKcHRyR29yZEZQZ2xIRi1TZXRWWFEwTmczbEN3aUJ1RjVaTFNuVU1s?oc=5",
+    "https://news.google.com/rss/articles/CBMiygFBVV95cUxOdFRiQThtR1U4ZER3MXR5MmNkd3RJbXRGUHlndlc0Yi1LZTZVR0Z1X1N3aFhCcVhRNDNkUHZFUWlMSUhKRzdIRTNUNTVhSlBlZkg5ZWVoZk1fUzVyVjVOZXhsbmhQMGpycGxrQUtTSEVrQ3k5Z3g5RnljZ1JjT29FTFViM0hvUDNkNW5KclJMS3hQVGU2WUVzZlJtd2NkRjR1Y1QwVzFpUF9lb000bWRkUko0RGpKT3N6UnBvZmpKQkNEam1SNlQ2UmZ3?oc=5",
+    "https://news.google.com/rss/articles/CBMijgFBVV95cUxNZnFFajVxY1pyaV9fdjVvN2JhTGtXei02OGpoOUhUTFd5WVVtZlliSURaS1BlUk83Y1ZNcW80U0ZndGJzX1o5bjZ6aGozYnU5WEtjNEFfOTVQQUhCLUNzUkZfMkhhOW5pOFNacmhyTmtaaGpCN0FZb3dGbGU3Tkw0U0xjZEhvN1hIVzBheVhR?oc=5",
+    "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPM1ZhUGRYanpwTUxJV1lMbU1POVRGbDdUQlhmQWtUdDR0Nm5lcFdrZkxZdFhqYVVlRzJOdEJSMWJ0WGVmSk03OFhGYk5jWHozV3VoU1ZqT2VnclI4a0YtOEhuRjZDMTJ1b2ROT0hzdjN4YnBCeS1CZW5mRE5ZWWZJVk5ISG04TUZqeTYwUHlUWDVpcE5WbnItaFYtVGZ6N0szOW42cXpocmtWZncwRU5XUHg2U2tVZUpPeTBwUGNEaXRacEU?oc=5",
+    "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTEpyR1dMY2QxVWw0Y1NScEppTkZnNFRtRUFfbkE4TUlHVG1kMTZ3cTc4SDhlUEZLS21UdnJUY1F5a1ZSc05EVXFqNml4TVpEVHU0YWF3aXpPZzRDZy0zbVlsTjBMSU5oMjhwWl9sUHNDR25FR0h2cW0wY3otYjJBcnU1QWo4ekx1dGJpNlJMOUpoWi1FWmotcEtGQQ?oc=5",
+    "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQb3BZRjJBV3lxS0F3Qkx6UVgyaWJJNVNSQmhYNEJTbnhQcDNweF9fOWNTa1ZqWnhzYkR0Z0t1OU9qOFVQdFprbnMzbXhyNmlXY2lhUWc1bmpZN3BsalM0MzI2UUFMbk84Z0stdUQtZUZFTWFyVmFQVmQyU0YtT29mNjFTWVNySURUVFE0eEt3MkFPb2RpWFFLakJYSUg5OV8xYjVFOUFZaUNiZmE3S2YtQk5BWXpwenpaa18tcmNyT3dMakxiNnY0NTRPRmNFQV9NRGVv?oc=5",
+    "https://news.google.com/rss/articles/CBMimgFBVV95cUxQbVU4Q20zSVdSUFJnenhWMkdfNFE4MjB4engtWXE1QWFNUWFDenoxNnBUcWs3a1l0ODF0Y2s5ZFBxaG5rX2w1ekppbVNrQkJMTGxUZFRrSXFYQ3FIS210U0FVV3FvX0lFcjFjaUtIU3h5QUFOVERyc1RET3YzWHZMaG5Va0x1NjlkdVJoYzN1Y2xVcDJoNVN3bmd3?oc=5",
+    "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQV2lRQ0VmQ1NfTkx5Qk43YUJxM1FaTWNtbUlEZEdSTkJPelFsQXFPRTNHSFQ2SjlsS0QyazA4N1ZhZkJCX0VCaUF3Mk1GN3paQnh5Zms3OEd6bmNvQXZRTWpwUmVtaDRFTVhrczhEcnpUNUVIcVZzN0gyY0EwOGZ3ZFQwNEYyQlFQcDRwMVZHakFCWE1QRTNqUGcyYks0MXg1Ny0wVUJ5a3VBc2Z1Nk5iLVMtQ1YxY1NhQ0xtaVZjX1N6WGVPVFhreWZFTmllbjIzU0xQX2JKem5LbE1IUDF1U2RGVUlLc2syaVBJOUZCQdIB7wFBVV95cUxQV2lRQ0VmQ1NfTkx5Qk43YUJxM1FaTWNtbUlEZEdSTkJPelFsQXFPRTNHSFQ2SjlsS0QyazA4N1ZhZkJCX0VCaUF3Mk1GN3paQnh5Zms3OEd6bmNvQXZRTWpwUmVtaDRFTVhrczhEcnpUNUVIcVZzN0gyY0EwOGZ3ZFQwNEYyQlFQcDRwMVZHakFCWE1QRTNqUGcyYks0MXg1Ny0wVUJ5a3VBc2Z1Nk5iLVMtQ1YxY1NhQ0xtaVZjX1N6WGVPVFhreWZFTmllbjIzU0xQX2JKem5LbE1IUDF1U2RGVUlLc2syaVBJOUZCQQ?oc=5",
+    "https://news.google.com/rss/articles/CBMi4wFBVV95cUxORkRlSnB2R19lMTI3SlN4QWUtLXR2MWd5RTRVMnE1d3hZTmp0cjJRcjlhM25HbXk2eno4aTVlNGFub1JwNUpEbzZQUTB0ZWkxeDI0NlVNWEY3VmxtVWFOYTJTY3h5NUtudXlCUWhXbElNZ3pSYkgxZkVVYzMzcllNVW9fdWkxaTJ2R1hDalBLWTZsZ0twSHNSdHAycXcxUEkxZ2JyS2FMUElBUUc3V3hObWdGMWY1bHJxdTdzaW16UHNWYWdMN2Fzb0FTcndJZk04bXYyeU9YVUF1REoya0FBbF9IOA?oc=5",
+    "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOYWxIWnNuaGMzRXdmQU1kN25TZG10R29GNXVpVVp5TkJaQ2FoR095aEdyTEpjTFVuYTFQc281RVViYzl2VWs5ZnJTTmIteWxqOWxWaWxkM3gxWTlXUlVYYnZMMXdYeExyY3g2c2YxQVVIQzFfU1ZNNFdpVnF3dzlHQjZNck1aTjFmTWFvQ0duLWlacmV5T3BoV1lKYjY1Vzg0VG5YY0xCc1FMQlV2VEJFelZsUWNhd05GZmpTQ2ViZUZaWk5QOWRDXy04M2w4YUJfWkNsVXlVV0xkVFYxYjJTeFk1WURGUQ?oc=5",
+    "https://news.google.com/rss/articles/CBMilgFBVV95cUxQaWU2dFNfQWM2SzdRT2dRX3U2ZzdqZFJZamxIZnlIUWY4R3JkbkF6SkFBT2lDbDkwUVN4aVNPVnpjNGk0M0NRdk14Q3pWUDdxdVVPcWo2VTBpMTEwSzlfUmdDVENxaUJvTHR0RnhWVmJnNTVNQ1h5aUVUYmxfQ3BycE1XR1JpRlBoQ2pvMnBkSzZ1ZEJQQVE?oc=5",
+    "https://news.google.com/rss/articles/CBMioAFBVV95cUxPeG1BSVdNS09nMFRjQUs0SE8zZm5UWFV6QjN4cjNNUzQ1YmZuWUFhbHBIMzdybjZKVVhUd1dqUkU1c1NtMHhJcTFKeElYSGtqWXFYVndGWF8waFZGYkdlVXRaTk1vZ0p4S09fb1YyZ0NQdUJUQjNEQ0IzeXZzekdaYk5TOWlNaDJMQmd5dG40WElmTTFFUjZpNG1NNGFNczVD0gGvAUFVX3lxTFBxdjU4dm1zR0lSQWNiTnhCNVhuR25CR3I1dThwQ1I5WGhCa1Q5OU80NWs4aDlkWE1tN3FLekVna1lueWY0dmxXLXBaUm9pblZEa0tPdkdSQkRiajNGQnNtcW45cy10b1lTdGxnSU5EVHBxRjcyRVI1RFpXTHFUcjdySHhCUjFTQmItalFkTnJHT3BuWFpnTmtNMFdrVlpxN2RFMTgxSFF1bzNzVllPMzg?oc=5",
+    "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPUHlURnlwMmRjSC13QzAzTUdtUjEwSG0tM1lmNmFSRFVzUllLMGhJQ1NhN2xEbEZOQnNCYXRxcTRGamN2eE5McHA4SFFXRXdTWnJ1UW9aUTJZMEt1ZVdfUTc5QnJOU0puVHpIOVNxY1loUzFEelh6VEZCbGhEVHpTcW8xZHVxY1NPa1VCZm5yRS1LTk1RZ0MtcU5yTzlocmpJekxHUDZ3VzV6TDNFQmNkRkxWTkZHU1FTdmpjdHpIcndwWXpCUnpUbzB6M0JieGRBRGNB0gHYAUFVX3lxTE5UU01UcXE3dHlMNG1KTjBRUVg4bkpOQWZZTGZkMXk1M3M3TkJMaWJYVUVtWE5MNlQzZ05vTmZPMEVfM0dzUXctQVJKdXZVbHNyUzFJN0pDUlJYNFJ5czNPd0hSTVdWcFBYRjdzUm4yVmg3M0VZR2ZNdkc4LXhvMGxuazhsaFNTeW5GaE8yN3NqaE56QW12c1FxWFJLdm9tSm1pcmpMbGpuLWhWMUoxRjMtakNqd2czMWp2RUFYOGYtVjU3ek9HdnNLNXRpcndUSjcxTTNoUnB6dg?oc=5",
+    "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQ2RDdW5KMkplS1N1UFNsYjRJbkZTTC00OXkxa2FBYUdlTlhsSWtEUzNLd0psdTJjaW9PTllxZFBiS3lKdWNQOUd5cVZZSjN2azBuWERSS0ZTUU9DZ0V5dHBZaThVd2hNZjBWcVltQWRXUE9jaVYzWlFfWllPSjZzN3VKN0RBRWVZNEh6NU5tRzhVeGVEU3B3dHZIVlQ0SktVcmt1Nkl5VEhOUmJ3OFlzbnJjZ2ZsSVVi?oc=5",
+    "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOWXZmbFVoeFBDS0U1SDZxQTlDNEFmbXF5QjcxSnhnRkJuTTJBWDViaVhheXFaOUoyVWpYVmt4NHFSaThlRHFseFkwWmJvTm1sMll6TE4xWWlRQ2VRUzJkS3EwUVNyejF0Z0FUc1dNc2dTdm1LS2E1UWJqNFdvLUxpR3lHcnJYbTJ2SGFZLWlyZXh3ZTQyN0pieS1fTWJKUVo5VTJobkp3RXMtSTc3a3BRLXNIN0U4VlAyWDVDVUJ6NFBRbjdyblM2eE1MNjBrUHE0SnRDYWVwRkhnSkxsR2ItbnhjU3B1ZEFsMkRnNjBlRdIB7wFBVV95cUxOWXZmbFVoeFBDS0U1SDZxQTlDNEFmbXF5QjcxSnhnRkJuTTJBWDViaVhheXFaOUoyVWpYVmt4NHFSaThlRHFseFkwWmJvTm1sMll6TE4xWWlRQ2VRUzJkS3EwUVNyejF0Z0FUc1dNc2dTdm1LS2E1UWJqNFdvLUxpR3lHcnJYbTJ2SGFZLWlyZXh3ZTQyN0pieS1fTWJKUVo5VTJobkp3RXMtSTc3a3BRLXNIN0U4VlAyWDVDVUJ6NFBRbjdyblM2eE1MNjBrUHE0SnRDYWVwRkhnSkxsR2ItbnhjU3B1ZEFsMkRnNjBlRQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiugFBVV95cUxNdkFPTnNoZEZfM0twdjlCSUtyODhxYVNJZ2c5WkVWUG9RM1BhYTVXU0ZQbWYteFhzaExxZ3hZNHVtbEdWWHhKNzNpMmJuU0VyZUs3ZnNDUUJBWW1tQy1tTlV4WG5qYVlRWUFiN05VX21MMUlwLTNubEhOSTZiM3hYZ2l2Q2p5a2c4alYwWjl3SnRxRjR4U3BCU0lVVmpnY0JnaGxNQmVQc2g2cHJkMFdMaEF5R3dmbXRDcFE?oc=5",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPVWdBamlyWHV3bnNlbVB5aDZMNFhuZFU4OHdxUVV1OEhQczVha09HZ1FHU2dyWjlzQTRYR0c5MFRZaUZIZjZOZzk1MF9JdWM5LWxPckVfZk5ZV0RNcXhRRmVKcVlHRzh3ZG9sX0RHRHhreVJpTTd4Y1h3X1piRUpCQ2FuaXNhajR6WFJHOVpYRTlELW5mdVNFcjBmN3BVZW9DTDU0NGt2UHc?oc=5",
+    "https://news.google.com/rss/articles/CBMid0FVX3lxTE15Z3JHZVpsWm5FSGxrZWRpakE1cEVpMlhyYnc3R0lmVEtKaV9fcGw5NDVyTVRHYTg0cEYzME9IRWxkTGNDUlVTWEJzaUJJdnBxbWFXN19EOFZCNndlM2tNSWgxYmNzcHBMVTRaXzFOSVhHb0lMb1JB?oc=5",
+    "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRHpHWHNYTUt0TkZkeVhYM2ZYUlFiNGNHQmNfd0FtRFpjS1dLOVI4a1d6NmVvZGszbTRJaHFUUTd4R1BtUlFPRTZlQjFjdXNzajZ1enREWG5oNE9Xd1k4X0hkMXJUVnNDX3g4VUFXajY5NEFUTzQ3R3VTWjVLbTh3NWgzU1BIWm5FVHV3OFBwMDNtY05iMFBJREdmVUhtUnNXbnFYb1RLQnlnQWUwakVRUTh2MXRFSFlxdEVmMFlSSjY?oc=5",
+    "https://news.google.com/rss/articles/CBMiswJBVV95cUxOb2htT1pWcE5vQzdaR05qY0ctNVlaVHVGb1o5SFpORk1jcU5pVm5ENmFLbmVTeHBTeHpwMzhKd1kwVDRraUVzdFpWeEU4bHJvXzFNRHZOOTVkaTUtcXNPeEJNdVp3alJTdmpZTFdNOEY2MHdUWUZqdE85VkJYbWFuaHNkRnFwMlhvZVJOOW0wSWRqQ1M0S2ZpamItWWQ5UXZ6QnlmRmQySmh0TUR2S0dUc2c4d1FOcmRTRHV3UTd3cXNCSnB1UWhUcmNxcFdKZEQ3RWtUMERWTndFZG80RVhsNUpzTW1HTTZPMXZiT0VqVGpLUkhXRTNEUm95aHhTbUt3ZHp4bmpFcDk2TThieHc3NW43U19kZ1pQYUdyQm1wRG1rUjhmTnFRMnlPVHlrTGFtWUpz0gG4AkFVX3lxTFA5WWp3bEFvU2g2UW41YnduT3dqYkpkSV9jVmthcHBvVldRWjNPRWVLXzRwVG9SMm8tSDZGVEJjNEZSdXF2dEx2VVJId1BpdTFTNHkyQjhZOTdXR2Zwak9MRy0tb29SZDc3ekt4YzFzclIwSW95WHExcXpaTFZDMFRlclpJLVBuVmxzQ0VoUTY4QXdHQkU5TFVSa3pVbXNYUHQzNWJNTVlFbkxmT1Y3N2t1Q3d1ZGM2bEplZVFQWWpSaTQ4ejRrUEdCZldIaDhsbk1Ud2cwMHEtcjJOTkdsbWtZUU8wWkVJaUUzeE9LQnk5Q21zNTNueEdfYTVfaFczUTdRT0dXd1RhUGNTSS1lMlp6OVhkZXkzZk5odFA0SmFhZmVycVZwampuN1hKQzBqc0tvNVFiZFJLMA?oc=5",
+    "https://news.google.com/rss/articles/CBMingFBVV95cUxQLWtYV1FLMWYyY3U5MGRnLWZhSnBYLWtTeEdyUEV2UmdETGlOVFY3SzJ2Q1gteU8xYng4MEN0M1V3UkUyME81azFBXy1pejZCUWNlVGhGM2xONWJVaFowRW1DOXFCSVIwTC1SZEdONkZOb3BOZUktRnpGYTJhd3JQbk4wd21KazhSR3pyR3NGc3R4Znh1ZXRSUUNjdjRqUQ?oc=5"
+  ],
+  "titulos_processados": [
+    "vídeos mostram paulo guedes em evento da onilx, suspeita de fraude pela pf - cnn brasil",
+    "defesa de dono da onilx pede revogação de prisão preventiva e fala em ‘devolução de valores’ a investidores - valor econômico",
+    "caso onilx: investidor diz que presença de paulo guedes dava credibilidade - band",
+    "justiça mantém prisão de fundador da onilx e cita jato de r$ 25 milhões, ferrari e ligação com braiscompany - livecoins",
+    "painel s.a.: paulo guedes participava de imersões com clientes da onilx; veja vídeo - folha de s.paulo",
+    "onilx comprou jato de r$ 25 milhões de gusttavo lima, diz pf - painel político",
+    "vídeos mostram paulo guedes estrela de evento da onilx, investigada por fraude com criptomoedas - brasil 247",
+    "maringaense perde restaurante com aplicação na onilx - maringá mais",
+    "empresa de paulo guedes firmou contrato de r$ 10 milhões com grupo do pr investigado por esquema de pirâmide - portal verdade",
+    "pf mira fraudes com criptomoedas em londrina e outras 18 cidades - portal verdade",
+    "como é o jato de luxo de r$ 25 milhões apreendido em megaoperação da pf com alvos em maringá; conheça a aeronave - gmc online",
+    "pf apreende jato de r$ 25 milhões em operação com alvos em m - plantão maringá",
+    "empresa de paulo guedes firmou contrato de r$ 10 milhões com grupo do pr investigado por esquema de pirâmide - brasil de fato",
+    "onilx já era alvo de alerta na cvm em 2022, durante gestão guedes - painel político",
+    "piloto agrícola perde r$ 190 mil em esquema bilionário de fraude em criptoativos: 'não acredito muito em reaver os valores' - g1",
+    "vídeo: defesa de fundador da onilx pediu soltura em audiência de custódia, mas mpf justifica manutenção da prisão - livecoins",
+    "pf: paulo guedes tem contrato com empresa com \"trânsito financeiro\" do pcc - cnn brasil",
+    "grupo de cripto acusado de pirâmide comprou jato de r$ 25 milhões de gusttavo lima; pf vê lavagem - estadão",
+    "ex-ministro da economia paulo guedes tem contrato de r$ 10,8 milhões investigado pela pf - mundoba",
+    "justiça quebra sigilo de paulo guedes em caso de fraude com criptomoedas - band",
+    "investigação sobre paulo guedes: dono da onilx pede deixar a prisão em troca de devolver dinheiro - revista fórum",
+    "polícia federal investiga paulo guedes em operação contra fraude com criptomoedas - jornal grande bahia",
+    "onilx em maringá: empresário perdeu restaurante e investidor aplicou cerca de r$ 6 milhões; as histórias de quem aplicou as economias e agora tenta recuperar o dinheiro - gmc online",
+    "fundador da onilx segue preso após audiência de custódia - spacemoney"
+  ],
+  "log_execucoes": [
+    {
+      "data": "2026-12-05T11:44:55.757Z",
+      "consultas": 13,
+      "candidatas": 24,
+      "alteracoes": 0
+    }
+  ]
 }
