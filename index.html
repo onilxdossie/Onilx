@@ -170,6 +170,31 @@
       padding: 20px;
       margin-bottom: 18px;
     }
+    .fact-card-latest {
+      border-color: var(--red);
+      box-shadow: 0 0 0 1px rgba(185, 28, 28, 0.35);
+    }
+    .latest-badge {
+      background: #F4F4F0;
+      color: #111315;
+      font-family: ui-monospace, monospace;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+    }
+    .sort-btn {
+      background: #121518;
+      color: #FCA5A5;
+      border: 1px solid var(--red);
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      font-family: ui-monospace, monospace;
+      white-space: nowrap;
+    }
+    .sort-btn:hover { background: var(--red); color: #fff; }
     .fact-header {
       display: flex;
       justify-content: space-between;
@@ -474,6 +499,30 @@
       color: var(--muted);
       font-size: 0.92rem;
     }
+    .radar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .radar-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .radar-jump { text-decoration: none; color: #FCA5A5 !important; border-color: var(--red) !important; }
+    .radar-jump:hover { background: var(--red); color: #fff !important; }
+    .radar-title { margin: 4px 0 6px; font-size: 1.08rem; line-height: 1.3; }
+    .radar-title a { color: #fff; text-decoration: none; }
+    .radar-title a:hover { color: #FCA5A5; text-decoration: underline; }
+    .radar-summary { margin: 0 0 10px; font-size: 0.92rem; color: #CBD5E1; }
+    .radar-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.8rem; }
+    .radar-ext { color: #93C5FD; text-decoration: none; font-family: ui-monospace, monospace; }
+    .radar-ext:hover { text-decoration: underline; }
     .faq-item {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -541,10 +590,11 @@
     <span>ÚLTIMA ATUALIZAÇÃO: 30 NOV 2026</span>
   </div>
   <nav class="quick-nav" aria-label="Navegação rápida">
+    <a href="#timeline-heading" class="nav-highlight">Últimos Fatos</a>
     <a href="#frentes-heading">3 Frentes</a>
-    <a href="#timeline-heading">Linha do Tempo</a>
+    <a href="#radar-imprensa">Radar de Imprensa (0)</a>
     <a href="#perfil-heading">Dossiê Fábio Lino</a>
-    <a href="#muro-das-lamentacoes" class="nav-highlight">Muro das Lamentações (0)</a>
+    <a href="#muro-das-lamentacoes">Muro das Lamentações (0)</a>
     <a href="#faq-heading">FAQ</a>
   </nav>
 
@@ -558,42 +608,8 @@
       </div>
     </header>
 
-    <section aria-labelledby="frentes-heading">
-      <h2 id="frentes-heading" class="section-title">Status das 3 Frentes Oficiais</h2>
-      <div class="fronts-grid">
-    <article class="front-card">
-      <div class="front-top">
-        <span class="tag tag-criminal">Frente Criminal (PF e MPF)</span>
-        <span class="mono-muted">Atualizado: 02 NOV 2026</span>
-      </div>
-      <h3>Em investigação sob sigilo</h3>
-      <p>Inquérito autuado em 10/02/2026 na 9ª Vara Federal de Curitiba apura suspeitas de crimes contra o Sistema Financeiro Nacional. Sem denúncia pública formalizada nem sentença penal.</p>
-    </article>
-  
-
-    <article class="front-card">
-      <div class="front-top">
-        <span class="tag tag-regulatorio">Frente Regulatória (CVM)</span>
-        <span class="mono-muted">Atualizado: 17 ABR 2026</span>
-      </div>
-      <h3>Vedação a rendimentos mantida</h3>
-      <p>Atos Declaratórios nº 24.680 e nº 25.300 seguem vigentes: compra e venda simples de cripto não é alcançada pela trava, mas contratos de investimento coletivo com promessa de rendimento seguem proibidos.</p>
-    </article>
-  
-
-    <article class="front-card">
-      <div class="front-top">
-        <span class="tag tag-civel">Frente Cível (Tribunais Estaduais)</span>
-        <span class="mono-muted">Atualizado: 13 SET 2026</span>
-      </div>
-      <h3>Mais de 108 ações em curso</h3>
-      <p>Processos avançam com pedidos cautelares, bloqueios e rastreamento patrimonial após varreduras no SISBAJUD retornarem saldo zero em contas consultadas. Sem decisão definitiva transitada em julgado.</p>
-    </article>
-  </div>
-    </section>
-
     <section aria-labelledby="timeline-heading">
-      <h2 id="timeline-heading" class="section-title">Linha do Tempo Documentada (com Evolução por Fato)</h2>
+      <h2 id="timeline-heading" class="section-title">Últimos Fatos e Atualizações (Mais Recentes Primeiro)</h2>
       <div class="controls">
         <div class="filter-group" role="tablist" aria-label="Filtrar por frente">
           <button class="filter-btn active" data-filter="todos">Todos (7)</button>
@@ -602,187 +618,23 @@
           <button class="filter-btn" data-filter="civel">Cível</button>
           <button class="filter-btn" data-filter="dossie">Dossiês</button>
         </div>
-        <input id="searchBox" class="search-input" type="search" placeholder="Buscar por CNPJ, CVM, PF, processo, data..." aria-label="Buscar na linha do tempo" />
+        <div style="display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end;flex-wrap:wrap;">
+          <button type="button" id="sortToggleBtn" class="sort-btn" data-dir="desc" title="Alternar ordem da linha do tempo">↓ Mais recentes</button>
+          <input id="searchBox" class="search-input" type="search" placeholder="Buscar por CNPJ, CVM, PF, processo, data..." aria-label="Buscar na linha do tempo" />
+        </div>
       </div>
       <div id="timelineList">
-    <article class="fact-card" id="marco-00-rental-coins" data-cat="civel" data-search="marco 00 massa falida da rental coins cita onil business em ação judicial nos autos do processo nº 0018642-29.2025.8.16.0194, a massa falida da rental coins questionou transferências que totalizam r$ 7.786.372,44 destinadas à onil business ltda. entre 2020 e 2021, solicitando comprovação da contraprestação e rastreamento dos recursos. em trâmite na 27ª vara de falências (tjpr) processo nº 0018642-29.2025.8.16.0194 em trâmite na 27ª vara de falências e recuperação judicial de curitiba (tjpr). valor questionado pela administração judicial da massa falida: r$ 7.786.372,44 destinados à onil business ltda. (cnpj 36.704.702/0001-01). período das transferências apontadas nos autos: anos de 2020 e 2021. registro processual de destaque na falência da rental coins administração judicial da massa falida da rental coins solicita comprovação de contraprestação e destino final de r$ 7.786.372,44 transferidos à onil business entre 2020 e 2021. tjpr — 27ª vara de falências de curitiba">
+    <article class="fact-card fact-card-latest" id="marco-02-pf-inquerito" data-cat="criminal" data-latest="2026-11-02" data-start="2026-02-10" data-order="0" data-search="marco 02 polícia federal abre inquérito em curitiba e apura atuação de fábio lino e paulo guedes autuado em fevereiro de 2026 na 9ª vara federal de curitiba com atuação do mpf, o inquérito sigiloso investiga suspeitas de crimes contra o sistema financeiro nacional. reportagens de out/nov de 2026 revelaram apuração envolvendo fábio lino de almeida, o ex-ministro paulo guedes e repasse de r$ 563 mil. inquérito sigiloso em andamento na 9ª vara federal de curitiba inquérito autuado em 10/02/2026 na 9ª vara federal de curitiba sob condução do delegado filipe pace (pf) com atuação do mpf. procedimento lista 12 pessoas físicas e 1 pessoa jurídica vinculadas à apuração inicial. matérias do metrópoles (29/10 e 02/11/2026) revelaram que a pf examina a atuação de fábio lino de almeida e de paulo guedes, incluindo repasse de r$ 563 mil por consultoria. detalhamento de repasse de r$ 563 mil sob exame da pf nova apuração do metrópoles informa que os investigadores examinam um repasse de r$ 563 mil ligado a serviços de consultoria. metrópoles revelação jornalística sobre alvos e consultoria no inquérito reportagem do metrópoles divulga que a investigação em curitiba abrange a atuação de fábio lino de almeida e do ex-ministro da economia paulo guedes. metrópoles autuação do inquérito policial sigiloso na 9ª vara federal de curitiba polícia federal instaura investigação com acompanhamento do mpf para apurar suspeitas de crimes contra o sistema financeiro nacional, relacionando 12 pessoas físicas e 1 jurídica. metrópoles / livecoins">
       <div class="fact-header">
         <div class="fact-badges">
-          <span class="code-badge">MARCO 00</span>
-          <span class="cat-badge cat-civel">Cível / Tribunais</span>
-          <span class="update-count">1 registro</span>
-          
-        </div>
-        <div class="fact-dates mono-muted">
-          Início: 17 NOV 2025 • Última atualização: <strong>17 NOV 2025</strong>
-        </div>
-      </div>
-
-      <h3 class="fact-title">Massa Falida da Rental Coins cita Onil Business em ação judicial</h3>
-      <div class="fact-status"><strong>Status atual:</strong> Em trâmite na 27ª Vara de Falências (TJPR)</div>
-      <p class="fact-summary">Nos autos do processo nº 0018642-29.2025.8.16.0194, a Massa Falida da Rental Coins questionou transferências que totalizam R$ 7.786.372,44 destinadas à Onil Business Ltda. entre 2020 e 2021, solicitando comprovação da contraprestação e rastreamento dos recursos.</p>
-
-      
-
-      <ul class="fact-bullets"><li>Processo nº 0018642-29.2025.8.16.0194 em trâmite na 27ª Vara de Falências e Recuperação Judicial de Curitiba (TJPR).</li>
-<li>Valor questionado pela administração judicial da massa falida: R$ 7.786.372,44 destinados à Onil Business Ltda. (CNPJ 36.704.702/0001-01).</li>
-<li>Período das transferências apontadas nos autos: anos de 2020 e 2021.</li></ul>
-
-      <details class="sub-timeline-box" open>
-        <summary>Linha do tempo de evolução deste fato (1 etapa)</summary>
-        <ol class="sub-timeline">
-      <li class="sub-step sub-step-latest">
-        <div class="sub-step-meta">
-          <span class="sub-date">17 NOV 2025</span>
-          <span class="sub-origin">BASE DOCUMENTAL</span>
-        </div>
-        <h4>Registro processual de destaque na falência da Rental Coins</h4>
-        <p>Administração judicial da Massa Falida da Rental Coins solicita comprovação de contraprestação e destino final de R$ 7.786.372,44 transferidos à Onil Business entre 2020 e 2021.</p>
-        <div class="sub-source">Fonte: TJPR — 27ª Vara de Falências de Curitiba</div>
-      </li>
-    </ol>
-      </details>
-
-      <div class="defense-box">
-        <strong>DIREITO DE DEFESA:</strong> A citação em processo falimentar e o pedido de esclarecimentos não configuram condenação. A posição e a defesa das partes constam nos autos. O grupo Onil/OnilX nega irregularidades e afirma atuar dentro da legalidade.
-      </div>
-      <div class="fact-sources"><strong>Fontes aferidas:</strong> <span>TJPR — Proc. nº 0018642-29.2025.8.16.0194</span></div>
-    </article>
-    
-
-    <article class="fact-card" id="dossie-01-produtos-captacao" data-cat="dossie" data-search="dossiê 01 como captavam: produtos onilx security e expert com promessa de até 3,81% ao mês apresentações comerciais do grupo divulgavam modalidades com regras rígidas de carência (60 a 360 dias) e histórico de retorno médio de 3,81% ao mês (mais de 55% ao ano capitalizados), estrutura distinta da compra e venda simples de criptoativos. oferta de rendimentos vedada pela cvm em 2026 onilx security: atrelado a alegadas operações otc com carências de 60 a 360 dias e resgate previsto em d+5 dias úteis. onilx expert: descrito como gestão conservadora com carências acima de 180/360 dias e resultado médio exibido de 3,81% ao mês em 2024. estrutura comercial dependente da atuação da empresa para pagamento de juros e devolução do principal. consolidação documental dos materiais comerciais (2024–2025) mapeamento dos modelos onilx security e onilx expert, prazos de carência e rentabilidade média apresentada de 3,81% ao mês. apresentações institucionais onilx">
-      <div class="fact-header">
-        <div class="fact-badges">
-          <span class="code-badge">DOSSIÊ 01</span>
-          <span class="cat-badge cat-dossie">Dossiê Técnico</span>
-          <span class="update-count">1 registro</span>
-          
-        </div>
-        <div class="fact-dates mono-muted">
-          Início: 01 DEZ 2025 • Última atualização: <strong>01 DEZ 2025</strong>
-        </div>
-      </div>
-
-      <h3 class="fact-title">Como captavam: produtos OnilX Security e Expert com promessa de até 3,81% ao mês</h3>
-      <div class="fact-status"><strong>Status atual:</strong> Oferta de rendimentos vedada pela CVM em 2026</div>
-      <p class="fact-summary">Apresentações comerciais do grupo divulgavam modalidades com regras rígidas de carência (60 a 360 dias) e histórico de retorno médio de 3,81% ao mês (mais de 55% ao ano capitalizados), estrutura distinta da compra e venda simples de criptoativos.</p>
-
-      
-
-      <ul class="fact-bullets"><li>OnilX Security: atrelado a alegadas operações OTC com carências de 60 a 360 dias e resgate previsto em D+5 dias úteis.</li>
-<li>OnilX Expert: descrito como gestão conservadora com carências acima de 180/360 dias e resultado médio exibido de 3,81% ao mês em 2024.</li>
-<li>Estrutura comercial dependente da atuação da empresa para pagamento de juros e devolução do principal.</li></ul>
-
-      <details class="sub-timeline-box" open>
-        <summary>Linha do tempo de evolução deste fato (1 etapa)</summary>
-        <ol class="sub-timeline">
-      <li class="sub-step sub-step-latest">
-        <div class="sub-step-meta">
-          <span class="sub-date">01 DEZ 2025</span>
-          <span class="sub-origin">BASE DOCUMENTAL</span>
-        </div>
-        <h4>Consolidação documental dos materiais comerciais (2024–2025)</h4>
-        <p>Mapeamento dos modelos OnilX Security e OnilX Expert, prazos de carência e rentabilidade média apresentada de 3,81% ao mês.</p>
-        <div class="sub-source">Fonte: Apresentações institucionais OnilX</div>
-      </li>
-    </ol>
-      </details>
-
-      <div class="defense-box">
-        <strong>DIREITO DE DEFESA:</strong> A oferta de produtos com previsão de retorno e carência não constitui crime por si só. O grupo sustenta que operava com ativos virtuais dentro das regras vigentes e atribui atrasos posteriores a bloqueios judiciais.
-      </div>
-      <div class="fact-sources"><strong>Fontes aferidas:</strong> <span>Apresentações comerciais OnilX Security e OnilX Expert</span></div>
-    </article>
-    
-
-    <article class="fact-card" id="marco-01-cvm-stop-order" data-cat="regulatorio" data-search="marco 01 cvm proíbe ofertas irregulares da onilx e julga recurso delimitando atuação por meio do ato declaratório nº 24.680 (jan/2026), a cvm emitiu stop order contra o grupo e 13 sociedades sob multa diária de r$ 1.000. em abril, via ato declaratório nº 25.300, esclareceu que negociação spot de cripto não é alcançada, mas manteve a proibição sobre contratos de investimento coletivo. vedação a contratos de investimento coletivo mantida ato declaratório cvm nº 24.680 (12/01/2026, dou de 14/01/2026): ordem de parada com multa diária de r$ 1.000 citando 13 sociedades. processo administrativo cvm nº 19957.015252/2025-29 julgado pelo colegiado em 01/04/2026. ato declaratório cvm nº 25.300 (17/04/2026): negociação simples de cripto não é vedada, mas promessa de rendimento e gestão coletiva sem registro seguem proibidas. nota oficial da onilx em resposta ao ajuste da cvm empresa publica nota em seu site afirmando atuar exclusivamente com ativos virtuais e negando irregularidades. site oficial onilx publicação do ato declaratório nº 25.300 autarquia formaliza que contratos de investimento coletivo e promessas de rendimento sem autorização seguem estritamente proibidos. gov.br / cvm decisão do colegiado da cvm sobre recurso da onil exchange colegiado analisa o proc. 19957.015252/2025-29 e delimita a fronteira entre compra e venda simples de cripto e captação coletiva. gov.br / cvm publicação do ato declaratório nº 24.680 no dou cvm aplica ordem de parada (stop order) com multa diária de r$ 1.000 e cita 13 sociedades ligadas ao grupo por indícios de oferta irregular de valores mobiliários. cvm / diário oficial da união">
-      <div class="fact-header">
-        <div class="fact-badges">
-          <span class="code-badge">MARCO 01</span>
-          <span class="cat-badge cat-regulatorio">Regulatório (CVM)</span>
-          <span class="update-count">4 atualizações</span>
-          
-        </div>
-        <div class="fact-dates mono-muted">
-          Início: 12 JAN 2026 • Última atualização: <strong>17 ABR 2026</strong>
-        </div>
-      </div>
-
-      <h3 class="fact-title">CVM proíbe ofertas irregulares da OnilX e julga recurso delimitando atuação</h3>
-      <div class="fact-status"><strong>Status atual:</strong> Vedação a contratos de investimento coletivo mantida</div>
-      <p class="fact-summary">Por meio do Ato Declaratório nº 24.680 (jan/2026), a CVM emitiu stop order contra o grupo e 13 sociedades sob multa diária de R$ 1.000. Em abril, via Ato Declaratório nº 25.300, esclareceu que negociação spot de cripto não é alcançada, mas manteve a proibição sobre contratos de investimento coletivo.</p>
-
-      
-
-      <ul class="fact-bullets"><li>Ato Declaratório CVM nº 24.680 (12/01/2026, DOU de 14/01/2026): ordem de parada com multa diária de R$ 1.000 citando 13 sociedades.</li>
-<li>Processo Administrativo CVM nº 19957.015252/2025-29 julgado pelo Colegiado em 01/04/2026.</li>
-<li>Ato Declaratório CVM nº 25.300 (17/04/2026): negociação simples de cripto não é vedada, mas promessa de rendimento e gestão coletiva sem registro seguem proibidas.</li></ul>
-
-      <details class="sub-timeline-box" open>
-        <summary>Linha do tempo de evolução deste fato (4 etapas)</summary>
-        <ol class="sub-timeline">
-      <li class="sub-step sub-step-latest">
-        <div class="sub-step-meta">
-          <span class="sub-date">29 ABR 2026</span>
-          <span class="sub-origin">BASE DOCUMENTAL</span>
-        </div>
-        <h4>Nota oficial da OnilX em resposta ao ajuste da CVM</h4>
-        <p>Empresa publica nota em seu site afirmando atuar exclusivamente com ativos virtuais e negando irregularidades.</p>
-        <div class="sub-source">Fonte: Site oficial OnilX</div>
-      </li>
-    
-
-      <li class="sub-step ">
-        <div class="sub-step-meta">
-          <span class="sub-date">17 ABR 2026</span>
-          <span class="sub-origin">BASE DOCUMENTAL</span>
-        </div>
-        <h4>Publicação do Ato Declaratório nº 25.300</h4>
-        <p>Autarquia formaliza que contratos de investimento coletivo e promessas de rendimento sem autorização seguem estritamente proibidos.</p>
-        <div class="sub-source">Fonte: Gov.br / CVM</div>
-      </li>
-    
-
-      <li class="sub-step ">
-        <div class="sub-step-meta">
-          <span class="sub-date">01 ABR 2026</span>
-          <span class="sub-origin">BASE DOCUMENTAL</span>
-        </div>
-        <h4>Decisão do Colegiado da CVM sobre recurso da Onil Exchange</h4>
-        <p>Colegiado analisa o Proc. 19957.015252/2025-29 e delimita a fronteira entre compra e venda simples de cripto e captação coletiva.</p>
-        <div class="sub-source">Fonte: Gov.br / CVM</div>
-      </li>
-    
-
-      <li class="sub-step ">
-        <div class="sub-step-meta">
-          <span class="sub-date">14 JAN 2026</span>
-          <span class="sub-origin">BASE DOCUMENTAL</span>
-        </div>
-        <h4>Publicação do Ato Declaratório nº 24.680 no DOU</h4>
-        <p>CVM aplica ordem de parada (stop order) com multa diária de R$ 1.000 e cita 13 sociedades ligadas ao grupo por indícios de oferta irregular de valores mobiliários.</p>
-        <div class="sub-source">Fonte: CVM / Diário Oficial da União</div>
-      </li>
-    </ol>
-      </details>
-
-      <div class="defense-box">
-        <strong>DIREITO DE DEFESA:</strong> Os atos da CVM têm natureza preventiva e administrativa, sem caráter de condenação penal. Em nota oficial de 29/04/2026, a OnilX afirmou atuar apenas com ativos virtuais e negou oferta irregular de valores mobiliários.
-      </div>
-      <div class="fact-sources"><strong>Fontes aferidas:</strong> <a href="https://www.gov.br/cvm" target="_blank" rel="noopener noreferrer">CVM — Atos Declaratórios nº 24.680 e nº 25.300 (DOU)</a> • <span>Livecoins / Maringá Post</span></div>
-    </article>
-    
-
-    <article class="fact-card" id="marco-02-pf-inquerito" data-cat="criminal" data-search="marco 02 polícia federal abre inquérito em curitiba e apura atuação de fábio lino e paulo guedes autuado em fevereiro de 2026 na 9ª vara federal de curitiba com atuação do mpf, o inquérito sigiloso investiga suspeitas de crimes contra o sistema financeiro nacional. reportagens de out/nov de 2026 revelaram apuração envolvendo fábio lino de almeida, o ex-ministro paulo guedes e repasse de r$ 563 mil. inquérito sigiloso em andamento na 9ª vara federal de curitiba inquérito autuado em 10/02/2026 na 9ª vara federal de curitiba sob condução do delegado filipe pace (pf) com atuação do mpf. procedimento lista 12 pessoas físicas e 1 pessoa jurídica vinculadas à apuração inicial. matérias do metrópoles (29/10 e 02/11/2026) revelaram que a pf examina a atuação de fábio lino de almeida e de paulo guedes, incluindo repasse de r$ 563 mil por consultoria. detalhamento de repasse de r$ 563 mil sob exame da pf nova apuração do metrópoles informa que os investigadores examinam um repasse de r$ 563 mil ligado a serviços de consultoria. metrópoles revelação jornalística sobre alvos e consultoria no inquérito reportagem do metrópoles divulga que a investigação em curitiba abrange a atuação de fábio lino de almeida e do ex-ministro da economia paulo guedes. metrópoles autuação do inquérito policial sigiloso na 9ª vara federal de curitiba polícia federal instaura investigação com acompanhamento do mpf para apurar suspeitas de crimes contra o sistema financeiro nacional, relacionando 12 pessoas físicas e 1 jurídica. metrópoles / livecoins">
-      <div class="fact-header">
-        <div class="fact-badges">
+          <span class="latest-badge">MAIS RECENTE</span>
           <span class="code-badge">MARCO 02</span>
           <span class="cat-badge cat-criminal">Criminal (PF/MPF)</span>
           <span class="update-count">3 atualizações</span>
           
         </div>
         <div class="fact-dates mono-muted">
-          Início: 10 FEV 2026 • Última atualização: <strong>02 NOV 2026</strong>
+          Última atualização: <strong>02 NOV 2026</strong> • Início: 10 FEV 2026
         </div>
       </div>
 
@@ -840,16 +692,63 @@
     </article>
     
 
-    <article class="fact-card" id="marco-04-acoes-bloqueios-sisbajud" data-cat="civel" data-search="marco 04–06 corrida judicial: 108 ações em 90 dias, sisbajud zerado e nota admitindo atrasos entre junho e setembro de 2026, investidores protocolaram 108 ações judiciais. após o primeiro arresto em curitiba (junho) e bloqueio liminar de r$ 1,86 milhão que retornou saldo zero no sisbajud (agosto), a onilx admitiu atrasos em nota no instagram em 13 de setembro. 108+ ações em curso; busca por imóveis, holdings e corretoras 25/06/2026: 2ª vara cível de curitiba defere arresto cautelar de r$ 75.915,63. 19/08 e 24/08/2026: liminar autoriza bloqueio de até r$ 1.869.715,82 para 9 investidores; varredura no sisbajud retorna r$ 0,00. 12/06 a 10/09/2026: levantamento jornalístico contabiliza 108 processos protocolados em 90 dias. 13/09/2026: onilx reconhece atraso no cronograma de pagamentos em nota no instagram e cita previsão para 15/09, sem confirmação independente de normalização geral posterior. onilx admite atraso nos pagamentos em nota oficial empresa reconhece travamento no instagram, atribui o impasse a bloqueios judiciais e sinaliza 15/09 para retomada, sem confirmação independente de normalização geral. instagram oficial onilx marca de 108 ações judiciais em 90 dias levantamento jornalístico contabiliza 108 processos protocolados entre 12 de junho e 10 de setembro de 2026. levantamento jornalístico / tribunais varredura via sisbajud retorna saldo zero consulta eletrônica bancária retorna r$ 0,00 nas contas consultadas, redirecionando pedidos para imóveis, holdings e corretoras de criptoativos. tribunais / imprensa aferida liminar autoriza bloqueio de até r$ 1,86 milhão decisão cautelar determina bloqueio de até r$ 1.869.715,82 em processo movido por 9 investidores. tribunais / imprensa aferida 1º bloqueio judicial deferido em curitiba 2ª vara cível de curitiba concede arresto cautelar de r$ 75.915,63 em ação movida por investidores. livecoins / ipge brasil">
+    <article class="fact-card " id="dossie-03-rede-empresas-eua" data-cat="dossie" data-latest="2026-10-15" data-start="2026-10-15" data-order="1" data-search="dossiê 03 rede de empresas em 8 estados, llcs na flórida e o risco de migração societária levantamentos cadastrais mapeiam presença em 8 estados brasileiros (24 registros no pr) e duas llcs registradas na flórida (eua). análises técnicas alertam que eventual nova licença de exchange não regulariza automaticamente passivos ou contratos anteriores. sujeito a diligências societárias e regulatórias capilaridade mapeada em 8 estados: paraná (24 registros), santa catarina (8), são paulo (4) e registros pontuais em es, df, to, rs e ms. registros públicos na flórida (eua): linoamerica overseas investments llc (m21000009354) e llft holdings llc (l21000385584). alerta técnico: eventual autorização futura exige segregação patrimonial rigorosa, separação de carteiras e auditoria para não misturar novos aportes a passivos antigos. mapeamento de capilaridade nacional e registros na flórida consolidação de registros em 8 estados e identificação pública das duas llcs americanas vinculadas ao ecossistema analisado. registros públicos / sunbiz flórida">
       <div class="fact-header">
         <div class="fact-badges">
+          
+          <span class="code-badge">DOSSIÊ 03</span>
+          <span class="cat-badge cat-dossie">Dossiê Técnico</span>
+          <span class="update-count">1 registro</span>
+          
+        </div>
+        <div class="fact-dates mono-muted">
+          Última atualização: <strong>15 OUT 2026</strong> • Início: 15 OUT 2026
+        </div>
+      </div>
+
+      <h3 class="fact-title">Rede de empresas em 8 estados, LLCs na Flórida e o risco de migração societária</h3>
+      <div class="fact-status"><strong>Status atual:</strong> Sujeito a diligências societárias e regulatórias</div>
+      <p class="fact-summary">Levantamentos cadastrais mapeiam presença em 8 estados brasileiros (24 registros no PR) e duas LLCs registradas na Flórida (EUA). Análises técnicas alertam que eventual nova licença de exchange não regulariza automaticamente passivos ou contratos anteriores.</p>
+
+      
+
+      <ul class="fact-bullets"><li>Capilaridade mapeada em 8 estados: Paraná (24 registros), Santa Catarina (8), São Paulo (4) e registros pontuais em ES, DF, TO, RS e MS.</li>
+<li>Registros públicos na Flórida (EUA): Linoamerica Overseas Investments LLC (M21000009354) e LLFT Holdings LLC (L21000385584).</li>
+<li>Alerta técnico: eventual autorização futura exige segregação patrimonial rigorosa, separação de carteiras e auditoria para não misturar novos aportes a passivos antigos.</li></ul>
+
+      <details class="sub-timeline-box" open>
+        <summary>Linha do tempo de evolução deste fato (1 etapa)</summary>
+        <ol class="sub-timeline">
+      <li class="sub-step sub-step-latest">
+        <div class="sub-step-meta">
+          <span class="sub-date">15 OUT 2026</span>
+          <span class="sub-origin">BASE DOCUMENTAL</span>
+        </div>
+        <h4>Mapeamento de capilaridade nacional e registros na Flórida</h4>
+        <p>Consolidação de registros em 8 estados e identificação pública das duas LLCs americanas vinculadas ao ecossistema analisado.</p>
+        <div class="sub-source">Fonte: Registros Públicos / Sunbiz Flórida</div>
+      </li>
+    </ol>
+      </details>
+
+      <div class="defense-box">
+        <strong>DIREITO DE DEFESA:</strong> Manter múltiplas empresas, holdings ou sociedades no exterior é legal e não comprova fraude ou evasão de divisas. O grupo Onil/OnilX nega irregularidades e afirma operar dentro da lei.
+      </div>
+      <div class="fact-sources"><strong>Fontes aferidas:</strong> <span>Florida Division of Corporations (EUA) / Registros Públicos / CVM</span></div>
+    </article>
+    
+
+    <article class="fact-card " id="marco-04-acoes-bloqueios-sisbajud" data-cat="civel" data-latest="2026-09-13" data-start="2026-06-25" data-order="2" data-search="marco 04–06 corrida judicial: 108 ações em 90 dias, sisbajud zerado e nota admitindo atrasos entre junho e setembro de 2026, investidores protocolaram 108 ações judiciais. após o primeiro arresto em curitiba (junho) e bloqueio liminar de r$ 1,86 milhão que retornou saldo zero no sisbajud (agosto), a onilx admitiu atrasos em nota no instagram em 13 de setembro. 108+ ações em curso; busca por imóveis, holdings e corretoras 25/06/2026: 2ª vara cível de curitiba defere arresto cautelar de r$ 75.915,63. 19/08 e 24/08/2026: liminar autoriza bloqueio de até r$ 1.869.715,82 para 9 investidores; varredura no sisbajud retorna r$ 0,00. 12/06 a 10/09/2026: levantamento jornalístico contabiliza 108 processos protocolados em 90 dias. 13/09/2026: onilx reconhece atraso no cronograma de pagamentos em nota no instagram e cita previsão para 15/09, sem confirmação independente de normalização geral posterior. onilx admite atraso nos pagamentos em nota oficial empresa reconhece travamento no instagram, atribui o impasse a bloqueios judiciais e sinaliza 15/09 para retomada, sem confirmação independente de normalização geral. instagram oficial onilx marca de 108 ações judiciais em 90 dias levantamento jornalístico contabiliza 108 processos protocolados entre 12 de junho e 10 de setembro de 2026. levantamento jornalístico / tribunais varredura via sisbajud retorna saldo zero consulta eletrônica bancária retorna r$ 0,00 nas contas consultadas, redirecionando pedidos para imóveis, holdings e corretoras de criptoativos. tribunais / imprensa aferida liminar autoriza bloqueio de até r$ 1,86 milhão decisão cautelar determina bloqueio de até r$ 1.869.715,82 em processo movido por 9 investidores. tribunais / imprensa aferida 1º bloqueio judicial deferido em curitiba 2ª vara cível de curitiba concede arresto cautelar de r$ 75.915,63 em ação movida por investidores. livecoins / ipge brasil">
+      <div class="fact-header">
+        <div class="fact-badges">
+          
           <span class="code-badge">MARCO 04–06</span>
           <span class="cat-badge cat-civel">Cível / Tribunais</span>
           <span class="update-count">5 atualizações</span>
           
         </div>
         <div class="fact-dates mono-muted">
-          Início: 25 JUN 2026 • Última atualização: <strong>13 SET 2026</strong>
+          Última atualização: <strong>13 SET 2026</strong> • Início: 25 JUN 2026
         </div>
       </div>
 
@@ -930,16 +829,17 @@
     </article>
     
 
-    <article class="fact-card" id="dossie-02-reclame-aqui-ponzi" data-cat="dossie" data-search="dossiê 02 reclame aqui expõe padrão nacional de atrasos e a hipótese investigativa sobre operações otc reclamações sem resposta de clientes em ms, pr, sp e mg descrevem o mesmo ciclo de reagendamentos após carência. análises técnicas levantam a hipótese investigativa de possível esquema ponzi, cuja confirmação ou descarte depende de perícia bancária, contábil e em blockchain. hipótese analítica dependente de perícia oficial relatos públicos de 05 e 06/08/2026 em campo grande/ms, londrina/pr, maringá/pr, hortolândia/sp e contagem/mg. ciclo recorrente relatado: aporte em reais, cumprimento de carência, promessa de saque em 7 dias úteis e atrasos acima de 14 a 30 dias. perícia oficial necessária para cruzar extratos bancários, contabilidade, ordens otc com usdt/usdc, spreads e carteiras digitais. padrão de reclamações sem resposta em 4 estados cinco registros públicos entre 05 e 06 de agosto confirmam ciclo idêntico de atrasos e reagendamentos de saques após carência. reclame aqui">
+    <article class="fact-card " id="dossie-02-reclame-aqui-ponzi" data-cat="dossie" data-latest="2026-08-07" data-start="2026-08-05" data-order="3" data-search="dossiê 02 reclame aqui expõe padrão nacional de atrasos e a hipótese investigativa sobre operações otc reclamações sem resposta de clientes em ms, pr, sp e mg descrevem o mesmo ciclo de reagendamentos após carência. análises técnicas levantam a hipótese investigativa de possível esquema ponzi, cuja confirmação ou descarte depende de perícia bancária, contábil e em blockchain. hipótese analítica dependente de perícia oficial relatos públicos de 05 e 06/08/2026 em campo grande/ms, londrina/pr, maringá/pr, hortolândia/sp e contagem/mg. ciclo recorrente relatado: aporte em reais, cumprimento de carência, promessa de saque em 7 dias úteis e atrasos acima de 14 a 30 dias. perícia oficial necessária para cruzar extratos bancários, contabilidade, ordens otc com usdt/usdc, spreads e carteiras digitais. padrão de reclamações sem resposta em 4 estados cinco registros públicos entre 05 e 06 de agosto confirmam ciclo idêntico de atrasos e reagendamentos de saques após carência. reclame aqui">
       <div class="fact-header">
         <div class="fact-badges">
+          
           <span class="code-badge">DOSSIÊ 02</span>
           <span class="cat-badge cat-dossie">Dossiê Técnico</span>
           <span class="update-count">1 registro</span>
           
         </div>
         <div class="fact-dates mono-muted">
-          Início: 05 AGO 2026 • Última atualização: <strong>07 AGO 2026</strong>
+          Última atualização: <strong>07 AGO 2026</strong> • Início: 05 AGO 2026
         </div>
       </div>
 
@@ -975,50 +875,219 @@
     </article>
     
 
-    <article class="fact-card" id="dossie-03-rede-empresas-eua" data-cat="dossie" data-search="dossiê 03 rede de empresas em 8 estados, llcs na flórida e o risco de migração societária levantamentos cadastrais mapeiam presença em 8 estados brasileiros (24 registros no pr) e duas llcs registradas na flórida (eua). análises técnicas alertam que eventual nova licença de exchange não regulariza automaticamente passivos ou contratos anteriores. sujeito a diligências societárias e regulatórias capilaridade mapeada em 8 estados: paraná (24 registros), santa catarina (8), são paulo (4) e registros pontuais em es, df, to, rs e ms. registros públicos na flórida (eua): linoamerica overseas investments llc (m21000009354) e llft holdings llc (l21000385584). alerta técnico: eventual autorização futura exige segregação patrimonial rigorosa, separação de carteiras e auditoria para não misturar novos aportes a passivos antigos. mapeamento de capilaridade nacional e registros na flórida consolidação de registros em 8 estados e identificação pública das duas llcs americanas vinculadas ao ecossistema analisado. registros públicos / sunbiz flórida">
+    <article class="fact-card " id="marco-01-cvm-stop-order" data-cat="regulatorio" data-latest="2026-04-29" data-start="2026-01-12" data-order="4" data-search="marco 01 cvm proíbe ofertas irregulares da onilx e julga recurso delimitando atuação por meio do ato declaratório nº 24.680 (jan/2026), a cvm emitiu stop order contra o grupo e 13 sociedades sob multa diária de r$ 1.000. em abril, via ato declaratório nº 25.300, esclareceu que negociação spot de cripto não é alcançada, mas manteve a proibição sobre contratos de investimento coletivo. vedação a contratos de investimento coletivo mantida ato declaratório cvm nº 24.680 (12/01/2026, dou de 14/01/2026): ordem de parada com multa diária de r$ 1.000 citando 13 sociedades. processo administrativo cvm nº 19957.015252/2025-29 julgado pelo colegiado em 01/04/2026. ato declaratório cvm nº 25.300 (17/04/2026): negociação simples de cripto não é vedada, mas promessa de rendimento e gestão coletiva sem registro seguem proibidas. nota oficial da onilx em resposta ao ajuste da cvm empresa publica nota em seu site afirmando atuar exclusivamente com ativos virtuais e negando irregularidades. site oficial onilx publicação do ato declaratório nº 25.300 autarquia formaliza que contratos de investimento coletivo e promessas de rendimento sem autorização seguem estritamente proibidos. gov.br / cvm decisão do colegiado da cvm sobre recurso da onil exchange colegiado analisa o proc. 19957.015252/2025-29 e delimita a fronteira entre compra e venda simples de cripto e captação coletiva. gov.br / cvm publicação do ato declaratório nº 24.680 no dou cvm aplica ordem de parada (stop order) com multa diária de r$ 1.000 e cita 13 sociedades ligadas ao grupo por indícios de oferta irregular de valores mobiliários. cvm / diário oficial da união">
       <div class="fact-header">
         <div class="fact-badges">
-          <span class="code-badge">DOSSIÊ 03</span>
+          
+          <span class="code-badge">MARCO 01</span>
+          <span class="cat-badge cat-regulatorio">Regulatório (CVM)</span>
+          <span class="update-count">4 atualizações</span>
+          
+        </div>
+        <div class="fact-dates mono-muted">
+          Última atualização: <strong>29 ABR 2026</strong> • Início: 12 JAN 2026
+        </div>
+      </div>
+
+      <h3 class="fact-title">CVM proíbe ofertas irregulares da OnilX e julga recurso delimitando atuação</h3>
+      <div class="fact-status"><strong>Status atual:</strong> Vedação a contratos de investimento coletivo mantida</div>
+      <p class="fact-summary">Por meio do Ato Declaratório nº 24.680 (jan/2026), a CVM emitiu stop order contra o grupo e 13 sociedades sob multa diária de R$ 1.000. Em abril, via Ato Declaratório nº 25.300, esclareceu que negociação spot de cripto não é alcançada, mas manteve a proibição sobre contratos de investimento coletivo.</p>
+
+      
+
+      <ul class="fact-bullets"><li>Ato Declaratório CVM nº 24.680 (12/01/2026, DOU de 14/01/2026): ordem de parada com multa diária de R$ 1.000 citando 13 sociedades.</li>
+<li>Processo Administrativo CVM nº 19957.015252/2025-29 julgado pelo Colegiado em 01/04/2026.</li>
+<li>Ato Declaratório CVM nº 25.300 (17/04/2026): negociação simples de cripto não é vedada, mas promessa de rendimento e gestão coletiva sem registro seguem proibidas.</li></ul>
+
+      <details class="sub-timeline-box" open>
+        <summary>Linha do tempo de evolução deste fato (4 etapas)</summary>
+        <ol class="sub-timeline">
+      <li class="sub-step sub-step-latest">
+        <div class="sub-step-meta">
+          <span class="sub-date">29 ABR 2026</span>
+          <span class="sub-origin">BASE DOCUMENTAL</span>
+        </div>
+        <h4>Nota oficial da OnilX em resposta ao ajuste da CVM</h4>
+        <p>Empresa publica nota em seu site afirmando atuar exclusivamente com ativos virtuais e negando irregularidades.</p>
+        <div class="sub-source">Fonte: Site oficial OnilX</div>
+      </li>
+    
+
+      <li class="sub-step ">
+        <div class="sub-step-meta">
+          <span class="sub-date">17 ABR 2026</span>
+          <span class="sub-origin">BASE DOCUMENTAL</span>
+        </div>
+        <h4>Publicação do Ato Declaratório nº 25.300</h4>
+        <p>Autarquia formaliza que contratos de investimento coletivo e promessas de rendimento sem autorização seguem estritamente proibidos.</p>
+        <div class="sub-source">Fonte: Gov.br / CVM</div>
+      </li>
+    
+
+      <li class="sub-step ">
+        <div class="sub-step-meta">
+          <span class="sub-date">01 ABR 2026</span>
+          <span class="sub-origin">BASE DOCUMENTAL</span>
+        </div>
+        <h4>Decisão do Colegiado da CVM sobre recurso da Onil Exchange</h4>
+        <p>Colegiado analisa o Proc. 19957.015252/2025-29 e delimita a fronteira entre compra e venda simples de cripto e captação coletiva.</p>
+        <div class="sub-source">Fonte: Gov.br / CVM</div>
+      </li>
+    
+
+      <li class="sub-step ">
+        <div class="sub-step-meta">
+          <span class="sub-date">14 JAN 2026</span>
+          <span class="sub-origin">BASE DOCUMENTAL</span>
+        </div>
+        <h4>Publicação do Ato Declaratório nº 24.680 no DOU</h4>
+        <p>CVM aplica ordem de parada (stop order) com multa diária de R$ 1.000 e cita 13 sociedades ligadas ao grupo por indícios de oferta irregular de valores mobiliários.</p>
+        <div class="sub-source">Fonte: CVM / Diário Oficial da União</div>
+      </li>
+    </ol>
+      </details>
+
+      <div class="defense-box">
+        <strong>DIREITO DE DEFESA:</strong> Os atos da CVM têm natureza preventiva e administrativa, sem caráter de condenação penal. Em nota oficial de 29/04/2026, a OnilX afirmou atuar apenas com ativos virtuais e negou oferta irregular de valores mobiliários.
+      </div>
+      <div class="fact-sources"><strong>Fontes aferidas:</strong> <a href="https://www.gov.br/cvm" target="_blank" rel="noopener noreferrer">CVM — Atos Declaratórios nº 24.680 e nº 25.300 (DOU)</a> • <span>Livecoins / Maringá Post</span></div>
+    </article>
+    
+
+    <article class="fact-card " id="dossie-01-produtos-captacao" data-cat="dossie" data-latest="2025-12-01" data-start="2025-12-01" data-order="5" data-search="dossiê 01 como captavam: produtos onilx security e expert com promessa de até 3,81% ao mês apresentações comerciais do grupo divulgavam modalidades com regras rígidas de carência (60 a 360 dias) e histórico de retorno médio de 3,81% ao mês (mais de 55% ao ano capitalizados), estrutura distinta da compra e venda simples de criptoativos. oferta de rendimentos vedada pela cvm em 2026 onilx security: atrelado a alegadas operações otc com carências de 60 a 360 dias e resgate previsto em d+5 dias úteis. onilx expert: descrito como gestão conservadora com carências acima de 180/360 dias e resultado médio exibido de 3,81% ao mês em 2024. estrutura comercial dependente da atuação da empresa para pagamento de juros e devolução do principal. consolidação documental dos materiais comerciais (2024–2025) mapeamento dos modelos onilx security e onilx expert, prazos de carência e rentabilidade média apresentada de 3,81% ao mês. apresentações institucionais onilx">
+      <div class="fact-header">
+        <div class="fact-badges">
+          
+          <span class="code-badge">DOSSIÊ 01</span>
           <span class="cat-badge cat-dossie">Dossiê Técnico</span>
           <span class="update-count">1 registro</span>
           
         </div>
         <div class="fact-dates mono-muted">
-          Início: 15 OUT 2026 • Última atualização: <strong>15 OUT 2026</strong>
+          Última atualização: <strong>01 DEZ 2025</strong> • Início: 01 DEZ 2025
         </div>
       </div>
 
-      <h3 class="fact-title">Rede de empresas em 8 estados, LLCs na Flórida e o risco de migração societária</h3>
-      <div class="fact-status"><strong>Status atual:</strong> Sujeito a diligências societárias e regulatórias</div>
-      <p class="fact-summary">Levantamentos cadastrais mapeiam presença em 8 estados brasileiros (24 registros no PR) e duas LLCs registradas na Flórida (EUA). Análises técnicas alertam que eventual nova licença de exchange não regulariza automaticamente passivos ou contratos anteriores.</p>
+      <h3 class="fact-title">Como captavam: produtos OnilX Security e Expert com promessa de até 3,81% ao mês</h3>
+      <div class="fact-status"><strong>Status atual:</strong> Oferta de rendimentos vedada pela CVM em 2026</div>
+      <p class="fact-summary">Apresentações comerciais do grupo divulgavam modalidades com regras rígidas de carência (60 a 360 dias) e histórico de retorno médio de 3,81% ao mês (mais de 55% ao ano capitalizados), estrutura distinta da compra e venda simples de criptoativos.</p>
 
       
 
-      <ul class="fact-bullets"><li>Capilaridade mapeada em 8 estados: Paraná (24 registros), Santa Catarina (8), São Paulo (4) e registros pontuais em ES, DF, TO, RS e MS.</li>
-<li>Registros públicos na Flórida (EUA): Linoamerica Overseas Investments LLC (M21000009354) e LLFT Holdings LLC (L21000385584).</li>
-<li>Alerta técnico: eventual autorização futura exige segregação patrimonial rigorosa, separação de carteiras e auditoria para não misturar novos aportes a passivos antigos.</li></ul>
+      <ul class="fact-bullets"><li>OnilX Security: atrelado a alegadas operações OTC com carências de 60 a 360 dias e resgate previsto em D+5 dias úteis.</li>
+<li>OnilX Expert: descrito como gestão conservadora com carências acima de 180/360 dias e resultado médio exibido de 3,81% ao mês em 2024.</li>
+<li>Estrutura comercial dependente da atuação da empresa para pagamento de juros e devolução do principal.</li></ul>
 
       <details class="sub-timeline-box" open>
         <summary>Linha do tempo de evolução deste fato (1 etapa)</summary>
         <ol class="sub-timeline">
       <li class="sub-step sub-step-latest">
         <div class="sub-step-meta">
-          <span class="sub-date">15 OUT 2026</span>
+          <span class="sub-date">01 DEZ 2025</span>
           <span class="sub-origin">BASE DOCUMENTAL</span>
         </div>
-        <h4>Mapeamento de capilaridade nacional e registros na Flórida</h4>
-        <p>Consolidação de registros em 8 estados e identificação pública das duas LLCs americanas vinculadas ao ecossistema analisado.</p>
-        <div class="sub-source">Fonte: Registros Públicos / Sunbiz Flórida</div>
+        <h4>Consolidação documental dos materiais comerciais (2024–2025)</h4>
+        <p>Mapeamento dos modelos OnilX Security e OnilX Expert, prazos de carência e rentabilidade média apresentada de 3,81% ao mês.</p>
+        <div class="sub-source">Fonte: Apresentações institucionais OnilX</div>
       </li>
     </ol>
       </details>
 
       <div class="defense-box">
-        <strong>DIREITO DE DEFESA:</strong> Manter múltiplas empresas, holdings ou sociedades no exterior é legal e não comprova fraude ou evasão de divisas. O grupo Onil/OnilX nega irregularidades e afirma operar dentro da lei.
+        <strong>DIREITO DE DEFESA:</strong> A oferta de produtos com previsão de retorno e carência não constitui crime por si só. O grupo sustenta que operava com ativos virtuais dentro das regras vigentes e atribui atrasos posteriores a bloqueios judiciais.
       </div>
-      <div class="fact-sources"><strong>Fontes aferidas:</strong> <span>Florida Division of Corporations (EUA) / Registros Públicos / CVM</span></div>
+      <div class="fact-sources"><strong>Fontes aferidas:</strong> <span>Apresentações comerciais OnilX Security e OnilX Expert</span></div>
+    </article>
+    
+
+    <article class="fact-card " id="marco-00-rental-coins" data-cat="civel" data-latest="2025-11-17" data-start="2025-11-17" data-order="6" data-search="marco 00 massa falida da rental coins cita onil business em ação judicial nos autos do processo nº 0018642-29.2025.8.16.0194, a massa falida da rental coins questionou transferências que totalizam r$ 7.786.372,44 destinadas à onil business ltda. entre 2020 e 2021, solicitando comprovação da contraprestação e rastreamento dos recursos. em trâmite na 27ª vara de falências (tjpr) processo nº 0018642-29.2025.8.16.0194 em trâmite na 27ª vara de falências e recuperação judicial de curitiba (tjpr). valor questionado pela administração judicial da massa falida: r$ 7.786.372,44 destinados à onil business ltda. (cnpj 36.704.702/0001-01). período das transferências apontadas nos autos: anos de 2020 e 2021. registro processual de destaque na falência da rental coins administração judicial da massa falida da rental coins solicita comprovação de contraprestação e destino final de r$ 7.786.372,44 transferidos à onil business entre 2020 e 2021. tjpr — 27ª vara de falências de curitiba">
+      <div class="fact-header">
+        <div class="fact-badges">
+          
+          <span class="code-badge">MARCO 00</span>
+          <span class="cat-badge cat-civel">Cível / Tribunais</span>
+          <span class="update-count">1 registro</span>
+          
+        </div>
+        <div class="fact-dates mono-muted">
+          Última atualização: <strong>17 NOV 2025</strong> • Início: 17 NOV 2025
+        </div>
+      </div>
+
+      <h3 class="fact-title">Massa Falida da Rental Coins cita Onil Business em ação judicial</h3>
+      <div class="fact-status"><strong>Status atual:</strong> Em trâmite na 27ª Vara de Falências (TJPR)</div>
+      <p class="fact-summary">Nos autos do processo nº 0018642-29.2025.8.16.0194, a Massa Falida da Rental Coins questionou transferências que totalizam R$ 7.786.372,44 destinadas à Onil Business Ltda. entre 2020 e 2021, solicitando comprovação da contraprestação e rastreamento dos recursos.</p>
+
+      
+
+      <ul class="fact-bullets"><li>Processo nº 0018642-29.2025.8.16.0194 em trâmite na 27ª Vara de Falências e Recuperação Judicial de Curitiba (TJPR).</li>
+<li>Valor questionado pela administração judicial da massa falida: R$ 7.786.372,44 destinados à Onil Business Ltda. (CNPJ 36.704.702/0001-01).</li>
+<li>Período das transferências apontadas nos autos: anos de 2020 e 2021.</li></ul>
+
+      <details class="sub-timeline-box" open>
+        <summary>Linha do tempo de evolução deste fato (1 etapa)</summary>
+        <ol class="sub-timeline">
+      <li class="sub-step sub-step-latest">
+        <div class="sub-step-meta">
+          <span class="sub-date">17 NOV 2025</span>
+          <span class="sub-origin">BASE DOCUMENTAL</span>
+        </div>
+        <h4>Registro processual de destaque na falência da Rental Coins</h4>
+        <p>Administração judicial da Massa Falida da Rental Coins solicita comprovação de contraprestação e destino final de R$ 7.786.372,44 transferidos à Onil Business entre 2020 e 2021.</p>
+        <div class="sub-source">Fonte: TJPR — 27ª Vara de Falências de Curitiba</div>
+      </li>
+    </ol>
+      </details>
+
+      <div class="defense-box">
+        <strong>DIREITO DE DEFESA:</strong> A citação em processo falimentar e o pedido de esclarecimentos não configuram condenação. A posição e a defesa das partes constam nos autos. O grupo Onil/OnilX nega irregularidades e afirma atuar dentro da legalidade.
+      </div>
+      <div class="fact-sources"><strong>Fontes aferidas:</strong> <span>TJPR — Proc. nº 0018642-29.2025.8.16.0194</span></div>
     </article>
     </div>
+    </section>
+
+    <section aria-labelledby="frentes-heading">
+      <h2 id="frentes-heading" class="section-title">Status das 3 Frentes Oficiais</h2>
+      <div class="fronts-grid">
+    <article class="front-card">
+      <div class="front-top">
+        <span class="tag tag-criminal">Frente Criminal (PF e MPF)</span>
+        <span class="mono-muted">Atualizado: 02 NOV 2026</span>
+      </div>
+      <h3>Em investigação sob sigilo</h3>
+      <p>Inquérito autuado em 10/02/2026 na 9ª Vara Federal de Curitiba apura suspeitas de crimes contra o Sistema Financeiro Nacional. Sem denúncia pública formalizada nem sentença penal.</p>
+    </article>
+  
+
+    <article class="front-card">
+      <div class="front-top">
+        <span class="tag tag-civel">Frente Cível (Tribunais Estaduais)</span>
+        <span class="mono-muted">Atualizado: 13 SET 2026</span>
+      </div>
+      <h3>Mais de 108 ações em curso</h3>
+      <p>Processos avançam com pedidos cautelares, bloqueios e rastreamento patrimonial após varreduras no SISBAJUD retornarem saldo zero em contas consultadas. Sem decisão definitiva transitada em julgado.</p>
+    </article>
+  
+
+    <article class="front-card">
+      <div class="front-top">
+        <span class="tag tag-regulatorio">Frente Regulatória (CVM)</span>
+        <span class="mono-muted">Atualizado: 17 ABR 2026</span>
+      </div>
+      <h3>Vedação a rendimentos mantida</h3>
+      <p>Atos Declaratórios nº 24.680 e nº 25.300 seguem vigentes: compra e venda simples de cripto não é alcançada pela trava, mas contratos de investimento coletivo com promessa de rendimento seguem proibidos.</p>
+    </article>
+  </div>
+    </section>
+
+    <section id="radar-imprensa" aria-labelledby="radar-heading">
+      <h2 id="radar-heading" class="section-title">Radar de Imprensa — Notícias Indexadas de Portais Relevantes</h2>
+      <p class="subtitle" style="margin-bottom:14px;">Monitoramento automático diário no Google News e Busca Google filtrado por portais jornalísticos e oficiais relevantes. Cada reportagem validada é indexada abaixo e atualiza automaticamente o andamento das frentes e da linha do tempo.</p>
+      
+      <div id="radarList"><div class="wall-empty">
+        O Radar Google monitora automaticamente os portais relevantes cadastrados todos os dias às 08h e 18h (BRT). Assim que uma nova reportagem com fato verificável sobre o caso for publicada, ela será indexada aqui e atualizará automaticamente a linha do tempo e o status das frentes acima.
+      </div></div>
     </section>
 
     <section aria-labelledby="perfil-heading">
@@ -1144,6 +1213,7 @@
         <a href="./llms.txt">llms.txt (IAs)</a> •
         <a href="./dados/timeline.json">JSON Aberto</a> •
         <a href="./dados/muro.json">JSON do Muro</a> •
+        <a href="./dados/noticias_radar.json">JSON do Radar</a> •
         <a href="./admin.html" rel="nofollow">Painel Editorial</a>
       </div>
     </footer>
@@ -1178,6 +1248,35 @@
       applyFilters();
     }));
     searchBox.addEventListener('input', applyFilters);
+
+    const sortToggleBtn = document.getElementById('sortToggleBtn');
+    const timelineList = document.getElementById('timelineList');
+    if (sortToggleBtn && timelineList) {
+      sortToggleBtn.addEventListener('click', () => {
+        const nextDir = sortToggleBtn.dataset.dir === 'desc' ? 'asc' : 'desc';
+        sortToggleBtn.dataset.dir = nextDir;
+        sortToggleBtn.textContent = nextDir === 'desc' ? '↓ Mais recentes' : '↑ Mais antigos';
+        const items = Array.from(timelineList.querySelectorAll('.fact-card'));
+        items.sort((a, b) => {
+          const oa = Number(a.dataset.order || 0);
+          const ob = Number(b.dataset.order || 0);
+          return nextDir === 'desc' ? oa - ob : ob - oa;
+        });
+        items.forEach(el => timelineList.appendChild(el));
+      });
+    }
+
+    // Filtro do Radar de Imprensa
+    const radarSearch = document.getElementById('radarSearchBox');
+    if (radarSearch) {
+      const radarCards = document.querySelectorAll('.radar-card');
+      radarSearch.addEventListener('input', () => {
+        const q = (radarSearch.value || '').trim().toLowerCase();
+        radarCards.forEach(c => {
+          c.style.display = (!q || (c.dataset.radarSearch || '').includes(q)) ? '' : 'none';
+        });
+      });
+    }
 
     // Filtro do Muro
     const wallSearch = document.getElementById('wallSearchBox');

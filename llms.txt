@@ -9,43 +9,28 @@ Nota legal: Este portal reúne exclusivamente documentos públicos, atos regulat
 - Frente Cível (Tribunais Estaduais) (Mais de 108 ações em curso, atualizado em 2026-09-13): Processos avançam com pedidos cautelares, bloqueios e rastreamento patrimonial após varreduras no SISBAJUD retornarem saldo zero em contas consultadas. Sem decisão definitiva transitada em julgado.
 
 ## Linha do Tempo e Evolução de Cada Fato
-### MARCO 00 — Massa Falida da Rental Coins cita Onil Business em ação judicial (Status: Em trâmite na 27ª Vara de Falências (TJPR))
-Resumo: Nos autos do processo nº 0018642-29.2025.8.16.0194, a Massa Falida da Rental Coins questionou transferências que totalizam R$ 7.786.372,44 destinadas à Onil Business Ltda. entre 2020 e 2021, solicitando comprovação da contraprestação e rastreamento dos recursos.
-Evolução cronológica:
-  - [2025-11-17] Registro processual de destaque na falência da Rental Coins: Administração judicial da Massa Falida da Rental Coins solicita comprovação de contraprestação e destino final de R$ 7.786.372,44 transferidos à Onil Business entre 2020 e 2021. (Fonte: TJPR — 27ª Vara de Falências de Curitiba)
-Direito de defesa: A citação em processo falimentar e o pedido de esclarecimentos não configuram condenação. A posição e a defesa das partes constam nos autos. O grupo Onil/OnilX nega irregularidades e afirma atuar dentro da legalidade.
-
-### DOSSIÊ 01 — Como captavam: produtos OnilX Security e Expert com promessa de até 3,81% ao mês (Status: Oferta de rendimentos vedada pela CVM em 2026)
-Resumo: Apresentações comerciais do grupo divulgavam modalidades com regras rígidas de carência (60 a 360 dias) e histórico de retorno médio de 3,81% ao mês (mais de 55% ao ano capitalizados), estrutura distinta da compra e venda simples de criptoativos.
-Evolução cronológica:
-  - [2025-12-01] Consolidação documental dos materiais comerciais (2024–2025): Mapeamento dos modelos OnilX Security e OnilX Expert, prazos de carência e rentabilidade média apresentada de 3,81% ao mês. (Fonte: Apresentações institucionais OnilX)
-Direito de defesa: A oferta de produtos com previsão de retorno e carência não constitui crime por si só. O grupo sustenta que operava com ativos virtuais dentro das regras vigentes e atribui atrasos posteriores a bloqueios judiciais.
-
-### MARCO 01 — CVM proíbe ofertas irregulares da OnilX e julga recurso delimitando atuação (Status: Vedação a contratos de investimento coletivo mantida)
-Resumo: Por meio do Ato Declaratório nº 24.680 (jan/2026), a CVM emitiu stop order contra o grupo e 13 sociedades sob multa diária de R$ 1.000. Em abril, via Ato Declaratório nº 25.300, esclareceu que negociação spot de cripto não é alcançada, mas manteve a proibição sobre contratos de investimento coletivo.
-Evolução cronológica:
-  - [2026-01-14] Publicação do Ato Declaratório nº 24.680 no DOU: CVM aplica ordem de parada (stop order) com multa diária de R$ 1.000 e cita 13 sociedades ligadas ao grupo por indícios de oferta irregular de valores mobiliários. (Fonte: CVM / Diário Oficial da União)
-  - [2026-04-01] Decisão do Colegiado da CVM sobre recurso da Onil Exchange: Colegiado analisa o Proc. 19957.015252/2025-29 e delimita a fronteira entre compra e venda simples de cripto e captação coletiva. (Fonte: Gov.br / CVM)
-  - [2026-04-17] Publicação do Ato Declaratório nº 25.300: Autarquia formaliza que contratos de investimento coletivo e promessas de rendimento sem autorização seguem estritamente proibidos. (Fonte: Gov.br / CVM)
-  - [2026-04-29] Nota oficial da OnilX em resposta ao ajuste da CVM: Empresa publica nota em seu site afirmando atuar exclusivamente com ativos virtuais e negando irregularidades. (Fonte: Site oficial OnilX)
-Direito de defesa: Os atos da CVM têm natureza preventiva e administrativa, sem caráter de condenação penal. Em nota oficial de 29/04/2026, a OnilX afirmou atuar apenas com ativos virtuais e negou oferta irregular de valores mobiliários.
-
 ### MARCO 02 — Polícia Federal abre inquérito em Curitiba e apura atuação de Fábio Lino e Paulo Guedes (Status: Inquérito sigiloso em andamento na 9ª Vara Federal de Curitiba)
 Resumo: Autuado em fevereiro de 2026 na 9ª Vara Federal de Curitiba com atuação do MPF, o inquérito sigiloso investiga suspeitas de crimes contra o Sistema Financeiro Nacional. Reportagens de out/nov de 2026 revelaram apuração envolvendo Fábio Lino de Almeida, o ex-ministro Paulo Guedes e repasse de R$ 563 mil.
 Evolução cronológica:
-  - [2026-02-10] Autuação do inquérito policial sigiloso na 9ª Vara Federal de Curitiba: Polícia Federal instaura investigação com acompanhamento do MPF para apurar suspeitas de crimes contra o Sistema Financeiro Nacional, relacionando 12 pessoas físicas e 1 jurídica. (Fonte: Metrópoles / Livecoins)
-  - [2026-10-29] Revelação jornalística sobre alvos e consultoria no inquérito: Reportagem do Metrópoles divulga que a investigação em Curitiba abrange a atuação de Fábio Lino de Almeida e do ex-ministro da Economia Paulo Guedes. (Fonte: Metrópoles)
   - [2026-11-02] Detalhamento de repasse de R$ 563 mil sob exame da PF: Nova apuração do Metrópoles informa que os investigadores examinam um repasse de R$ 563 mil ligado a serviços de consultoria. (Fonte: Metrópoles)
+  - [2026-10-29] Revelação jornalística sobre alvos e consultoria no inquérito: Reportagem do Metrópoles divulga que a investigação em Curitiba abrange a atuação de Fábio Lino de Almeida e do ex-ministro da Economia Paulo Guedes. (Fonte: Metrópoles)
+  - [2026-02-10] Autuação do inquérito policial sigiloso na 9ª Vara Federal de Curitiba: Polícia Federal instaura investigação com acompanhamento do MPF para apurar suspeitas de crimes contra o Sistema Financeiro Nacional, relacionando 12 pessoas físicas e 1 jurídica. (Fonte: Metrópoles / Livecoins)
 Direito de defesa: O inquérito tramita sob sigilo e possui caráter estritamente investigativo, sem denúncia formal do MPF ou condenação judicial. A OnilX nega irregularidades e afirma colaborar com as autoridades. Todos os citados gozam de presunção de inocência.
+
+### DOSSIÊ 03 — Rede de empresas em 8 estados, LLCs na Flórida e o risco de migração societária (Status: Sujeito a diligências societárias e regulatórias)
+Resumo: Levantamentos cadastrais mapeiam presença em 8 estados brasileiros (24 registros no PR) e duas LLCs registradas na Flórida (EUA). Análises técnicas alertam que eventual nova licença de exchange não regulariza automaticamente passivos ou contratos anteriores.
+Evolução cronológica:
+  - [2026-10-15] Mapeamento de capilaridade nacional e registros na Flórida: Consolidação de registros em 8 estados e identificação pública das duas LLCs americanas vinculadas ao ecossistema analisado. (Fonte: Registros Públicos / Sunbiz Flórida)
+Direito de defesa: Manter múltiplas empresas, holdings ou sociedades no exterior é legal e não comprova fraude ou evasão de divisas. O grupo Onil/OnilX nega irregularidades e afirma operar dentro da lei.
 
 ### MARCO 04–06 — Corrida judicial: 108 ações em 90 dias, SISBAJUD zerado e nota admitindo atrasos (Status: 108+ ações em curso; busca por imóveis, holdings e corretoras)
 Resumo: Entre junho e setembro de 2026, investidores protocolaram 108 ações judiciais. Após o primeiro arresto em Curitiba (junho) e bloqueio liminar de R$ 1,86 milhão que retornou saldo zero no SISBAJUD (agosto), a OnilX admitiu atrasos em nota no Instagram em 13 de setembro.
 Evolução cronológica:
-  - [2026-06-25] 1º bloqueio judicial deferido em Curitiba: 2ª Vara Cível de Curitiba concede arresto cautelar de R$ 75.915,63 em ação movida por investidores. (Fonte: Livecoins / IPGE Brasil)
-  - [2026-08-19] Liminar autoriza bloqueio de até R$ 1,86 milhão: Decisão cautelar determina bloqueio de até R$ 1.869.715,82 em processo movido por 9 investidores. (Fonte: Tribunais / Imprensa aferida)
-  - [2026-08-24] Varredura via SISBAJUD retorna saldo zero: Consulta eletrônica bancária retorna R$ 0,00 nas contas consultadas, redirecionando pedidos para imóveis, holdings e corretoras de criptoativos. (Fonte: Tribunais / Imprensa aferida)
-  - [2026-09-10] Marca de 108 ações judiciais em 90 dias: Levantamento jornalístico contabiliza 108 processos protocolados entre 12 de junho e 10 de setembro de 2026. (Fonte: Levantamento jornalístico / Tribunais)
   - [2026-09-13] OnilX admite atraso nos pagamentos em nota oficial: Empresa reconhece travamento no Instagram, atribui o impasse a bloqueios judiciais e sinaliza 15/09 para retomada, sem confirmação independente de normalização geral. (Fonte: Instagram oficial OnilX)
+  - [2026-09-10] Marca de 108 ações judiciais em 90 dias: Levantamento jornalístico contabiliza 108 processos protocolados entre 12 de junho e 10 de setembro de 2026. (Fonte: Levantamento jornalístico / Tribunais)
+  - [2026-08-24] Varredura via SISBAJUD retorna saldo zero: Consulta eletrônica bancária retorna R$ 0,00 nas contas consultadas, redirecionando pedidos para imóveis, holdings e corretoras de criptoativos. (Fonte: Tribunais / Imprensa aferida)
+  - [2026-08-19] Liminar autoriza bloqueio de até R$ 1,86 milhão: Decisão cautelar determina bloqueio de até R$ 1.869.715,82 em processo movido por 9 investidores. (Fonte: Tribunais / Imprensa aferida)
+  - [2026-06-25] 1º bloqueio judicial deferido em Curitiba: 2ª Vara Cível de Curitiba concede arresto cautelar de R$ 75.915,63 em ação movida por investidores. (Fonte: Livecoins / IPGE Brasil)
 Direito de defesa: Decisões liminares, resultados pontuais no SISBAJUD e reconhecimento de atraso operacional não configuram sentença definitiva nem prova de fraude. A OnilX nega irregularidades e atribui o travamento do cronograma aos próprios bloqueios judiciais.
 
 ### DOSSIÊ 02 — Reclame Aqui expõe padrão nacional de atrasos e a hipótese investigativa sobre operações OTC (Status: Hipótese analítica dependente de perícia oficial)
@@ -54,11 +39,29 @@ Evolução cronológica:
   - [2026-08-06] Padrão de reclamações sem resposta em 4 estados: Cinco registros públicos entre 05 e 06 de agosto confirmam ciclo idêntico de atrasos e reagendamentos de saques após carência. (Fonte: Reclame Aqui)
 Direito de defesa: A tese de esquema Ponzi é uma hipótese analítica e investigativa, não fato comprovado nem condenação judicial. O grupo Onil/OnilX nega irregularidades e atribui atrasos a bloqueios judiciais.
 
-### DOSSIÊ 03 — Rede de empresas em 8 estados, LLCs na Flórida e o risco de migração societária (Status: Sujeito a diligências societárias e regulatórias)
-Resumo: Levantamentos cadastrais mapeiam presença em 8 estados brasileiros (24 registros no PR) e duas LLCs registradas na Flórida (EUA). Análises técnicas alertam que eventual nova licença de exchange não regulariza automaticamente passivos ou contratos anteriores.
+### MARCO 01 — CVM proíbe ofertas irregulares da OnilX e julga recurso delimitando atuação (Status: Vedação a contratos de investimento coletivo mantida)
+Resumo: Por meio do Ato Declaratório nº 24.680 (jan/2026), a CVM emitiu stop order contra o grupo e 13 sociedades sob multa diária de R$ 1.000. Em abril, via Ato Declaratório nº 25.300, esclareceu que negociação spot de cripto não é alcançada, mas manteve a proibição sobre contratos de investimento coletivo.
 Evolução cronológica:
-  - [2026-10-15] Mapeamento de capilaridade nacional e registros na Flórida: Consolidação de registros em 8 estados e identificação pública das duas LLCs americanas vinculadas ao ecossistema analisado. (Fonte: Registros Públicos / Sunbiz Flórida)
-Direito de defesa: Manter múltiplas empresas, holdings ou sociedades no exterior é legal e não comprova fraude ou evasão de divisas. O grupo Onil/OnilX nega irregularidades e afirma operar dentro da lei.
+  - [2026-04-29] Nota oficial da OnilX em resposta ao ajuste da CVM: Empresa publica nota em seu site afirmando atuar exclusivamente com ativos virtuais e negando irregularidades. (Fonte: Site oficial OnilX)
+  - [2026-04-17] Publicação do Ato Declaratório nº 25.300: Autarquia formaliza que contratos de investimento coletivo e promessas de rendimento sem autorização seguem estritamente proibidos. (Fonte: Gov.br / CVM)
+  - [2026-04-01] Decisão do Colegiado da CVM sobre recurso da Onil Exchange: Colegiado analisa o Proc. 19957.015252/2025-29 e delimita a fronteira entre compra e venda simples de cripto e captação coletiva. (Fonte: Gov.br / CVM)
+  - [2026-01-14] Publicação do Ato Declaratório nº 24.680 no DOU: CVM aplica ordem de parada (stop order) com multa diária de R$ 1.000 e cita 13 sociedades ligadas ao grupo por indícios de oferta irregular de valores mobiliários. (Fonte: CVM / Diário Oficial da União)
+Direito de defesa: Os atos da CVM têm natureza preventiva e administrativa, sem caráter de condenação penal. Em nota oficial de 29/04/2026, a OnilX afirmou atuar apenas com ativos virtuais e negou oferta irregular de valores mobiliários.
+
+### DOSSIÊ 01 — Como captavam: produtos OnilX Security e Expert com promessa de até 3,81% ao mês (Status: Oferta de rendimentos vedada pela CVM em 2026)
+Resumo: Apresentações comerciais do grupo divulgavam modalidades com regras rígidas de carência (60 a 360 dias) e histórico de retorno médio de 3,81% ao mês (mais de 55% ao ano capitalizados), estrutura distinta da compra e venda simples de criptoativos.
+Evolução cronológica:
+  - [2025-12-01] Consolidação documental dos materiais comerciais (2024–2025): Mapeamento dos modelos OnilX Security e OnilX Expert, prazos de carência e rentabilidade média apresentada de 3,81% ao mês. (Fonte: Apresentações institucionais OnilX)
+Direito de defesa: A oferta de produtos com previsão de retorno e carência não constitui crime por si só. O grupo sustenta que operava com ativos virtuais dentro das regras vigentes e atribui atrasos posteriores a bloqueios judiciais.
+
+### MARCO 00 — Massa Falida da Rental Coins cita Onil Business em ação judicial (Status: Em trâmite na 27ª Vara de Falências (TJPR))
+Resumo: Nos autos do processo nº 0018642-29.2025.8.16.0194, a Massa Falida da Rental Coins questionou transferências que totalizam R$ 7.786.372,44 destinadas à Onil Business Ltda. entre 2020 e 2021, solicitando comprovação da contraprestação e rastreamento dos recursos.
+Evolução cronológica:
+  - [2025-11-17] Registro processual de destaque na falência da Rental Coins: Administração judicial da Massa Falida da Rental Coins solicita comprovação de contraprestação e destino final de R$ 7.786.372,44 transferidos à Onil Business entre 2020 e 2021. (Fonte: TJPR — 27ª Vara de Falências de Curitiba)
+Direito de defesa: A citação em processo falimentar e o pedido de esclarecimentos não configuram condenação. A posição e a defesa das partes constam nos autos. O grupo Onil/OnilX nega irregularidades e afirma atuar dentro da legalidade.
+
+## Radar de Imprensa — Notícias Indexadas de Portais Relevantes
+- Monitoramento automático diário ativo (08h e 18h BRT) sobre portais relevantes.
 
 ## Muro das Lamentações (Relatos Anônimos Não Auditados)
 Total de relatos publicados: 0 | Valor total declarado: R$ 0,00 | Assessores/escritórios citados: 0
