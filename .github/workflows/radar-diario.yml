@@ -2,18 +2,38 @@ name: Radar Diário Caso OnilX
 
 on:
   schedule:
-    # Roda todos os dias às 08:00 (Horário de Brasília / 11:00 UTC)
-    - cron: '0 11 * * *'
+    # Roda automaticamente 2x ao dia: 08:00 e 18:00 (Horário de Brasília / 11:00 e 21:00 UTC)
+    - cron: '0 11,21 * * *'
   workflow_dispatch:
     inputs:
-      modo_publicacao:
-        description: 'Publicar direto na main ou abrir Pull Request para revisão?'
+      modo_busca:
+        description: 'diario (últimos dias) ou retroativo (varredura histórica sem repetição)'
         required: true
-        default: 'pr'
+        default: 'diario'
         type: choice
         options:
-          - pr
+          - diario
+          - retroativo
+      modo_publicacao:
+        description: 'Publicar direto na main (automático) ou abrir Pull Request?'
+        required: true
+        default: 'direto'
+        type: choice
+        options:
           - direto
+          - pr
+      data_inicio:
+        description: 'Data inicial da busca retroativa (YYYY-MM-DD, opcional)'
+        required: false
+        default: ''
+      data_fim:
+        description: 'Data final da busca retroativa (YYYY-MM-DD, opcional)'
+        required: false
+        default: ''
+      limite_noticias:
+        description: 'Máx. de matérias inéditas processadas nesta rodada (ex.: 20)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -31,9 +51,13 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Executar Radar Diário + Curadoria + Build SEO/GEO
+      - name: Executar Radar Google (Diário ou Retroativo) + Curadoria + Build SEO/GEO
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODO_BUSCA: ${{ github.event_name == 'schedule' && 'diario' || inputs.modo_busca }}
+          DATA_INICIO: ${{ inputs.data_inicio }}
+          DATA_FIM: ${{ inputs.data_fim }}
+          LIMITE_NOTICIAS: ${{ inputs.limite_noticias }}
         run: node scripts/radar_diario.mjs
 
       - name: Verificar alterações
@@ -45,20 +69,21 @@ jobs:
             echo "changed=false" >> $GITHUB_OUTPUT
           fi
 
-      - name: Publicar direto na main
-        if: steps.git_check.outputs.changed == 'true' && inputs.modo_publicacao == 'direto'
+      - name: Publicar automaticamente na main
+        if: steps.git_check.outputs.changed == 'true' && (github.event_name == 'schedule' || inputs.modo_publicacao == 'direto')
         run: |
           git config user.name "Dossie OnilX Bot"
           git config user.email "bot@dossie-onilx.local"
           git add dados/ index.html llms.txt sitemap.xml robots.txt
-          git commit -m "radar: atualização diária do dossiê"
+          git commit -m "radar(${{ github.event_name == 'schedule' && 'diario' || inputs.modo_busca }}): indexação de portais relevantes sem repetição"
+          git pull --rebase origin main || true
           git push
 
-      - name: Abrir Pull Request de revisão (padrão no cron diário)
-        if: steps.git_check.outputs.changed == 'true' && inputs.modo_publicacao != 'direto'
+      - name: Abrir Pull Request de revisão (quando solicitado manualmente)
+        if: steps.git_check.outputs.changed == 'true' && github.event_name != 'schedule' && inputs.modo_publicacao == 'pr'
         uses: peter-evans/create-pull-request@v6
         with:
-          commit-message: "radar: atualização diária curada do dossiê"
-          branch: "radar/atualizacao-diaria"
-          title: "[Radar Diário] Nova atualização curada para revisão"
-          body: "O Radar Diário identificou e curou novas atualizações seguindo a blindagem jurídica. Revise o diff de `dados/timeline.json` e clique em **Merge** para publicar automaticamente no Cloudflare Pages."
+          commit-message: "radar(${{ inputs.modo_busca }}): atualização curada de portais relevantes"
+          branch: "radar/atualizacao-${{ inputs.modo_busca }}"
+          title: "[Radar Google - ${{ inputs.modo_busca }}] Novas notícias de portais relevantes para revisão"
+          body: "O Radar Google indexou notícias de portais relevantes sem repetição e atualizou o andamento do dossiê seguindo a blindagem jurídica. Clique em **Merge** para publicar no Cloudflare Pages."
