@@ -1,6 +1,47 @@
 {
-  "ultima_execucao_radar": null,
-  "urls_processadas": [],
-  "titulos_processados": [],
-  "log_execucoes": []
+  "ultima_execucao_radar": "2026-12-10T22:12:43.512Z",
+  "urls_processadas": [
+    "https://news.google.com/rss/articles/CBMifkFVX3lxTE8tRGV4QmFzTFhPT1J1cW12bThvNk1JVXJOdkp0VlRiX0RLQTN3bFE4b0dnQkVadkhjYk4wODQ0dlBhalVNRVRyaUR6NzNVemllZGcwOExyT0YycXNQMllzRF9KV0I5TTJocTB3VGFqZ0d0QUgtX1BTSUhzNWJjdw?oc=5",
+    "https://news.google.com/rss/articles/CBMixAFBVV95cUxNVXcxSGpfcmVoODkxbWxyWFVfSUkxVDN1cS1MN0l0Z0loRXIzOXdiQTgxN2xRcC1VazBZWVBRTUp6cnducFNWYTlFUVNhTkFBRE1PQUpUeVgycFdnQ1h3ZS1oRXFpOEtfZEpHc3dVU05rS25ya05rRGdjRGZvUWxXcUExSkIzRmctUTNJR1NhSURLcXluM3ptUTRkcHhoeTZwZTk5Q3g3Wm5QN3VqR0xSX1VtRFdqZmtKZEloalA2NXc5aWo1?oc=5",
+    "https://news.google.com/rss/articles/CBMijAFBVV95cUxQMHI1RWNmX1NiMDZPRnpvaTJfNTFQQzlQRlU3WXJjS1NEWl84cmJFNHhHWjJxU3NZVGpjdzhFS3VxYVRjMGxyQ0hnbWVhM1JxZS1WSG4tRl9LOW9pcWdSR1pOM1BtNzdyOW1sWGFFVzc5eXZzb3RlNUV2OEloR3hHbUhJdEF5Wm1TbzBtOA?oc=5",
+    "https://news.google.com/rss/articles/CBMivgFBVV95cUxNcllvbkhuSHBlbVoyWF9xaUh6cFpFTkFkMWxwMmEwc3VESU8zSWdqdlJtTEc4NFI1bndBR1Y4NF9Oc182NWZFTGxZWnZtTWEtX2lNa2NKNmU4RnJtOWNhU2Z3WGJjczdUVWVDd09rbnNQaFAzcnhnV01DT05qRmNIYktFRWxZUEE0Q1FEaFFRSG13RWhVU1E0a01HMFRNbXdvVWR2N28tNGJQVTV4eWtWZWNNdlNnaG42QUZCdklR?oc=5",
+    "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPeUU2THV6WU1pQUlERDVJYnFFcTBSc1BuYmVHLUFEZC1KUFVSZGk3ZmVEaVdkdzhfMU1zX2ZRZnRZMkJsTlo3UEhKY3lWdUZOaEpabzdaUXcyazhOQ0FSNGlyS015bzdBTnBDUzNHUUVaUkxYa0JMSmpjUWM0TkYtNWRtNUFjNzUtX1UtbC1FRHYwVFRuUE41WFdkdXpNNHpBN19la2h1Vkd4WFBGZnlVY3RqM2ZSMjg4OVZmQ2UtOE9COWVOeUNEWWYwMzVmWmo1OWd5UG1SOGRVeVp1NV9BaWdvMNIB6AFBVV95cUxPOGdGanhpRmhvekxFdkRnWjBDZUV6SXlQczN2RVpXZEhaMWxrNjhnWWlUSFBZN3RjaE53c2J3S1FEQllGbHpVeGFqQ1MtenRHYzhRUGtzMHZFMXAwbTMwMTR0MVhVTVB2NVJuS05YdEtocjlsdGZnSnRZdm9RVTBlVnBjaU1FWWhCaWRzeXVYU0FTOWdhQnVuck9FTjJoaWFqWHN0NTd6UXUzTko0OXpSSkswLURPelNuSFA4WDJwM3Z6S0ZtcWZyS0hWUklQLVhZSmdQallzRm9BUGZrczZHTEQ5RkJpN1hR?oc=5",
+    "https://news.google.com/rss/articles/CBMibEFVX3lxTE1QWVFVQ01Tb0R6TzN4dFZqd0NLQjZseGlLZjhvaFhwcnRudm1hUlFsQllRNnVTcUNTZ216UnlRM3ByaWJHR2xwdktUVW13UDZLWkRBanI0c1Rqb2RCQjNBY2lsLVptMEE0REE5dA?oc=5",
+    "https://news.google.com/rss/articles/CBMidkFVX3lxTE1WYmNFei1CbXVkRUZ6SVJOeEN1Rm04WDM0VkhvM0Q5dzZXNFRBa0lPbFhGQlVaemVWUjZzWDZnTU9tNHZRM2cxRV9SSXRtc2hTSGdMNWNEYWlLQ1dFQnE5eTlnNDdueXdrQkd2R1JpT2FNczdPcGc?oc=5",
+    "https://news.google.com/rss/articles/CBMilwJBVV95cUxNT2wwWkVLS0hqa0I5bFJDbTBseENpcG9XWmdlNWpidVA4MkdKdUJTZVE3SmFxYzVFNnYtN2ttZ0ZjdjJKQXRwVC1Mc2pYLUJQc1RfVG9CR2JpMVZvMkdXTXdDVXBEZ3FSd01xakdFRm5qNy15TmlhNlBTc3RKLTRkcjlRamQwZVdsLXdlOU1DYW5NeEFEVnA2TzJaNFNJcjZOVkl1V2tZb29IcXNpcDJNWDZMdUg4UVZBVk02bE9NRl9OTV9YOFZ4VktBcWVTUEdEb0JhcTI5NXZya3RTcG13LVc0SFdXamJNckNoeUVOYmE0aUJtNVdsVVFmSlRDX1VTem5MelFzd0tBZXlzc0w5VFpOUDhiRGc?oc=5",
+    "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQV0JfYWtwLWxqTlhrRmxyTmpMQWN5cnU2VXlRa2w2cnVjTW5iTzlhbWNjNE5nUWdsN0hPSXFjcVROcTlJNnFmYjRTbWIydnRqN2NpZUdxazFrYjA5MFA4S3VPTVNNUWdsT0VKWnJ1eHZ1ZlBFQUl0WV9SaVpxQ0pKNU83ZmZIV2E1ZkRtVzIxMndPeDZEOEJXeWNxNkFBTGJYOWdpRGttQ0xlZWR1YjJuaEFTQTdNbFFPYlBCb0xUT0xTSFJGa3JjNDZOdlZWUjJ3TEg2QkYyWThadG1uOVowVmo3Qk95QVZxR3RhdnptNjh2Qlk?oc=5",
+    "https://news.google.com/rss/articles/CBMimwFBVV95cUxNazczWWN0dnRtS2oydE92WlpabWRWR0NETXh1dGRwNlRnMThrUlVaZmNoRHkwek1LaGN4c1k2cWVyNGl6WEx0QjRXOWJRTEZzMU1TbE9pcUJmSHhscGU5LUEtWkxZWG1xOVlQVEl6SXJIRlUzNVpFbEUwV2lIN3Z2MlVBWEs2dDhXOFFzY1ktVDJldUdtcms0SGNZTQ?oc=5",
+    "https://news.google.com/rss/articles/CBMivAFBVV95cUxNLUJ0Tmd1cml3cUF0RHdLZzB5Njcxd1dBZEp1S2hVRFl2enoyRVcwVjdEbFNJSFRlTXNfcko5UU1XZ1dKV1k3QUp1aXc1dk5jd1N6bDhVeWVLVVFlOTk5NWhYeHZrNkk5RW5aZTFWTVNSTmZoWWVMSzQyMk5qN25oTUg5M21KeFN1RU81RDU3NTQxc1h4dVhxamZoaGhlVjVwUTA2NGxCME5HQXJsdV96Y0ljZGp3dWplMUx4dw?oc=5",
+    "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQMF9zM1FIZ2NrQ3JtdzVSdUxqZGo0amtJVDdmaGV6NzAxZm5PTnhsem1ERmY5X3l4ZlRtWWlZV0VIZVZUY1FlYzdxNXkwT0QxWjZ3bkJSRkFKSml0d20wVVF2X2NsZEZjWkFvREpwSm9wbXpRVDBUOUZGMXEzV1VaX056SFZ1aF9pWG4zd2pCYXY2NHJnb1h4VHV5MHRCUWFVVVBhclg4LTFtckYxWkhVbWVsRVROeHRSYjFEUHRVamlWRldqNXVRSmhDVEkycjNjTWZpcmdJQU80V1k?oc=5",
+    "https://news.google.com/rss/articles/CBMitgFBVV95cUxQS2s3RjN1X1A2bEdPSVJ0T083VUljRGtub0o0MlNkMlVSMndzT3dWSzRDX1dhMXAwZ19TTS1XRWVIWXU1aXJ6c2dzem9LU1p6MXlNYlZYTDZZQjlsUlgxYzd4RDd1dkxSbmtPOFZMUG5OQ2x0cUR6UG91RncxTmZjdWlsWTJBTU93OUdUbnEwN2I0ZXlHcmoyVE1Rc2VZYUNIVFZud0hzUkxuUGlxRWVFNTladlVPQQ?oc=5",
+    "https://news.google.com/rss/articles/CBMilAFBVV95cUxNaGpjM25kcXJ0eXVPQjhNSWdiZGRMSDJLcWVReE9NRmtrc1BoTWw1X3JnZ0Qzb1c1MnpKZ1dJUTBONDlYaGVuV0FtU0xObWM0TkxIQW5SZ1pWeUw4SkZ1QlBjQW5GbmhtNDZvTWMxM2xPdXBZRmhyeEV6MkhfWV9lbnRIUmZ1RnBIZUFRSUVHMlk3MlRU?oc=5",
+    "https://news.google.com/rss/articles/CBMitgFBVV95cUxNdDZVYmQ3WHhNckZFV3p4b09Wc2FaMVVISlU3eGt2RVBnNUwyX19JNzZMOHJlbXY5dmNpM3pyUUgtM0w2VWc1bW1ERS02Sno0R3YyUlQwZTdBOVhhbFoySUV6U3JfTTVOVEFxaHpNLVlvTHpUaU8wSEFidlZObXYtVnZrUF9HTXlTTmhpWFhpeXctMWZEV2FLZzd3N241OFVJRURUeHJKeEtSSVg5TDdMd0hWMTlXUdIBtgFBVV95cUxNdDZVYmQ3WHhNckZFV3p4b09Wc2FaMVVISlU3eGt2RVBnNUwyX19JNzZMOHJlbXY5dmNpM3pyUUgtM0w2VWc1bW1ERS02Sno0R3YyUlQwZTdBOVhhbFoySUV6U3JfTTVOVEFxaHpNLVlvTHpUaU8wSEFidlZObXYtVnZrUF9HTXlTTmhpWFhpeXctMWZEV2FLZzd3N241OFVJRURUeHJKeEtSSVg5TDdMd0hWMTlXUQ?oc=5",
+    "https://news.google.com/rss/articles/CBMihwFBVV95cUxNdHc5NXJQUlpwcmtrNjZqZnpLa2xZVWZ4MDBPYThJc2JydWtmWkxBUDdxbnlUX0Q2V2hrTXlERHVpZjg4X0hXNTlqSzJJbWhERzJtZGdsbi0zaFJvQmd6TDV5aGVZTVdHTl9ueWVWQkh0SXp5bGR6QkplT2xxb01ReE1ObTFKSUE?oc=5"
+  ],
+  "titulos_processados": [
+    "investidores cobram mais de r$ 50 milhões de empresa ligada a paulo guedes - icl notícias",
+    "investidores vão à justiça para cobrar r$ 50 milhões da onilx, empresa ligada a paulo guedes - jornal ggn",
+    "investidores cobram r$ 50 milhões da onilx, ligada a guedes - painel político",
+    "contrato de paulo guedes com pirâmide alvo da pf prevê bônus por custódia - metrópoles",
+    "contrato de r$ 10,8 milhões de paulo guedes na onilx previa conversão de clientes em reuniões fechadas “café com cripto”, diz pf - livecoins",
+    "socia de paulo guedes fura depoimento na polícia federal e vira alvo - capital política",
+    "assessora econômica da campanha de flávio bolsonaro faltou a depoimento da pf no caso guedes - revista fórum",
+    "contrato do ex-ministro paulo guedes com onilx previa r$ 10,8 milhões fixos e bônus mensais de até r$ 4 milhões; pf investiga captação de investidores - jornal grande bahia",
+    "acordo entre paulo guedes e grupo onil x previa pagamento de até r$ 4 milhões mensais em esquema de pirâmide financeira - farol da bahia",
+    "pf indicia secretária de paulo guedes em investigação sobre pirâmide financeira - diário do centro do mundo",
+    "sócia de paulo guedes entra na mira da pf, é intimada e \"dribla\" depoimento - metrópoles",
+    "contrato de paulo guedes com grupo investigado pela pf previa bônus de até r$ 4 milhões por mês - diário da amazônia",
+    "sócia de paulo guedes é intimada pela pf e falta a depoimento sobre suposto esquema - folha de curitiba",
+    "guedes: pf detalha contrato de r$ 10,8 milhões - ativovirtual.com.br",
+    "pf rastreia jato de r$ 25 milhões e 359 mil usdt ligados a gusttavo lima no caso onilx - livecoins",
+    "ex-auxiliares de paulo guedes atuaram em defesa da onilx, investigada por suspeita de pirâmide financeira - gazeta mercantil"
+  ],
+  "log_execucoes": [
+    {
+      "data": "2026-12-10T22:12:43.512Z",
+      "consultas": 13,
+      "candidatas": 16,
+      "alteracoes": 0
+    }
+  ]
 }
