@@ -166,6 +166,79 @@ function extrairJsonSeguro(raw = '') {
   }
 }
 
+
+export async function descobrirNoticiasViaGoogleSearch({ dataInicio, dataFim, ehRetroativo = false }) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return [];
+
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const prompt = `Use a Busca do Google para localizar REPORTAGENS REAIS E VERIFICÁVEIS publicadas em portais jornalísticos brasileiros ou órgãos oficiais entre ${dataInicio} e ${dataFim} sobre:
+- OnilX / Onil X / Onil Group / Onil Exchange / Onil Business / Activosx / Flexchange
+- Fábio Lino de Almeida (caso OnilX)
+- Atos da CVM, inquérito da Polícia Federal em Curitiba (9ª Vara Federal), MPF, ações cíveis ou pedido de falência Rental Coins / TJPR ligados à OnilX.
+
+PRIORIZE AS NOTÍCIAS MAIS RECENTES (especialmente novembro e dezembro de 2026 até ${dataFim}).
+Retorne APENAS notícias reais encontradas na busca, sem inventar URLs nem datas.
+Responda EXCLUSIVAMENTE em JSON válido neste formato:
+{
+  "noticias": [
+    {
+      "titulo": "título real da matéria",
+      "portal": "nome do portal ou órgão oficial",
+      "dominio": "dominio.com.br",
+      "data": "YYYY-MM-DD",
+      "url": "URL real encontrada na busca",
+      "resumo": "resumo objetivo em 2 a 3 frases com os fatos concretos da matéria"
+    }
+  ]
+}`;
+
+  try {
+    const json = await fetchGeminiComRetry(endpoint, {
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      tools: [{ google_search: {} }],
+      generationConfig: { temperature: 0.1 }
+    });
+
+    const raw = json?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n') || '';
+    const dados = extrairJsonSeguro(raw);
+    const lista = Array.isArray(dados?.noticias) ? dados.noticias : [];
+
+    // Mapeia groundingChunks para enriquecer URLs reais se o modelo devolveu URL vazia ou de redirect
+    const chunks = json?.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+    return lista
+      .filter(n => n && n.titulo)
+      .map(n => {
+        let url = String(n.url || '').trim();
+        const dom = String(n.dominio || '').replace(/^www\./i, '').toLowerCase().trim();
+        if ((!url || url.includes('vertexaisearch')) && chunks.length > 0) {
+          const match = chunks.find(c => {
+            const uri = (c?.web?.uri || '').toLowerCase();
+            const title = (c?.web?.title || '').toLowerCase();
+            return uri && !uri.includes('vertexaisearch') && (dom ? (uri.includes(dom) || title.includes(dom)) : false);
+          });
+          if (match?.web?.uri) url = match.web.uri;
+        }
+        const dataISO = /^\d{4}-\d{2}-\d{2}$/.test(n.data || '') ? n.data : dataFim;
+        return {
+          titulo: String(n.titulo).trim(),
+          link: url,
+          pubDate: dataISO,
+          data_rss: dataISO,
+          fonte: String(n.portal || dom || 'Imprensa').trim(),
+          fonte_dominio: dom,
+          descricao: String(n.resumo || n.titulo).trim(),
+          grupo_consulta: ehRetroativo ? 'Busca Google (Retroativo)' : 'Busca Google (Recente)',
+          origem_descoberta: 'google_search'
+        };
+      })
+      .filter(n => n.link && !n.link.includes('vertexaisearch'));
+  } catch (err) {
+    console.warn(`Aviso na descoberta direta via Google Search: ${err.message}`);
+    return [];
+  }
+}
+
 export async function enriquecerNoticiaComBuscaGoogle(noticia) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {

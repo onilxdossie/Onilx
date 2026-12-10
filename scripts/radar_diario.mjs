@@ -6,6 +6,7 @@ import {
   similaridadeJaccard,
   diferencaDiasISO,
   dormir,
+  descobrirNoticiasViaGoogleSearch,
   enriquecerNoticiaComBuscaGoogle,
   chamarGeminiCuradoria,
   aplicarDecisaoNoTimeline
@@ -49,6 +50,7 @@ function extrairSourceInfo(itemXml) {
 }
 
 function converterDataISO(pubDateStr = '') {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(pubDateStr)) return pubDateStr;
   const d = new Date(pubDateStr);
   if (!Number.isNaN(d.getTime())) {
     return d.toISOString().slice(0, 10);
@@ -73,12 +75,13 @@ function gerarBlocosRetroativos(dataInicio, dataFim, blocoDias = 60) {
     blocos.push({ after: cursor, before: fimBloco });
     cursor = fimBloco;
   }
-  return blocos;
+  // Começa pelos blocos mais recentes para dar prioridade imediata às novidades
+  return blocos.reverse();
 }
 
 function ehPortalRelevante(noticia, listaPortais = []) {
   if (!Array.isArray(listaPortais) || listaPortais.length === 0) return true;
-  const dom = (noticia.fonte_dominio || '').toLowerCase();
+  const dom = (noticia.fonte_dominio || extrairDominio(noticia.link) || '').toLowerCase();
   const nomeNorm = normalizarTexto(noticia.fonte || '');
 
   return listaPortais.some(item => {
@@ -96,9 +99,9 @@ function ehPortalRelevante(noticia, listaPortais = []) {
   });
 }
 
-async function buscarRssGoogleNews(queryCompleta, maxItens = 10) {
+async function buscarRssGoogleNews(queryCompleta, maxItens = 15) {
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(queryCompleta)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
-  const resp = await fetch(url, { headers: { 'User-Agent': 'DossieOnilX-Radar/5.0' } });
+  const resp = await fetch(url, { headers: { 'User-Agent': 'DossieOnilX-Radar/5.1' } });
   if (!resp.ok) return [];
   const xml = await resp.text();
   const itens = xml.match(/<item>[\s\S]*?<\/item>/gi) || [];
@@ -115,7 +118,8 @@ async function buscarRssGoogleNews(queryCompleta, maxItens = 10) {
       data_rss: converterDataISO(pubDate),
       fonte: src.nome,
       fonte_dominio: src.dominio,
-      descricao: extrairTag(item, 'description')
+      descricao: extrairTag(item, 'description'),
+      origem_descoberta: 'google_news_rss'
     };
   });
 }
@@ -161,17 +165,18 @@ async function main() {
   const indiceRadar = carregarIndiceRadar();
 
   const hoje = new Date().toISOString().slice(0, 10);
-  const modoBusca = (process.env.MODO_BUSCA || 'diario').trim().toLowerCase(); // diario | retroativo
+  const modoBusca = (process.env.MODO_BUSCA || 'diario').trim().toLowerCase();
   const ehRetroativo = modoBusca === 'retroativo';
 
-  const janelaDias = Number(kwCfg.janela_dias || 7);
-  const maxItensPorConsulta = Number(kwCfg.max_itens_por_consulta || 10);
+  const janelaDias = Number(kwCfg.janela_dias || 14);
+  const maxItensPorConsulta = Number(kwCfg.max_itens_por_consulta || 15);
   const limiteEnv = Number(process.env.LIMITE_NOTICIAS || 0);
   const maxCuradas = limiteEnv > 0
     ? Math.min(limiteEnv, 40)
-    : (ehRetroativo ? 20 : Number(kwCfg.max_noticias_curadas_por_execucao || 10));
+    : (ehRetroativo ? 20 : Number(kwCfg.max_noticias_curadas_por_execucao || 15));
   const somenteRelevantes = kwCfg.somente_portais_relevantes !== false;
   const usarEnriquecimento = kwCfg.usar_busca_google_enriquecimento !== false;
+  const usarDescobertaWeb = kwCfg.usar_descoberta_google_search !== false;
   const pausaMs = Number(kwCfg.pausa_entre_chamadas_ms || 3500);
   const portaisRelevantes = Array.isArray(kwCfg.portais_relevantes) ? kwCfg.portais_relevantes : [];
   const consultasAtivas = (kwCfg.consultas || []).filter(c => c.ativa !== false && c.query);
@@ -188,7 +193,6 @@ async function main() {
   const vistosTitulo = new Set((proc.titulos_processados || []).map(normalizarTexto));
   const vistosFp = new Set(proc.fingerprints_processados || []);
 
-  // Também carrega URLs/títulos já presentes no índice do Radar para garantir zero repetição mesmo se processados.json for limpo
   for (const n of (indiceRadar.noticias || [])) {
     if (n.url) vistosUrl.add(normalizarUrl(n.url));
     if (n.titulo) vistosTitulo.add(normalizarTexto(n.titulo));
@@ -197,8 +201,39 @@ async function main() {
   const candidatas = [];
   const candidatasLoteUrl = new Set();
   const candidatasLoteTitulo = new Set();
+  const portaisForaLista = new Map();
   let ignoradasPorPortal = 0;
   let ignoradasJaProcessadas = 0;
+
+  function considerarCandidata(n, grupoFallback = 'Geral') {
+    const urlNorm = normalizarUrl(n.link);
+    const titNorm = normalizarTexto(n.titulo);
+    const fp = criarFingerprint(n.titulo, n.data_rss);
+
+    if (!urlNorm || !titNorm) return;
+    if (vistosUrl.has(urlNorm) || vistosTitulo.has(titNorm) || vistosFp.has(fp)) {
+      ignoradasJaProcessadas++;
+      return;
+    }
+    if (candidatasLoteUrl.has(urlNorm) || candidatasLoteTitulo.has(titNorm)) return;
+
+    const duplicadaNoLote = candidatas.some(c =>
+      diferencaDiasISO(c.data_rss, n.data_rss) <= 3 &&
+      similaridadeJaccard(c.titulo, n.titulo) >= 0.72
+    );
+    if (duplicadaNoLote) return;
+
+    if (somenteRelevantes && !ehPortalRelevante(n, portaisRelevantes)) {
+      ignoradasPorPortal++;
+      const chavePortal = n.fonte_dominio || n.fonte || 'desconhecido';
+      portaisForaLista.set(chavePortal, (portaisForaLista.get(chavePortal) || 0) + 1);
+      return;
+    }
+
+    candidatasLoteUrl.add(urlNorm);
+    candidatasLoteTitulo.add(titNorm);
+    candidatas.push({ ...n, grupo_consulta: n.grupo_consulta || grupoFallback });
+  }
 
   const janelasConsulta = ehRetroativo
     ? gerarBlocosRetroativos(dataInicioRetro, dataFimRetro, blocoDias)
@@ -206,44 +241,36 @@ async function main() {
 
   console.log(
     ehRetroativo
-      ? `Iniciando RADAR RETROATIVO (${dataInicioRetro} até ${dataFimRetro} em ${janelasConsulta.length} blocos de ${blocoDias}d | ${consultasAtivas.length} consultas | limite ${maxCuradas} matérias nesta rodada)`
-      : `Iniciando RADAR DIÁRIO (janela ${janelaDias}d | ${consultasAtivas.length} consultas | limite ${maxCuradas} matérias)`
+      ? `Iniciando RADAR RETROATIVO v5.1 (${dataInicioRetro} até ${dataFimRetro} em ${janelasConsulta.length} blocos de ${blocoDias}d, MAIS RECENTES PRIMEIRO | ${consultasAtivas.length} consultas | limite ${maxCuradas})`
+      : `Iniciando RADAR DIÁRIO v5.1 (janela ${janelaDias}d | ${consultasAtivas.length} consultas | limite ${maxCuradas})`
   );
 
+  // 1) Descoberta complementar direta via Google Search (captura matérias recentes que o RSS atrasa ou omite)
+  if (usarDescobertaWeb) {
+    const iniWeb = ehRetroativo ? dataInicioRetro : addDiasISO(hoje, -janelaDias);
+    const fimWeb = ehRetroativo ? dataFimRetro : hoje;
+    const achadasWeb = await descobrirNoticiasViaGoogleSearch({
+      dataInicio: iniWeb,
+      dataFim: fimWeb,
+      ehRetroativo
+    });
+    console.log(`Descoberta direta via Google Search (${iniWeb} a ${fimWeb}): ${achadasWeb.length} matéria(s) retornada(s).`);
+    for (const n of achadasWeb) {
+      considerarCandidata(n, n.grupo_consulta || 'Busca Google');
+    }
+  }
+
+  // 2) Varredura no Google News RSS (CORRIGIDO: parênteses em volta das expressões OR!)
   for (const bloco of janelasConsulta) {
     for (const itemCfg of consultasAtivas) {
+      const queryAgrupada = `(${itemCfg.query})`;
       const qFinal = ehRetroativo
-        ? `${itemCfg.query} after:${bloco.after} before:${bloco.before}`
-        : `${itemCfg.query} when:${janelaDias}d`;
+        ? `${queryAgrupada} after:${bloco.after} before:${bloco.before}`
+        : `${queryAgrupada} when:${janelaDias}d`;
       try {
         const lista = await buscarRssGoogleNews(qFinal, ehRetroativo ? 25 : maxItensPorConsulta);
         for (const n of lista) {
-          const urlNorm = normalizarUrl(n.link);
-          const titNorm = normalizarTexto(n.titulo);
-          const fp = criarFingerprint(n.titulo, n.data_rss);
-
-          if (!urlNorm || !titNorm) continue;
-          if (vistosUrl.has(urlNorm) || vistosTitulo.has(titNorm) || vistosFp.has(fp)) {
-            ignoradasJaProcessadas++;
-            continue;
-          }
-          if (candidatasLoteUrl.has(urlNorm) || candidatasLoteTitulo.has(titNorm)) continue;
-
-          // Evita duplicatas quase idênticas dentro do mesmo lote (ex.: mesmo título com pequena variação em 2 buscas)
-          const duplicadaNoLote = candidatas.some(c =>
-            diferencaDiasISO(c.data_rss, n.data_rss) <= 3 &&
-            similaridadeJaccard(c.titulo, n.titulo) >= 0.72
-          );
-          if (duplicadaNoLote) continue;
-
-          if (somenteRelevantes && !ehPortalRelevante(n, portaisRelevantes)) {
-            ignoradasPorPortal++;
-            continue;
-          }
-
-          candidatasLoteUrl.add(urlNorm);
-          candidatasLoteTitulo.add(titNorm);
-          candidatas.push({ ...n, grupo_consulta: itemCfg.grupo || 'Geral' });
+          considerarCandidata(n, itemCfg.grupo || 'Geral');
         }
       } catch (e) {
         console.error(`Falha na consulta "${qFinal}":`, e.message);
@@ -251,22 +278,25 @@ async function main() {
     }
   }
 
-  // No modo retroativo, processa do mais antigo para o mais recente para a linha do tempo evoluir na ordem certa
-  // (Na hora de renderizar o site, o gerar_site.mjs sempre coloca os fatos MAIS RECENTES no topo!)
-  if (ehRetroativo) {
-    candidatas.sort((a, b) => (a.data_rss || '').localeCompare(b.data_rss || ''));
-  } else {
-    candidatas.sort((a, b) => (b.data_rss || '').localeCompare(a.data_rss || ''));
-  }
+  // CORRIGIDO: Sempre seleciona o lote priorizando as notícias MAIS RECENTES primeiro!
+  candidatas.sort((a, b) => (b.data_rss || '').localeCompare(a.data_rss || ''));
 
   const loteAtual = candidatas.slice(0, maxCuradas);
   const pendentesRestantes = Math.max(0, candidatas.length - loteAtual.length);
 
   console.log(
-    `Triagem RSS: ${candidatas.length} notícia(s) inédita(s) de portais relevantes ` +
+    `Triagem total: ${candidatas.length} notícia(s) inédita(s) de portais relevantes ` +
     `(${ignoradasJaProcessadas} já processadas, ${ignoradasPorPortal} fora da lista de portais). ` +
-    `Processando ${loteAtual.length} nesta rodada (${pendentesRestantes} restantes para próxima rodada se necessário).`
+    `Processando as ${loteAtual.length} mais recentes nesta rodada (${pendentesRestantes} restantes).`
   );
+  if (portaisForaLista.size > 0) {
+    const resumoFora = Array.from(portaisForaLista.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 15)
+      .map(([dom, qtd]) => `${dom} (${qtd})`)
+      .join(', ');
+    console.log(`Portais filtrados fora da lista relevante (adicione na Seção 4 se desejar): ${resumoFora}`);
+  }
 
   let alteracoesTimeline = 0;
   let novasIndexadas = 0;
@@ -290,10 +320,11 @@ async function main() {
         nota_defesa: ''
       };
 
-      if (usarEnriquecimento) {
+      // Só chama o enriquecimento separado para itens vindos do RSS (os vindos do Google Search já têm resumo + URL direta)
+      if (usarEnriquecimento && noticia.origem_descoberta !== 'google_search') {
         enriquecida = await enriquecerNoticiaComBuscaGoogle(noticia);
         if (enriquecida.pertence_ao_caso_onilx === false) {
-          console.log(`-> [descartada-busca] (${noticia.fonte}) ${noticia.titulo}`);
+          console.log(`-> [descartada-busca] (${noticia.fonte} | ${noticia.data_rss}) ${noticia.titulo}`);
           vistosUrl.add(normalizarUrl(noticia.link));
           vistosTitulo.add(normalizarTexto(noticia.titulo));
           vistosFp.add(criarFingerprint(noticia.titulo, noticia.data_rss));
@@ -307,7 +338,7 @@ async function main() {
       const dataFinal = enriquecida.data_publicacao || noticia.data_rss;
 
       if (urlFinalNorm && urlFinalNorm !== normalizarUrl(noticia.link) && vistosUrl.has(urlFinalNorm)) {
-        console.log(`-> [duplicada-url-direta] (${noticia.fonte}) ${noticia.titulo}`);
+        console.log(`-> [duplicada-url-direta] (${noticia.fonte} | ${dataFinal}) ${noticia.titulo}`);
         vistosUrl.add(normalizarUrl(noticia.link));
         vistosTitulo.add(normalizarTexto(noticia.titulo));
         vistosFp.add(criarFingerprint(noticia.titulo, dataFinal));
@@ -316,7 +347,7 @@ async function main() {
       }
 
       if (jaExisteNoIndice(indiceRadar, noticia.titulo, noticia.fonte, urlFinal, dataFinal)) {
-        console.log(`-> [ja-indexada] (${noticia.fonte}) ${noticia.titulo}`);
+        console.log(`-> [ja-indexada] (${noticia.fonte} | ${dataFinal}) ${noticia.titulo}`);
         vistosUrl.add(normalizarUrl(noticia.link));
         if (urlFinalNorm) vistosUrl.add(urlFinalNorm);
         vistosTitulo.add(normalizarTexto(noticia.titulo));
@@ -327,7 +358,6 @@ async function main() {
 
       const timelineAtual = JSON.parse(fs.readFileSync(TIMELINE_PATH, 'utf-8'));
       const resumoFrentes = timelineAtual.frentes || [];
-      // Envia TODAS as etapas já existentes (resumidas) para o Gemini nunca repetir nenhum fato passado!
       const resumoBase = timelineAtual.fatos.map(f => ({
         id: f.id,
         codigo: f.codigo,
@@ -343,7 +373,7 @@ async function main() {
         }))
       }));
 
-      const prompt = `MODO DE EXECUÇÃO: ${ehRetroativo ? 'BUSCA RETROATIVA HISTÓRICA (evite absolutamente repetir etapas já listadas em etapas_existentes; use "vincular_fonte" se o fato já estiver documentado!)' : 'RADAR DIÁRIO'}
+      const prompt = `MODO DE EXECUÇÃO: ${ehRetroativo ? 'BUSCA RETROATIVA HISTÓRICA (priorize fatos novos ainda não registrados; se o evento já constar em etapas_existentes, use "vincular_fonte" para não duplicar!)' : 'RADAR DIÁRIO'}
 
 NOTÍCIA CAPTADA DE PORTAL RELEVANTE (Grupo: ${noticia.grupo_consulta}):
 Portal: ${noticia.fonte} (${noticia.fonte_dominio || 'domínio aferido'})
@@ -366,7 +396,6 @@ Decida entre "ignorar", "vincular_fonte", "atualizar_fato" ou "criar_fato" segui
       const res = aplicarDecisaoNoTimeline(decisao, 'radar_diario');
       console.log(`-> [${res.acao}] (${noticia.fonte} | ${dataFinal}) ${noticia.titulo} | ${res.motivo}`);
 
-      // Marca como processada somente após avaliação bem-sucedida
       vistosUrl.add(normalizarUrl(noticia.link));
       if (urlFinalNorm) vistosUrl.add(urlFinalNorm);
       vistosTitulo.add(normalizarTexto(noticia.titulo));
@@ -446,7 +475,7 @@ Decida entre "ignorar", "vincular_fonte", "atualizar_fato" ou "criar_fato" segui
   }
 
   console.log(
-    `Radar v5 (${modoBusca}) finalizado. ` +
+    `Radar v5.1 (${modoBusca}) finalizado. ` +
     `Novas etapas na linha do tempo: ${alteracoesTimeline} | ` +
     `Fontes vinculadas sem repetir: ${vinculadasSemDuplicar} | ` +
     `Notícias indexadas no Radar: ${novasIndexadas} | ` +

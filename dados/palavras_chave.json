@@ -1,7 +1,7 @@
 {
-  "janela_dias": 7,
-  "max_itens_por_consulta": 10,
-  "max_noticias_curadas_por_execucao": 10,
+  "janela_dias": 14,
+  "max_itens_por_consulta": 15,
+  "max_noticias_curadas_por_execucao": 15,
   "somente_portais_relevantes": true,
   "usar_busca_google_enriquecimento": true,
   "retroativo_data_inicio_padrao": "2025-11-01",
@@ -65,7 +65,29 @@
     "campograndenews.com.br",
     "midiamax.uol.com.br",
     "nsctotal.com.br",
-    "ndmais.com.br"
+    "ndmais.com.br",
+    "valorinveste.globo.com",
+    "epocanegocios.globo.com",
+    "cbn.globo.com",
+    "seudinheiro.com",
+    "cointimes.com.br",
+    "br.investing.com",
+    "investing.com",
+    "diariodocomercio.com.br",
+    "istoe.com.br",
+    "cartacapital.com.br",
+    "oantagonista.com.br",
+    "revistaoeste.com",
+    "tribunapr.com.br",
+    "ricmais.com.br",
+    "cgn.inf.br",
+    "catve.com",
+    "dcmais.com.br",
+    "arede.info",
+    "msn.com",
+    "bandnewsfm.band.uol.com.br",
+    "portaldoinvestidor.gov.br",
+    "cvm.gov.br"
   ],
   "consultas": [
     {
@@ -133,5 +155,6 @@
       "query": "\"DLL Capital\" Onil OR \"Aureum Investimentos\" Onil OR \"P7 Capital\" Onil",
       "ativa": true
     }
-  ]
+  ],
+  "usar_descoberta_google_search": true
 }
