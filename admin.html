@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painel Editorial v3 — Dossiê Caso OnilX</title>
+  <title>Painel Editorial v5 — Dossiê Caso OnilX</title>
   <meta name="robots" content="noindex, nofollow" />
   <style>
     :root {
@@ -145,7 +145,7 @@
 </head>
 <body>
   <div class="topbar">
-    <span>PAINEL EDITORIAL PRIVADO v3 • DOSSIÊ CASO ONILX</span>
+    <span>PAINEL EDITORIAL PRIVADO v5 • DOSSIÊ CASO ONILX</span>
     <a href="./index.html">← Voltar ao Portal Público</a>
   </div>
 
@@ -171,7 +171,11 @@
       <p class="hint">O token fica salvo somente neste navegador (localStorage). A permissão <strong>Contents: Read and write</strong> permite subir as capas/slides direto para a pasta <code>midia/</code> e salvar a lista de palavras-chave.</p>
       <div class="actions-row">
         <button class="btn btn-secondary" id="btnSalvarCfg" type="button">Salvar Conexão Localmente</button>
-        <button class="btn btn-secondary" id="btnRadarAgora" type="button">Executar Radar Diário Agora</button>
+        <select id="radarModoAgora" style="width:auto;min-width:210px;margin-top:14px;" aria-label="Modo de publicação do Radar">
+          <option value="direto">Radar: Publicar Direto no Site</option>
+          <option value="pr">Radar: Abrir Pull Request</option>
+        </select>
+        <button class="btn btn-secondary" id="btnRadarAgora" type="button">Executar Radar Google Agora</button>
         <button class="btn btn-secondary" id="btnRebuildAgora" type="button">Reconstruir Site Agora</button>
       </div>
       <div id="cfgMsg" class="status-msg"></div>
@@ -257,26 +261,71 @@
       </form>
     </section>
 
-    <!-- SEÇÃO 4: EDITOR DE PALAVRAS-CHAVE DO RADAR DIÁRIO -->
+    <!-- SEÇÃO 4: EDITOR DE PALAVRAS-CHAVE E PORTAIS RELEVANTES DO RADAR GOOGLE -->
     <section class="card">
-      <h2>4. Palavras-Chave Monitoradas pelo Radar Diário</h2>
-      <p class="hint" style="margin-top:0;">Edite os termos consultados todos os dias às 08h (BRT) no Google News RSS. Use aspas para expressões exatas e <code>OR</code> para combinar variações.</p>
+      <h2>4. Radar Google — Palavras-Chave &amp; Portais Relevantes</h2>
+      <p class="hint" style="margin-top:0;">O Radar roda automaticamente às <strong>08h e 18h (BRT)</strong>, filtra notícias apenas dos portais relevantes abaixo, lê o conteúdo completo via Busca Google (Gemini) e atualiza o site automaticamente.</p>
       <div class="row-2">
         <div>
           <label for="kwJanela">Janela de Busca (dias)</label>
-          <input id="kwJanela" type="number" min="1" max="30" value="3" />
+          <input id="kwJanela" type="number" min="1" max="30" value="7" />
         </div>
         <div>
-          <label for="kwMaxCuradas">Máx. notícias curadas por dia</label>
+          <label for="kwMaxCuradas">Máx. notícias curadas por execução</label>
           <input id="kwMaxCuradas" type="number" min="1" max="25" value="10" />
         </div>
       </div>
+      <div class="row-2" style="margin-top:10px;">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;">
+          <input id="kwSomenteRelevantes" type="checkbox" checked style="width:auto;" />
+          <span>Indexar somente notícias dos Portais Relevantes listados abaixo</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;">
+          <input id="kwEnriquecerGoogle" type="checkbox" checked style="width:auto;" />
+          <span>Ler matéria completa via Busca Google (Gemini Grounding)</span>
+        </label>
+      </div>
+      <label for="kwPortais">Portais Relevantes Permitidos (1 domínio ou nome de veículo por linha)</label>
+      <textarea id="kwPortais" style="min-height:130px;font-family:ui-monospace,monospace;font-size:0.82rem;" placeholder="metropoles.com&#10;livecoins.com.br&#10;g1.globo.com&#10;valor.globo.com"></textarea>
+
+      <label>Consultas Monitoradas no Google News</label>
       <div id="kwList" class="kw-list"></div>
       <div class="actions-row">
         <button class="btn btn-secondary" id="btnAddKw" type="button">+ Adicionar Consulta</button>
-        <button class="btn" id="btnSalvarKw" type="button">Salvar Palavras-Chave no GitHub</button>
+        <button class="btn" id="btnSalvarKw" type="button">Salvar Configurações do Radar no GitHub</button>
       </div>
       <div id="kwMsg" class="status-msg"></div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:22px 0 16px;" />
+      <h3 style="margin:0 0 6px;font-size:0.95rem;text-transform:uppercase;letter-spacing:0.04em;color:#FCA5A5;">Varredura Retroativa Histórica (Sem Repetição)</h3>
+      <p class="hint" style="margin-top:0;">Busca reportagens antigas de portais relevantes divididas em blocos de 60 dias, pula automaticamente o que já foi processado e vincula matérias de fatos já existentes como fonte — sem duplicar a linha do tempo. Se houver muitas matérias, basta clicar novamente para continuar de onde parou.</p>
+      <div class="row-2">
+        <div>
+          <label for="retroInicio">Data Inicial da Busca</label>
+          <input id="retroInicio" type="date" value="2025-11-01" />
+        </div>
+        <div>
+          <label for="retroFim">Data Final da Busca</label>
+          <input id="retroFim" type="date" />
+        </div>
+      </div>
+      <div class="row-2">
+        <div>
+          <label for="retroLimite">Máx. matérias nesta rodada (até 40)</label>
+          <input id="retroLimite" type="number" min="5" max="40" value="20" />
+        </div>
+        <div>
+          <label for="retroModoPub">Fluxo de Publicação</label>
+          <select id="retroModoPub">
+            <option value="direto">Publicar Direto no Site (automático)</option>
+            <option value="pr">Abrir Pull Request para revisão</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions-row">
+        <button class="btn" id="btnRetroAgora" type="button">Iniciar Busca Retroativa Sem Repetição</button>
+      </div>
+      <div id="retroMsg" class="status-msg"></div>
     </section>
 
 
@@ -543,8 +592,11 @@
     fetch('./dados/palavras_chave.json')
       .then(r => r.json())
       .then(cfg => {
-        document.getElementById('kwJanela').value = cfg.janela_dias || 3;
+        document.getElementById('kwJanela').value = cfg.janela_dias || 7;
         document.getElementById('kwMaxCuradas').value = cfg.max_noticias_curadas_por_execucao || 10;
+        document.getElementById('kwSomenteRelevantes').checked = cfg.somente_portais_relevantes !== false;
+        document.getElementById('kwEnriquecerGoogle').checked = cfg.usar_busca_google_enriquecimento !== false;
+        document.getElementById('kwPortais').value = (cfg.portais_relevantes || []).join('\n');
         (cfg.consultas || []).forEach(c => addKwRow(c.grupo, c.query));
       })
       .catch(() => addKwRow('Marca e Grupo', '"OnilX"'));
@@ -560,17 +612,28 @@
           ativa: true
         })).filter(c => c.query);
 
+        const portais_relevantes = document.getElementById('kwPortais').value
+          .split(/\r?\n/)
+          .map(s => s.trim().toLowerCase())
+          .filter(Boolean);
+
         const cfg = {
-          janela_dias: Math.max(1, Number(document.getElementById('kwJanela').value || 3)),
-          max_itens_por_consulta: 8,
+          janela_dias: Math.max(1, Number(document.getElementById('kwJanela').value || 7)),
+          max_itens_por_consulta: 10,
           max_noticias_curadas_por_execucao: Math.max(1, Number(document.getElementById('kwMaxCuradas').value || 10)),
+          somente_portais_relevantes: document.getElementById('kwSomenteRelevantes').checked,
+          usar_busca_google_enriquecimento: document.getElementById('kwEnriquecerGoogle').checked,
+          retroativo_data_inicio_padrao: document.getElementById('retroInicio').value || '2025-11-01',
+          retroativo_bloco_dias: 60,
+          pausa_entre_chamadas_ms: 3500,
+          portais_relevantes,
           consultas
         };
         const jsonStr = JSON.stringify(cfg, null, 2);
         const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
-        showMsg(kwMsg, true, 'Salvando palavras-chave no GitHub...');
-        await uploadArquivoGitHub('dados/palavras_chave.json', b64, 'radar: atualizar palavras-chave monitoradas');
-        showMsg(kwMsg, true, `Lista atualizada com sucesso (${consultas.length} consultas ativas salvas em dados/palavras_chave.json).`);
+        showMsg(kwMsg, true, 'Salvando palavras-chave e portais relevantes no GitHub...');
+        await uploadArquivoGitHub('dados/palavras_chave.json', b64, 'radar: atualizar palavras-chave e portais relevantes');
+        showMsg(kwMsg, true, `Salvo com sucesso (${consultas.length} consultas e ${portais_relevantes.length} portais relevantes).`);
       } catch (err) {
         showMsg(kwMsg, false, err.message);
       }
@@ -583,12 +646,44 @@
       showMsg(cfgMsg, true, 'Conexão salva localmente neste navegador.');
     });
 
+    document.getElementById('retroFim').value = new Date().toISOString().slice(0, 10);
+
     document.getElementById('btnRadarAgora').addEventListener('click', async () => {
       try {
-        showMsg(cfgMsg, true, 'Acionando Radar Diário...');
-        await dispararWorkflow('radar-diario.yml', { modo_publicacao: 'pr' }, cfgMsg);
+        showMsg(cfgMsg, true, 'Acionando Radar Google (modo diário)...');
+        await dispararWorkflow('radar-diario.yml', {
+          modo_busca: 'diario',
+          modo_publicacao: document.getElementById('radarModoAgora').value || 'direto',
+          data_inicio: '',
+          data_fim: '',
+          limite_noticias: ''
+        }, cfgMsg);
       } catch (err) {
         showMsg(cfgMsg, false, err.message);
+      }
+    });
+
+    document.getElementById('btnRetroAgora').addEventListener('click', async () => {
+      const retroMsg = document.getElementById('retroMsg');
+      const btn = document.getElementById('btnRetroAgora');
+      btn.disabled = true;
+      try {
+        const dataInicio = document.getElementById('retroInicio').value || '2025-11-01';
+        const dataFim = document.getElementById('retroFim').value || new Date().toISOString().slice(0, 10);
+        const limite = String(Math.min(40, Math.max(5, Number(document.getElementById('retroLimite').value || 20))));
+        const modoPub = document.getElementById('retroModoPub').value || 'direto';
+        showMsg(retroMsg, true, `Iniciando busca retroativa (${dataInicio} até ${dataFim}, até ${limite} matérias inéditas)...`);
+        await dispararWorkflow('radar-diario.yml', {
+          modo_busca: 'retroativo',
+          modo_publicacao: modoPub,
+          data_inicio: dataInicio,
+          data_fim: dataFim,
+          limite_noticias: limite
+        }, retroMsg);
+      } catch (err) {
+        showMsg(retroMsg, false, err.message);
+      } finally {
+        btn.disabled = false;
       }
     });
 

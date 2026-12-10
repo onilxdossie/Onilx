@@ -4,6 +4,7 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const TIMELINE_PATH = path.join(ROOT, 'dados', 'timeline.json');
 const MURO_PATH = path.join(ROOT, 'dados', 'muro.json');
+const RADAR_INDEX_PATH = path.join(ROOT, 'dados', 'noticias_radar.json');
 
 function esc(str = '') {
   return String(str)
@@ -73,12 +74,50 @@ function carregarMuro() {
   return JSON.parse(fs.readFileSync(MURO_PATH, 'utf-8'));
 }
 
+function carregarNoticiasRadar() {
+  if (!fs.existsSync(RADAR_INDEX_PATH)) {
+    return { ultima_atualizacao: '', noticias: [] };
+  }
+  return JSON.parse(fs.readFileSync(RADAR_INDEX_PATH, 'utf-8'));
+}
+
+function getDataMaisRecente(fato) {
+  const datas = [fato.ultima_atualizacao, fato.data_inicial];
+  if (Array.isArray(fato.historico_atualizacoes)) {
+    for (const et of fato.historico_atualizacoes) {
+      if (et && et.data) datas.push(et.data);
+    }
+  }
+  const validas = datas
+    .map(d => String(d || '').trim())
+    .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d))
+    .sort();
+  return validas.length > 0 ? validas[validas.length - 1] : '';
+}
+
 export function gerarTudo() {
   const data = JSON.parse(fs.readFileSync(TIMELINE_PATH, 'utf-8'));
   const muro = carregarMuro();
+  const radarData = carregarNoticiasRadar();
+  const noticiasRadar = (Array.isArray(radarData.noticias) ? [...radarData.noticias] : [])
+    .map((n, i) => ({ ...n, _idx: i }))
+    .sort((a, b) => (b.data || '').localeCompare(a.data || '') || a._idx - b._idx);
   const site = data.site;
   const urlBase = (site.url_base || 'https://onilxdossie.pages.dev').replace(/\/+$/, '');
-  const fatosOrdenados = [...data.fatos].sort((a, b) => (a.data_inicial || '').localeCompare(b.data_inicial || ''));
+  const fatosOrdenados = [...(data.fatos || [])]
+    .map((f, idx) => ({
+      ...f,
+      _idx: idx,
+      _dataRecente: getDataMaisRecente(f)
+    }))
+    .sort((a, b) =>
+      (b._dataRecente || '').localeCompare(a._dataRecente || '') ||
+      (b.data_inicial || '').localeCompare(a.data_inicial || '') ||
+      b._idx - a._idx
+    );
+  const frentesOrdenadas = [...(data.frentes || [])].sort((a, b) =>
+    (b.ultima_atualizacao || '').localeCompare(a.ultima_atualizacao || '')
+  );
 
   const relatos = [...(muro.relatos || [])].reverse(); // mais recentes primeiro
   const totalRelatos = relatos.length;
@@ -160,8 +199,26 @@ export function gerarTudo() {
       }))
     }
   ];
+  if (noticiasRadar.length > 0) {
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Notícias Indexadas de Portais Relevantes — Caso OnilX',
+      itemListElement: noticiasRadar.slice(0, 20).map((n, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'NewsArticle',
+          headline: n.titulo,
+          datePublished: n.data,
+          url: n.url || `${urlBase}/#radar-imprensa`,
+          publisher: { '@type': 'Organization', name: n.portal || 'Imprensa' }
+        }
+      }))
+    });
+  }
 
-  const frentesHtml = data.frentes.map(f => `
+  const frentesHtml = frentesOrdenadas.map(f => `
     <article class="front-card">
       <div class="front-top">
         <span class="tag tag-${esc(f.id)}">${esc(f.titulo)}</span>
@@ -172,8 +229,10 @@ export function gerarTudo() {
     </article>
   `).join('\n');
 
-  const fatosHtml = fatosOrdenados.map(fato => {
-    const etapas = [...(fato.historico_atualizacoes || [])].sort((a, b) => (b.data || '').localeCompare(a.data || ''));
+  const fatosHtml = fatosOrdenados.map((fato, fatoIdx) => {
+    const etapas = [...(fato.historico_atualizacoes || [])]
+      .map((e, i) => ({ ...e, _i: i }))
+      .sort((a, b) => (b.data || '').localeCompare(a.data || '') || b._i - a._i);
     const subTimelineHtml = etapas.map((et, idx) => `
       <li class="sub-step ${idx === 0 ? 'sub-step-latest' : ''}">
         <div class="sub-step-meta">
@@ -202,16 +261,17 @@ export function gerarTudo() {
     ].join(' ').toLowerCase();
 
     return `
-    <article class="fact-card" id="${esc(fato.id)}" data-cat="${esc(fato.categoria)}" data-search="${esc(searchBlob)}">
+    <article class="fact-card ${fatoIdx === 0 ? 'fact-card-latest' : ''}" id="${esc(fato.id)}" data-cat="${esc(fato.categoria)}" data-latest="${esc(fato._dataRecente || fato.ultima_atualizacao || '')}" data-start="${esc(fato.data_inicial || '')}" data-order="${fatoIdx}" data-search="${esc(searchBlob)}">
       <div class="fact-header">
         <div class="fact-badges">
+          ${fatoIdx === 0 ? '<span class="latest-badge">MAIS RECENTE</span>' : ''}
           <span class="code-badge">${esc(fato.codigo)}</span>
           <span class="cat-badge cat-${esc(fato.categoria)}">${esc(catLabel(fato.categoria))}</span>
           <span class="update-count">${etapas.length} ${etapas.length === 1 ? 'registro' : 'atualizações'}</span>
           ${(fato.imagens && fato.imagens.length > 0) ? `<span class="media-badge">${fato.imagens.length} ${fato.imagens.length === 1 ? 'imagem' : 'imagens'}</span>` : ''}
         </div>
         <div class="fact-dates mono-muted">
-          Início: ${esc(formatDateBR(fato.data_inicial))} • Última atualização: <strong>${esc(formatDateBR(fato.ultima_atualizacao))}</strong>
+          Última atualização: <strong>${esc(formatDateBR(fato._dataRecente || fato.ultima_atualizacao))}</strong> • Início: ${esc(formatDateBR(fato.data_inicial))}
         </div>
       </div>
 
@@ -281,6 +341,30 @@ export function gerarTudo() {
       }).join('\n')
     : `<div class="wall-empty">
         Nenhum relato publicado ainda. Use o formulário acima para registrar o primeiro depoimento de forma totalmente anônima — após moderação, ele aparecerá aqui no muro.
+      </div>`;
+
+  const radarNoticiasHtml = noticiasRadar.length > 0
+    ? noticiasRadar.map(n => {
+        const blob = `${n.titulo} ${n.portal} ${n.dominio || ''} ${n.resumo} ${n.fato_codigo || ''}`.toLowerCase();
+        return `
+        <article class="radar-card" data-radar-search="${esc(blob)}">
+          <div class="radar-card-top">
+            <div class="fact-badges">
+              <span class="code-badge">${esc(n.portal || 'PORTAL')}</span>
+              ${n.fato_codigo ? `<a class="cat-badge radar-jump" href="#${esc(n.fato_id || '')}">${n.acao_aplicada === 'vincular_fonte' ? 'Fonte vinculada a ' : 'Atualizou '}${esc(n.fato_codigo)} →</a>` : ''}
+            </div>
+            <span class="mono-muted">${esc(formatDateBR(n.data))}</span>
+          </div>
+          <h3 class="radar-title">${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.titulo)}</a>` : esc(n.titulo)}</h3>
+          <p class="radar-summary">${esc(n.resumo)}</p>
+          <div class="radar-footer">
+            <span class="mono-muted">${esc(n.dominio || n.portal || '')}</span>
+            ${n.url ? `<a class="radar-ext" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">Abrir matéria no portal ↗</a>` : ''}
+          </div>
+        </article>`;
+      }).join('\n')
+    : `<div class="wall-empty">
+        O Radar Google monitora automaticamente os portais relevantes cadastrados todos os dias às 08h e 18h (BRT). Assim que uma nova reportagem com fato verificável sobre o caso for publicada, ela será indexada aqui e atualizará automaticamente a linha do tempo e o status das frentes acima.
       </div>`;
 
   const faqHtml = data.faq.map(q => `
@@ -465,6 +549,31 @@ export function gerarTudo() {
       padding: 20px;
       margin-bottom: 18px;
     }
+    .fact-card-latest {
+      border-color: var(--red);
+      box-shadow: 0 0 0 1px rgba(185, 28, 28, 0.35);
+    }
+    .latest-badge {
+      background: #F4F4F0;
+      color: #111315;
+      font-family: ui-monospace, monospace;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+    }
+    .sort-btn {
+      background: #121518;
+      color: #FCA5A5;
+      border: 1px solid var(--red);
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      font-family: ui-monospace, monospace;
+      white-space: nowrap;
+    }
+    .sort-btn:hover { background: var(--red); color: #fff; }
     .fact-header {
       display: flex;
       justify-content: space-between;
@@ -769,6 +878,30 @@ export function gerarTudo() {
       color: var(--muted);
       font-size: 0.92rem;
     }
+    .radar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .radar-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .radar-jump { text-decoration: none; color: #FCA5A5 !important; border-color: var(--red) !important; }
+    .radar-jump:hover { background: var(--red); color: #fff !important; }
+    .radar-title { margin: 4px 0 6px; font-size: 1.08rem; line-height: 1.3; }
+    .radar-title a { color: #fff; text-decoration: none; }
+    .radar-title a:hover { color: #FCA5A5; text-decoration: underline; }
+    .radar-summary { margin: 0 0 10px; font-size: 0.92rem; color: #CBD5E1; }
+    .radar-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.8rem; }
+    .radar-ext { color: #93C5FD; text-decoration: none; font-family: ui-monospace, monospace; }
+    .radar-ext:hover { text-decoration: underline; }
     .faq-item {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -836,10 +969,11 @@ export function gerarTudo() {
     <span>ÚLTIMA ATUALIZAÇÃO: ${esc(formatDateBR(site.ultima_atualizacao))}</span>
   </div>
   <nav class="quick-nav" aria-label="Navegação rápida">
+    <a href="#timeline-heading" class="nav-highlight">Últimos Fatos</a>
     <a href="#frentes-heading">3 Frentes</a>
-    <a href="#timeline-heading">Linha do Tempo</a>
+    <a href="#radar-imprensa">Radar de Imprensa (${noticiasRadar.length})</a>
     <a href="#perfil-heading">Dossiê Fábio Lino</a>
-    <a href="#muro-das-lamentacoes" class="nav-highlight">Muro das Lamentações (${totalRelatos})</a>
+    <a href="#muro-das-lamentacoes">Muro das Lamentações (${totalRelatos})</a>
     <a href="#faq-heading">FAQ</a>
   </nav>
 
@@ -853,13 +987,8 @@ export function gerarTudo() {
       </div>
     </header>
 
-    <section aria-labelledby="frentes-heading">
-      <h2 id="frentes-heading" class="section-title">Status das 3 Frentes Oficiais</h2>
-      <div class="fronts-grid">${frentesHtml}</div>
-    </section>
-
     <section aria-labelledby="timeline-heading">
-      <h2 id="timeline-heading" class="section-title">Linha do Tempo Documentada (com Evolução por Fato)</h2>
+      <h2 id="timeline-heading" class="section-title">Últimos Fatos e Atualizações (Mais Recentes Primeiro)</h2>
       <div class="controls">
         <div class="filter-group" role="tablist" aria-label="Filtrar por frente">
           <button class="filter-btn active" data-filter="todos">Todos (${fatosOrdenados.length})</button>
@@ -868,9 +997,28 @@ export function gerarTudo() {
           <button class="filter-btn" data-filter="civel">Cível</button>
           <button class="filter-btn" data-filter="dossie">Dossiês</button>
         </div>
-        <input id="searchBox" class="search-input" type="search" placeholder="Buscar por CNPJ, CVM, PF, processo, data..." aria-label="Buscar na linha do tempo" />
+        <div style="display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end;flex-wrap:wrap;">
+          <button type="button" id="sortToggleBtn" class="sort-btn" data-dir="desc" title="Alternar ordem da linha do tempo">↓ Mais recentes</button>
+          <input id="searchBox" class="search-input" type="search" placeholder="Buscar por CNPJ, CVM, PF, processo, data..." aria-label="Buscar na linha do tempo" />
+        </div>
       </div>
       <div id="timelineList">${fatosHtml}</div>
+    </section>
+
+    <section aria-labelledby="frentes-heading">
+      <h2 id="frentes-heading" class="section-title">Status das 3 Frentes Oficiais</h2>
+      <div class="fronts-grid">${frentesHtml}</div>
+    </section>
+
+    <section id="radar-imprensa" aria-labelledby="radar-heading">
+      <h2 id="radar-heading" class="section-title">Radar de Imprensa — Notícias Indexadas de Portais Relevantes</h2>
+      <p class="subtitle" style="margin-bottom:14px;">Monitoramento automático diário no Google News e Busca Google filtrado por portais jornalísticos e oficiais relevantes. Cada reportagem validada é indexada abaixo e atualiza automaticamente o andamento das frentes e da linha do tempo.</p>
+      ${noticiasRadar.length > 0 ? `
+      <div class="controls">
+        <span class="mono-muted">PORTAIS INDEXADOS (${noticiasRadar.length} ${noticiasRadar.length === 1 ? 'MATÉRIA' : 'MATÉRIAS'})</span>
+        <input id="radarSearchBox" class="search-input" type="search" placeholder="Filtrar por portal (Metrópoles, Livecoins, CVM, G1...)..." aria-label="Filtrar notícias indexadas" />
+      </div>` : ''}
+      <div id="radarList">${radarNoticiasHtml}</div>
     </section>
 
     <section aria-labelledby="perfil-heading">
@@ -975,6 +1123,7 @@ export function gerarTudo() {
         <a href="./llms.txt">llms.txt (IAs)</a> •
         <a href="./dados/timeline.json">JSON Aberto</a> •
         <a href="./dados/muro.json">JSON do Muro</a> •
+        <a href="./dados/noticias_radar.json">JSON do Radar</a> •
         <a href="./admin.html" rel="nofollow">Painel Editorial</a>
       </div>
     </footer>
@@ -1009,6 +1158,35 @@ export function gerarTudo() {
       applyFilters();
     }));
     searchBox.addEventListener('input', applyFilters);
+
+    const sortToggleBtn = document.getElementById('sortToggleBtn');
+    const timelineList = document.getElementById('timelineList');
+    if (sortToggleBtn && timelineList) {
+      sortToggleBtn.addEventListener('click', () => {
+        const nextDir = sortToggleBtn.dataset.dir === 'desc' ? 'asc' : 'desc';
+        sortToggleBtn.dataset.dir = nextDir;
+        sortToggleBtn.textContent = nextDir === 'desc' ? '↓ Mais recentes' : '↑ Mais antigos';
+        const items = Array.from(timelineList.querySelectorAll('.fact-card'));
+        items.sort((a, b) => {
+          const oa = Number(a.dataset.order || 0);
+          const ob = Number(b.dataset.order || 0);
+          return nextDir === 'desc' ? oa - ob : ob - oa;
+        });
+        items.forEach(el => timelineList.appendChild(el));
+      });
+    }
+
+    // Filtro do Radar de Imprensa
+    const radarSearch = document.getElementById('radarSearchBox');
+    if (radarSearch) {
+      const radarCards = document.querySelectorAll('.radar-card');
+      radarSearch.addEventListener('input', () => {
+        const q = (radarSearch.value || '').trim().toLowerCase();
+        radarCards.forEach(c => {
+          c.style.display = (!q || (c.dataset.radarSearch || '').includes(q)) ? '' : 'none';
+        });
+      });
+    }
 
     // Filtro do Muro
     const wallSearch = document.getElementById('wallSearchBox');
@@ -1109,10 +1287,15 @@ export function gerarTudo() {
       `### ${fato.codigo} — ${fato.titulo} (Status: ${fato.status_atual})`,
       `Resumo: ${fato.resumo}`,
       'Evolução cronológica:',
-      ...(fato.historico_atualizacoes || []).map(et => `  - [${et.data}] ${et.titulo_etapa}: ${et.descricao} (Fonte: ${et.fonte})`),
+      ...[...(fato.historico_atualizacoes || [])].sort((a, b) => (b.data || '').localeCompare(a.data || '')).map(et => `  - [${et.data}] ${et.titulo_etapa}: ${et.descricao} (Fonte: ${et.fonte})`),
       `Direito de defesa: ${fato.direito_defesa}`,
       ''
     ]),
+    '## Radar de Imprensa — Notícias Indexadas de Portais Relevantes',
+    ...(noticiasRadar.length > 0
+      ? noticiasRadar.slice(0, 30).map(n => `- [${n.data} | ${n.portal}] ${n.titulo} (${n.fato_codigo || 'Andamento'}): ${n.resumo} | URL: ${n.url}`)
+      : ['- Monitoramento automático diário ativo (08h e 18h BRT) sobre portais relevantes.']),
+    '',
     '## Muro das Lamentações (Relatos Anônimos Não Auditados)',
     `Total de relatos publicados: ${totalRelatos} | Valor total declarado: ${formatBRL(totalPerdido)} | Assessores/escritórios citados: ${mapaEscritorios.size}`,
     `Aviso: ${muro.config?.aviso_editorial || ''}`,
